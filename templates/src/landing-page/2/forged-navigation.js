@@ -50,11 +50,19 @@ const installForgedWheelsMenu = () => {
   if (!trigger || document.getElementById('forged-wheels-menu')) return;
 
   legacyMenu?.remove();
-  trigger.textContent = 'FORGED WHEELS';
-  trigger.setAttribute('aria-label', 'Open Forged Wheels navigation');
-  trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.setAttribute('aria-controls', 'forged-wheels-menu');
-  trigger.setAttribute('aria-expanded', 'false');
+
+  // Replace the Porsche Design System custom element with a native button.
+  // This avoids click retargeting/slot behavior differences across browsers.
+  const menuTrigger = document.createElement('button');
+  menuTrigger.type = 'button';
+  menuTrigger.id = 'nav-button';
+  menuTrigger.className = 'vw-menu-trigger';
+  menuTrigger.setAttribute('aria-label', 'Open Forged Wheels navigation');
+  menuTrigger.setAttribute('aria-haspopup', 'dialog');
+  menuTrigger.setAttribute('aria-controls', 'forged-wheels-menu');
+  menuTrigger.setAttribute('aria-expanded', 'false');
+  menuTrigger.innerHTML = '<span class="vw-menu-trigger__icon" aria-hidden="true"><i></i><i></i><i></i></span><span>FORGED WHEELS</span>';
+  trigger.replaceWith(menuTrigger);
 
   const dialog = document.createElement('dialog');
   dialog.id = 'forged-wheels-menu';
@@ -92,12 +100,12 @@ const installForgedWheelsMenu = () => {
     if (dialog.open) dialog.close();
   };
 
-  trigger.addEventListener('click', event => {
+  menuTrigger.addEventListener('click', event => {
     event.preventDefault();
     event.stopImmediatePropagation();
     if (!dialog.open) {
       dialog.showModal();
-      trigger.setAttribute('aria-expanded', 'true');
+      menuTrigger.setAttribute('aria-expanded', 'true');
     } else {
       closeMenu();
     }
@@ -108,8 +116,8 @@ const installForgedWheelsMenu = () => {
     if (event.target === dialog) closeMenu();
   });
   dialog.addEventListener('close', () => {
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus({ preventScroll: true });
+    menuTrigger.setAttribute('aria-expanded', 'false');
+    menuTrigger.focus({ preventScroll: true });
   });
 };
 
