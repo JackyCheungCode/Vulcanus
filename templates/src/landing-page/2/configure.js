@@ -301,10 +301,17 @@ function initializeAccordion() {
     content.hidden = index !== 0;
     toggle.addEventListener('click', () => {
       const opening = content.hidden;
-      content.hidden = !opening;
-      panel.classList.toggle('is-open', opening);
-      toggle.setAttribute('aria-expanded', String(opening));
-      toggle.querySelector('.vw-accordion-chevron').textContent = opening ? '−' : '+';
+      panels.forEach(otherPanel => {
+        const otherContent = otherPanel.querySelector('.vw-accordion-content');
+        const otherToggle = otherPanel.querySelector('.vw-accordion-trigger');
+        if (!otherContent || !otherToggle) return;
+        const shouldOpen = otherPanel === panel && opening;
+        otherContent.hidden = !shouldOpen;
+        otherPanel.classList.toggle('is-open', shouldOpen);
+        otherToggle.setAttribute('aria-expanded', String(shouldOpen));
+        const chevron = otherToggle.querySelector('.vw-accordion-chevron');
+        if (chevron) chevron.textContent = shouldOpen ? '−' : '+';
+      });
     });
   });
 }
