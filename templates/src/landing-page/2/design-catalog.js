@@ -9,6 +9,7 @@ if(navDrilldown&&navButton){navButton.addEventListener('click',()=>{navDrilldown
 const pageCategory=document.body.dataset.designCategory||'';
 const filters={design:document.querySelector('#filter-design'),style:document.querySelector('#filter-style'),profile:document.querySelector('#filter-profile'),purpose:document.querySelector('#filter-purpose')};
 const pageSize=document.querySelector('#page-size'),grid=document.querySelector('#product-grid');
+if(!pageSize||!grid||Object.values(filters).some(el=>!el)) throw new Error('Design catalogue template controls are incomplete.');
 let page=1;
 const icon={design:'grid',style:'configurate',fitment:'tire',purpose:'steering-wheel',size:'adjust',finish:'paint-brush'};
 const field=(key,label,value)=>'<div class="subcategory-card__fact"><p-icon name="'+icon[key]+'" size="sm" color="contrast-medium" aria-hidden="true"></p-icon><div class="subcategory-card__fact-copy"><span class="subcategory-card__fact-label">'+label+'</span><span class="subcategory-card__fact-value">'+value+'</span></div></div>';
