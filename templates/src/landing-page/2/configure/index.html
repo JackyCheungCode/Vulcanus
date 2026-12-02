@@ -32,7 +32,7 @@
           <div><span class="vw-mini-label">FINISH</span><strong id="preview-finish">SATIN BLACK</strong></div>
           <div><span class="vw-mini-label">QUANTITY</span><strong id="preview-quantity">04 WHEELS</strong></div>
         </div>
-        <p class="vw-preview-note"></p>
+        <p class="vw-preview-note" id="preview-disclaimer">Finish and colour swatches are representative selection references. The product image is not a material-rendered preview.</p>
       </section>
 
       <section class="vw-configurator__panel">
@@ -88,25 +88,26 @@
             <div class="vw-panel-heading"><p class="vw-kicker">FINISH & COLOUR</p></div>
             <p-fieldset label="01 · Surface Treatment">
               
-              <p-radio-group id="finish-process" label="Select a surface treatment" hide-label direction="row" value="Painted">
-                <p-radio-group-option value="Painted" label="Painted — Solid colour coating"></p-radio-group-option>
-                <p-radio-group-option value="Brushed" label="Brushed — Directional brushed texture"></p-radio-group-option>
-                <p-radio-group-option value="Machined" label="Machined — Precision-machined highlights"></p-radio-group-option>
-                <p-radio-group-option value="Polished" label="Polished — High-reflective polished surface"></p-radio-group-option>
-                <p-radio-group-option value="Custom" label="Custom Finish — Bespoke surface treatment"></p-radio-group-option>
+              <p-radio-group id="finish-process" class="vw-finish-options" label="Select a surface treatment" hide-label direction="row" value="Painted">
+                <p-radio-group-option class="vw-finish-option" value="Painted" label="Painted · Smooth colour coating"></p-radio-group-option>
+                <p-radio-group-option class="vw-finish-option" value="Brushed" label="Brushed · Directional metal grain"></p-radio-group-option>
+                <p-radio-group-option class="vw-finish-option" value="Machined" label="Machined · Precision-cut surface"></p-radio-group-option>
+                <p-radio-group-option class="vw-finish-option" value="Polished" label="Polished · High-reflective surface"></p-radio-group-option>
+                <p-radio-group-option class="vw-finish-option" value="Custom" label="Custom · Bespoke treatment"></p-radio-group-option>
               </p-radio-group>
+              <div class="vw-custom-colour" id="custom-finish-field" hidden><p-input-text label="Custom Finish Reference" id="custom-finish" placeholder="Describe the requested surface treatment"></p-input-text></div>
             </p-fieldset>
             <p-fieldset label="02 · Colour Selection">
               
-              <p-radio-group id="finish-colours" label="Select a wheel colour" hide-label direction="row" value="Satin Black">
-                <p-radio-group-option value="Satin Black" label="Satin Black"></p-radio-group-option>
-                <p-radio-group-option value="Gloss Black" label="Gloss Black"></p-radio-group-option>
-                <p-radio-group-option value="Titanium" label="Titanium"></p-radio-group-option>
-                <p-radio-group-option value="Brushed Silver" label="Brushed Silver"></p-radio-group-option>
-                <p-radio-group-option value="Champagne Gold" label="Champagne Gold"></p-radio-group-option>
-                <p-radio-group-option value="Bronze" label="Bronze"></p-radio-group-option>
-                <p-radio-group-option value="Arctic White" label="Arctic White"></p-radio-group-option>
-                <p-radio-group-option value="Custom Colour" label="Custom Colour"></p-radio-group-option>
+              <p-radio-group id="finish-colours" class="vw-colour-options" label="Select a wheel colour" hide-label direction="row" value="Satin Black">
+                <p-radio-group-option class="vw-colour-option" value="Satin Black" label="Satin Black"></p-radio-group-option>
+                <p-radio-group-option class="vw-colour-option" value="Gloss Black" label="Gloss Black"></p-radio-group-option>
+                <p-radio-group-option class="vw-colour-option" value="Titanium" label="Titanium"></p-radio-group-option>
+                <p-radio-group-option class="vw-colour-option" value="Brushed Silver" label="Brushed Silver"></p-radio-group-option>
+                <p-radio-group-option class="vw-colour-option" value="Champagne Gold" label="Champagne Gold"></p-radio-group-option>
+                <p-radio-group-option class="vw-colour-option" value="Bronze" label="Bronze"></p-radio-group-option>
+                <p-radio-group-option class="vw-colour-option" value="Arctic White" label="Arctic White"></p-radio-group-option>
+                <p-radio-group-option class="vw-colour-option" value="Custom Colour" label="Custom Colour"></p-radio-group-option>
               </p-radio-group>
               <div class="vw-custom-colour" id="custom-colour-field" hidden><p-input-text label="Custom Colour Reference" id="custom-colour" placeholder="e.g. RAL 9005 / Pantone / Reference code"></p-input-text></div>
             </p-fieldset>
