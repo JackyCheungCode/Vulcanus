@@ -161,6 +161,7 @@ $('#wheel-preview').src = product.image;
 const state = {
   quantity: 4,
   finish: 'Painted',
+  customFinish: '',
   colour: 'Satin Black',
   vehicle: { make: '', model: '', year: '', trim: '' },
   fitmentSource: 'manual',
@@ -545,12 +546,18 @@ $('#same-setup').addEventListener('change', event => {
 });
 function updateFinishPreview() {
   $('#preview-finish').textContent = (state.finish + ' · ' + state.colour).toUpperCase();
+  $('#preview-disclaimer').textContent = 'Selected: ' + state.finish + ' / ' + state.colour + '. Swatches are representative references; the product image is not a material-rendered preview.';
   $('#wheel-stage').dataset.finish = state.finish;
   $('#wheel-stage').dataset.colour = state.colour;
 }
 $('#finish-process').addEventListener('change', event => {
   state.finish = event.target.value;
+  $('#custom-finish-field').hidden = state.finish !== 'Custom';
   updateFinishPreview();
+  renderSummary();
+});
+$('#custom-finish').addEventListener('input', event => {
+  state.customFinish = event.target.value.trim();
   renderSummary();
 });
 $('#finish-colours').addEventListener('change', event => {
@@ -565,7 +572,7 @@ $('#quantity-value').addEventListener('input', event => {
   $('#preview-quantity').textContent = String(state.quantity).padStart(2, '0') + ' WHEELS';
   renderSummary();
 });
-['order-notes','custom-colour','contact-name','contact-email','contact-phone','contact-country'].forEach(id => {
+['order-notes','custom-colour','custom-finish','contact-name','contact-email','contact-phone','contact-country'].forEach(id => {
   const field = $('#' + id);
   field.addEventListener('input', renderSummary);
   field.addEventListener('change', renderSummary);
@@ -588,7 +595,8 @@ function renderSummary() {
     ['Rear', fieldValue('rear-diameter') + ' × ' + fieldValue('rear-width') + 'J / ET' + fieldValue('rear-offset') + (fieldValue('rear-tyre') ? ' · ' + fieldValue('rear-tyre') : '')],
     ['PCD / Centre Bore', fieldValue('pcd') + ' / ' + fieldValue('centre-bore') + ' mm'],
     ['Bolt / Load', fieldValue('bolt-spec') + ' / ' + (fieldValue('load-rating') ? fieldValue('load-rating') + ' kg' : '')],
-    ['Finish', state.finish + ' · ' + state.colour + (state.colour === 'Custom Colour' && fieldValue('custom-colour') ? ' (' + fieldValue('custom-colour') + ')' : '')],
+    ['Surface treatment', state.finish + (state.finish === 'Custom' && fieldValue('custom-finish') ? ' (' + fieldValue('custom-finish') + ')' : '')],
+    ['Colour', state.colour + (state.colour === 'Custom Colour' && fieldValue('custom-colour') ? ' (' + fieldValue('custom-colour') + ')' : '')],
     ['Fitment record', state.fitmentRecord ? state.fitmentRecord.title + ' · ' + state.fitmentRecord.fitmentType : 'No database record selected'],
     ['Fitment source', state.fitmentSource === 'wheel-size' ? 'Wheel Size database · Unmodified' : state.fitmentSource === 'wheel-size-modified' ? 'Wheel Size database · User modified' : 'Manual specification'],
     ['Original database specification', state.fitmentRecord ? 'Front ' + state.fitmentRecord.data.diameter[0] + ' × ' + state.fitmentRecord.data.front[0] + 'J / ET' + state.fitmentRecord.data.front[1] + ' · Rear ' + state.fitmentRecord.data.diameter[1] + ' × ' + state.fitmentRecord.data.rear[0] + 'J / ET' + state.fitmentRecord.data.rear[1] : '—'],
@@ -668,6 +676,10 @@ function validateStep(index) {
     }
     return true;
   }
+  if (index === 1 && state.finish === 'Custom' && !fieldValue('custom-finish')) {
+    validationError('Enter the custom surface treatment reference.', 1);
+    return false;
+  }
   if (index === 1 && state.colour === 'Custom Colour' && !fieldValue('custom-colour')) {
     validationError('Enter the custom colour reference.', 1);
     return false;
@@ -711,6 +723,7 @@ async function submitConfiguration() {
     fitment_source: state.fitmentSource,
     wheel_specification: Object.fromEntries(fieldIds.map(id => [id, fieldValue(id)])),
     finish: state.finish,
+    custom_finish: fieldValue('custom-finish'),
     colour: state.colour,
     custom_colour: fieldValue('custom-colour'),
     quantity: state.quantity,
