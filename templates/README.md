@@ -6,8 +6,8 @@ Standalone Vite project containing the Porsche Design System v4 Landing Page sou
 - Upstream: https://github.com/porsche-design-system/examples (branch `v4`)
 - Original template: `templates/src/landing-page/1/`
 - PDS Components JS: 4.8.0; Tailwind CSS: 4.3.3; Vite: 8.3.2
-- Only media assets referenced by this page are included.
-- User has confirmed authorization for production use of the supplied Porsche media.
+- HTML, CSS and page JavaScript are retained as upstream source.
+- The user confirms authorization for production use of the supplied Porsche media.
 
 ## Requirements
 Node.js >= 22.23.4 and npm.
@@ -21,4 +21,13 @@ npm run preview
 ```
 Build output: `dist/`.
 
-HTML, CSS and page JavaScript are retained as upstream source. The Vite config is standalone for this one-page template, rather than inheriting the upstream monorepo configuration. The page still contains demonstration copy and placeholder links.
+## Media status
+The poster and all eight referenced WebP images are included in `public/assets/`.
+The two original hero video files are not yet in this repository because the GitHub binary transfer for the multi-megabyte video files failed:
+- MP4: https://raw.githubusercontent.com/porsche-design-system/examples/v4/templates/public/assets/mood-porsche-gts.mp4
+- WebM: https://raw.githubusercontent.com/porsche-design-system/examples/v4/templates/public/assets/mood-porsche-gts.webm
+
+Place those two files in `public/assets/` with the exact filenames above to restore the hero video. The poster fallback is already included.
+
+## Build configuration
+`vite.config.js` is a standalone single-page adaptation of the upstream template workspace configuration. It injects the Porsche Design System component chunks, fonts, icons and loader, and uses Tailwind CSS 4 with Lightning CSS.
