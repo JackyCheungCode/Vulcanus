@@ -290,3 +290,20 @@ html,body.vw-configure-body{margin:0!important;padding-top:0!important}
     min-height: 40px;
   }
 }
+
+
+/* Grouped configuration review and single footer submission action. */
+.vw-panel-footer{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(150px,220px);align-items:center;column-gap:26px}
+#review-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.vw-review-group{min-width:0;padding:0 0 18px;border-bottom:1px solid #e5e5e5}
+.vw-review-group h4{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#555}
+.vw-review-group__rows{display:grid;gap:10px;margin:0}
+.vw-review-row{display:grid;grid-template-columns:minmax(112px,.7fr) minmax(0,1.3fr);gap:12px;align-items:start}
+.vw-review-row dt{font-size:12px;color:#6b6b6b}
+.vw-review-row dd{margin:0;min-width:0;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+#step-next{min-width:0;width:100%}
+@media(max-width:640px){
+  .vw-panel-footer{grid-template-columns:44px minmax(0,1fr) minmax(116px,150px);column-gap:16px}
+  #review-summary{grid-template-columns:minmax(0,1fr);gap:18px}
+  .vw-review-row{grid-template-columns:minmax(104px,.7fr) minmax(0,1.3fr);gap:10px}
+}
