@@ -91,12 +91,6 @@ function fillMakeSelect(items) {
     selected.append(document.createTextNode(option.textContent.trim()));
   });
 }
-function makeSelectOption(label, value) {
-  const option = document.createElement('p-select-option');
-  option.value = value;
-  option.textContent = label;
-  return option;
-}
 function renderCountryOptions() {
   const select = $('#contact-country');
   const selected = $('#contact-country-selected');
