@@ -23,7 +23,7 @@ const products=[
     "design": "Split-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/7089233053_09b5c59df2_o-PNG-large-33-1-v1.png?v=1781251902&width=800",
     "source": "https://www.forgeline.com/products/ga3"
   },
   {
@@ -34,7 +34,7 @@ const products=[
     "design": "Split-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GA3-6-PNG-1024x1024-large-53-1-v1.png?v=1781269819&width=800",
     "source": "https://www.forgeline.com/products/ga3-6"
   },
   {
@@ -45,7 +45,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/untitled-large-4696-v1.webp?v=1773959139&width=800",
     "source": "https://www.forgeline.com/products/ge3r"
   },
   {
@@ -56,7 +56,7 @@ const products=[
     "design": "5-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GF3graph-large-105-1-v1.png?v=1781264337&width=800",
     "source": "https://www.forgeline.com/products/gf3"
   },
   {
@@ -67,7 +67,7 @@ const products=[
     "design": "5-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GF3-opnlug-1024x1024-large-112-1-v1.png?v=1781253349&width=800",
     "source": "https://www.forgeline.com/products/gf3-open-lug"
   },
   {
@@ -78,7 +78,7 @@ const products=[
     "design": "Y-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GW3_Silver-PNG-large-41-1-v1.png?v=1781264348&width=800",
     "source": "https://www.forgeline.com/products/gw3"
   },
   {
@@ -89,7 +89,7 @@ const products=[
     "design": "Mesh",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GX3CenterLOCK-large-38--v.webp?v=1773958115&width=800",
     "source": "https://www.forgeline.com/products/gx3"
   },
   {
@@ -111,7 +111,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/gz3transmoke-large-3522-v1.png?v=1773958134&width=800",
     "source": "https://www.forgeline.com/products/gz3"
   },
   {
@@ -133,7 +133,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/ts3rhypersilvertransbgsquare1080pxcopy-large-3545-v1.webp?v=1781269510&width=800",
     "source": "https://www.forgeline.com/products/ts3r"
   },
   {
@@ -144,7 +144,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/7089230201_59d6d07355_o-PNG-large-24-3-v1.png?v=1781219969&width=800",
     "source": "https://www.forgeline.com/products/wc3"
   },
   {
@@ -166,7 +166,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/021.251204hs01persphypersilver1024-large-5687-v1.webp?v=1773959496&width=800",
     "source": "https://www.forgeline.com/products/hs01c"
   },
   {
@@ -199,7 +199,7 @@ const products=[
     "design": "5-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/AR1-PrlGry-1024x1024-large-77-1-v1.png?v=1781266841&width=800",
     "source": "https://www.forgeline.com/products/ar1"
   },
   {
@@ -210,7 +210,7 @@ const products=[
     "design": "5-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/CF1-TRANS-SMOKE-WEB-PNG-large-66-1-v1.png?v=1781269594&width=800",
     "source": "https://www.forgeline.com/products/cf1"
   },
   {
@@ -221,7 +221,7 @@ const products=[
     "design": "Y-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/VX1BrushedFace-PNG-large-88-4-v1.png?v=1781219910&width=800",
     "source": "https://www.forgeline.com/products/vx1"
   }
 ];
