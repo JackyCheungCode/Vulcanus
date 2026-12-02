@@ -20,30 +20,30 @@ const navigationPhotos = {
 
 const sections = [
   {
-    title: 'BY CONSTRUCTION',
+    title: 'By Construction',
     items: [
-      ['MONOBLOCK', '/wheels/construction/monoblock/', navigationPhotos.monoblock],
-      ['TWO-PIECE', '/wheels/construction/two-piece/', navigationPhotos.twoPiece],
-      ['THREE-PIECE', '/wheels/construction/three-piece/', navigationPhotos.threePiece],
+      ['Monoblock', '/wheels/construction/monoblock/', navigationPhotos.monoblock, ['Lightweight', 'High Rigidity', 'Precision']],
+      ['Two-Piece', '/wheels/construction/two-piece/', navigationPhotos.twoPiece, ['Custom Offset', 'Modular Design', 'Custom Fitment']],
+      ['Three-Piece', '/wheels/construction/three-piece/', navigationPhotos.threePiece, ['Rebuildable', 'Custom Width', 'Bespoke Finish']],
     ],
   },
   {
-    title: 'BY DESIGN',
+    title: 'By Design',
     items: [
-      ['DESIGN DIRECTORY', '/wheels/design/', navigationPhotos.designDirectory],
-      ['Y-SPOKE', '/wheels/design/y-spoke/', navigationPhotos.ySpoke],
-      ['MULTI-SPOKE', '/wheels/design/multi-spoke/', navigationPhotos.multiSpoke],
-      ['MESH', '/wheels/design/mesh/', navigationPhotos.mesh],
-      ['DEEP DISH', '/wheels/design/deep-dish/', navigationPhotos.deepDish],
-      ['SPLIT-SPOKE', '/wheels/design/split-spoke/', navigationPhotos.splitSpoke],
+      ['Design Directory', '/wheels/design/', navigationPhotos.designDirectory, ['Explore Designs', 'Multiple Styles', 'Custom Options']],
+      ['Y-Spoke', '/wheels/design/y-spoke/', navigationPhotos.ySpoke, ['Clean Geometry', 'Sporting Character', 'Lightweight']],
+      ['Multi-Spoke', '/wheels/design/multi-spoke/', navigationPhotos.multiSpoke, ['Intricate Details', 'Visual Balance', 'Distinctive Style']],
+      ['Mesh', '/wheels/design/mesh/', navigationPhotos.mesh, ['Classic Styling', 'Complex Geometry', 'Timeless Appeal']],
+      ['Deep Dish', '/wheels/design/deep-dish/', navigationPhotos.deepDish, ['Deep Lip', 'Concave Profile', 'Bold Stance']],
+      ['Split-Spoke', '/wheels/design/split-spoke/', navigationPhotos.splitSpoke, ['Dynamic Profile', 'Visual Depth', 'Modern Styling']],
     ],
   },
   {
-    title: 'BY PERFORMANCE',
+    title: 'By Performance',
     items: [
-      ['STREET', '/wheels/purpose/street/', navigationPhotos.street],
-      ['SPORT', '/wheels/performance/sport/', navigationPhotos.sport],
-      ['MOTORSPORT', '/wheels/performance/motorsport/', navigationPhotos.motorsport],
+      ['Street', '/wheels/purpose/street/', navigationPhotos.street, ['Daily Driving', 'Refined Style', 'Ride Comfort']],
+      ['Sport', '/wheels/performance/sport/', navigationPhotos.sport, ['Agile Handling', 'Responsive Control', 'Road Performance']],
+      ['Motorsport', '/wheels/performance/motorsport/', navigationPhotos.motorsport, ['Competition Use', 'High Strength', 'Track Focused']],
     ],
   },
 ];
@@ -54,7 +54,7 @@ const sections = [
  * anchor and restrained photographic imagery. Porsche campaign photography
  * is used as full-bleed tile imagery with a contrast gradient for legible labels.
  */
-function makeModelNavigationTile([title, href, image], modifier = '') {
+function makeModelNavigationTile([title, href, image, tags = []], modifier = '') {
   const tile = document.createElement('a');
   tile.className = `vw-model-navigation-tile${modifier ? ` ${modifier}` : ''}`;
   tile.href = href;
@@ -63,6 +63,18 @@ function makeModelNavigationTile([title, href, image], modifier = '') {
   const heading = document.createElement('span');
   heading.className = 'vw-model-navigation-tile__title';
   heading.textContent = title;
+
+  const details = document.createElement('span');
+  details.className = 'vw-model-navigation-tile__details';
+  const tagList = document.createElement('span');
+  tagList.className = 'vw-model-navigation-tile__tags';
+  tags.forEach(tag => {
+    const tagElement = document.createElement('span');
+    tagElement.className = 'vw-model-navigation-tile__tag';
+    tagElement.textContent = tag;
+    tagList.append(tagElement);
+  });
+  details.append(tagList);
 
   const visual = document.createElement('span');
   visual.className = 'vw-model-navigation-tile__visual';
@@ -76,7 +88,7 @@ function makeModelNavigationTile([title, href, image], modifier = '') {
   img.referrerPolicy = 'no-referrer';
   visual.append(img);
 
-  tile.append(heading, visual);
+  tile.append(heading, details, visual);
   return tile;
 }
 
@@ -94,13 +106,13 @@ function installForgedWheelsNavigation() {
   const root = document.createElement('p-drilldown-item');
   root.className = 'vw-model-navigation-grid';
   root.setAttribute('identifier', 'forged-wheels');
-  root.setAttribute('label', 'FORGED WHEELS');
+  root.setAttribute('label', 'Forged Wheels');
   root.style.setProperty('--p-drilldown-grid-template', 'auto / minmax(0, 1fr)');
   root.style.setProperty('--p-drilldown-gap', '16px');
 
   root.append(
     makeModelNavigationTile(
-      ['ALL FORGED WHEELS', '/', navigationPhotos.all],
+      ['All Forged Wheels', '/', navigationPhotos.all, ['Custom Fitment', 'Forged Precision', 'Premium Finishes']],
       'vw-model-navigation-tile--featured'
     )
   );
