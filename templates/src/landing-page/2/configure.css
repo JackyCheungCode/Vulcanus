@@ -78,3 +78,22 @@ p-fieldset{display:block;min-width:0;margin:0 0 22px}
 .vw-select-selected p-flag{display:inline-flex;flex:none}
 .vw-select-selected img{object-fit:contain}
 #vehicle-make p-select-option img{vertical-align:middle}
+
+
+/* Finish selection: native PDS radio controls with representative material swatches. */
+.vw-finish-options,.vw-colour-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vw-finish-options .vw-finish-option,.vw-colour-options .vw-colour-option{min-width:0}
+.vw-colour-options .vw-colour-option{position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px}
+.vw-colour-options .vw-colour-option::before{content:"";display:block;flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:#222}
+.vw-colour-options .vw-colour-option[value="Satin Black"]::before{background:#292929}
+.vw-colour-options .vw-colour-option[value="Gloss Black"]::before{background:linear-gradient(135deg,#080808 0%,#555 48%,#111 100%)}
+.vw-colour-options .vw-colour-option[value="Titanium"]::before{background:linear-gradient(135deg,#73777b,#c3c6c8 48%,#62666a)}
+.vw-colour-options .vw-colour-option[value="Brushed Silver"]::before{background:repeating-linear-gradient(0deg,#aeb2b5 0 2px,#e2e4e5 2px 3px)}
+.vw-colour-options .vw-colour-option[value="Champagne Gold"]::before{background:linear-gradient(135deg,#9c8050,#e2cb91 48%,#ad925f)}
+.vw-colour-options .vw-colour-option[value="Bronze"]::before{background:linear-gradient(135deg,#62452e,#b18a5c 48%,#705037)}
+.vw-colour-options .vw-colour-option[value="Arctic White"]::before{background:linear-gradient(135deg,#fff,#e5e7e9);border-color:#b9bdc1}
+.vw-colour-options .vw-colour-option[value="Custom Colour"]::before{background:conic-gradient(#d64b4b,#e6bd45,#69a96c,#5c83c9,#a36ac5,#d64b4b)}
+.vw-colour-options .vw-colour-option[checked]::after,.vw-colour-options .vw-colour-option[aria-checked="true"]::after{content:"";position:absolute;inset:3px;border:1px solid currentColor;border-radius:4px;pointer-events:none}
+.vw-custom-colour,.vw-custom-colour p-input-text{width:100%}
+#preview-disclaimer{max-width:560px}
+@media(max-width:640px){.vw-finish-options,.vw-colour-options{grid-template-columns:minmax(0,1fr)}.vw-colour-options .vw-colour-option{min-height:58px}}
