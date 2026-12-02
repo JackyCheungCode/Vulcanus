@@ -1,23 +1,8 @@
 import './style.css';
+import './forged-navigation.js';
 
-const navDrilldown = document.getElementById('nav-drilldown');
-const navButton = document.getElementById('nav-button');
 const selectRegion = document.querySelector('p-select[name="region"]');
 const selectRegionSelectedSlot = selectRegion?.querySelector('[slot="selected"]');
-
-if (navDrilldown && navButton) {
-  navButton.addEventListener('click', () => {
-    navDrilldown.open = true;
-  });
-
-  navDrilldown.addEventListener('dismiss', (e) => {
-    e.target.open = false;
-  });
-
-  navDrilldown.addEventListener('update', (e) => {
-    e.target.activeIdentifier = e.detail.activeIdentifier;
-  });
-}
 
 const regionMap = {
   cn: 'China', jp: 'Japan', kr: 'South Korea', at: 'Austria', fr: 'France',
