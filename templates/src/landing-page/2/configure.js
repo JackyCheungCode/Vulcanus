@@ -421,7 +421,7 @@ async function loadVehicleFitment() {
   } finally {
     if (fitmentSearchController === controller) {
       fitmentSearchController = null;
-      button.disabled = false;
+      button.disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year && state.vehicle.trim);
       button.textContent = 'SEARCH WHEEL SIZES';
     }
   }
@@ -451,9 +451,12 @@ $('#vehicle-make').addEventListener('change', async event => {
   $('#fitment-results').hidden = true;
   renderSummary();
   try {
-    await loadCatalog('models', { make: state.vehicle.make }, $('#vehicle-model'), 'Select Model');
+    const requestedMake = state.vehicle.make;
+    await loadCatalog('models', { make: requestedMake }, $('#vehicle-model'), 'Select Model');
+    if (requestedMake !== state.vehicle.make) return;
     setApiStatus('Select a model to continue.');
   } catch (error) {
+    if (error.name === 'AbortError' || !state.vehicle.make) return;
     resetSelect($('#vehicle-model'), 'Catalog unavailable');
     setApiStatus(error.message, 'error');
   }
@@ -470,8 +473,11 @@ $('#vehicle-model').addEventListener('change', async event => {
   $('#fitment-results').hidden = true;
   renderSummary();
   try {
-    await loadCatalog('years', { make: state.vehicle.make, model: state.vehicle.model }, $('#vehicle-year'), 'Select Year');
+    const requestedModel = state.vehicle.model;
+    await loadCatalog('years', { make: state.vehicle.make, model: requestedModel }, $('#vehicle-year'), 'Select Year');
+    if (requestedModel !== state.vehicle.model) return;
   } catch (error) {
+    if (error.name === 'AbortError' || !state.vehicle.model) return;
     resetSelect($('#vehicle-year'), 'Catalog unavailable');
     setApiStatus(error.message, 'error');
   }
@@ -487,8 +493,11 @@ $('#vehicle-year').addEventListener('change', async event => {
   $('#fitment-results').hidden = true;
   renderSummary();
   try {
-    await loadCatalog('modifications', { make: state.vehicle.make, model: state.vehicle.model, year: state.vehicle.year }, $('#vehicle-trim'), 'Select Version');
+    const requestedYear = state.vehicle.year;
+    await loadCatalog('modifications', { make: state.vehicle.make, model: state.vehicle.model, year: requestedYear }, $('#vehicle-trim'), 'Select Version');
+    if (requestedYear !== state.vehicle.year) return;
   } catch (error) {
+    if (error.name === 'AbortError' || !state.vehicle.year) return;
     resetSelect($('#vehicle-trim'), 'Catalog unavailable');
     setApiStatus(error.message, 'error');
   }
