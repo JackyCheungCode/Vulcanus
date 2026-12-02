@@ -6,8 +6,8 @@ import { Features } from 'lightningcss';
 import { defineConfig } from 'vite';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const REGEX_HEAD = /<\/head>/;
-const REGEX_BODY = /<\/body>/;
+const REGEX_HEAD = /<\\/head>/;
+const REGEX_BODY = /<\\/body>/;
 
 const transformIndexHtmlPlugin = () => ({
   name: 'html-transform',
@@ -23,7 +23,7 @@ const transformIndexHtmlPlugin = () => ({
 export default defineConfig({
   root: 'src', publicDir: '../public', base: '/',
   server: { host: true },
-  build: { outDir: '../dist/', emptyOutDir: true, rollupOptions: { input: { 'landing-page': resolve(__dirname, 'src/landing-page/1/index.html') } } },
+  build: { outDir: '../dist/', emptyOutDir: true, rollupOptions: { input: { index: resolve(__dirname, 'src/landing-page/1/index.html') } } },
   css: { transformer: 'lightningcss', lightningcss: { exclude: Features.LightDark } },
   plugins: [transformIndexHtmlPlugin(), tailwindcss()],
 });
