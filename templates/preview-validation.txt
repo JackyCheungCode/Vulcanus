@@ -1,0 +1,3 @@
+Preview validation target: SPORT and MOTORSPORT catalogue pages.
+Source branch: chore/porsche-pds-foundation.
+No production deployment or merge is authorized by this file.
