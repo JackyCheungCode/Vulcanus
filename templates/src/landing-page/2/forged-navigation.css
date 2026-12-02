@@ -139,3 +139,27 @@
     transition: none;
   }
 }
+
+/* Shared Vulcanus site chrome — loaded on every generated page. */
+body > header {
+  z-index: 20;
+  width: 100%;
+  min-height: 80px;
+}
+body > header > div { min-height: 80px; }
+body > header nav,
+body > header #nav-button { flex-shrink: 0; }
+
+body > footer {
+  background: #eeeff2;
+  color: var(--p-color-primary);
+}
+body > footer > form,
+body > footer > nav,
+body > footer > article,
+body > footer > div { box-sizing: border-box; }
+body > footer a { color: inherit; }
+body > footer a:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 3px;
+}
