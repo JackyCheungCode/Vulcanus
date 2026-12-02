@@ -1,33 +1,38 @@
 import './forged-navigation.css';
 
-const wheelBase = 'https://bcforged.com.tw/upload_image/product/';
+// Official Porsche Taiwan campaign photography (Porsche / images-porsche.imgix.net).
+const vehiclePhotos = {
+  side: 'https://images-porsche.imgix.net/-/media/77C85E809B234E09B3F65E29FF111630_1DC8CA4151E9418D93815F42400C1912_Part3_017-Text-Media-Content_01_Mobile_1440x1080_pic2?auto=format&crop=focalpoint&q=80&w=1800',
+  wheel: 'https://images-porsche.imgix.net/-/media/3F582BF536514A1B92101D7097ADCB59_B23D81088B5B467D8FFE6D8B47DFB6D9_Part2_016-Slider_Desktop_5120--2880_pic4?auto=format&crop=focalpoint&q=80&w=1800',
+  hero: 'https://images-porsche.imgix.net/-/media/911carreraTFormosa?auto=format&crop=focalpoint&q=80&w=1800',
+};
 
 const sections = [
   {
     title: 'BY CONSTRUCTION',
     items: [
-      ['MONOBLOCK', '/wheels/construction/monoblock/', 'product_38252.png'],
-      ['TWO-PIECE', '/wheels/construction/two-piece/', 'product_42859.png'],
-      ['THREE-PIECE', '/wheels/construction/three-piece/', 'product_33331.png'],
+      ['MONOBLOCK', '/wheels/construction/monoblock/', vehiclePhotos.wheel],
+      ['TWO-PIECE', '/wheels/construction/two-piece/', vehiclePhotos.side],
+      ['THREE-PIECE', '/wheels/construction/three-piece/', vehiclePhotos.hero],
     ],
   },
   {
     title: 'BY DESIGN',
     items: [
-      ['DESIGN DIRECTORY', '/wheels/design/', 'product_33330.png'],
-      ['Y-SPOKE', '/wheels/design/y-spoke/', 'product_33330.png'],
-      ['MULTI-SPOKE', '/wheels/design/multi-spoke/', 'product_24131.png'],
-      ['MESH', '/wheels/design/mesh/', 'product_32626.png'],
-      ['DEEP DISH', '/wheels/design/deep-dish/', 'product_24130.png'],
-      ['SPLIT-SPOKE', '/wheels/design/split-spoke/', 'product_38251.png'],
+      ['DESIGN DIRECTORY', '/wheels/design/', vehiclePhotos.side],
+      ['Y-SPOKE', '/wheels/design/y-spoke/', vehiclePhotos.wheel],
+      ['MULTI-SPOKE', '/wheels/design/multi-spoke/', vehiclePhotos.side],
+      ['MESH', '/wheels/design/mesh/', vehiclePhotos.wheel],
+      ['DEEP DISH', '/wheels/design/deep-dish/', vehiclePhotos.hero],
+      ['SPLIT-SPOKE', '/wheels/design/split-spoke/', vehiclePhotos.side],
     ],
   },
   {
     title: 'BY PERFORMANCE',
     items: [
-      ['STREET', '/wheels/purpose/street/', 'product_31665.png'],
-      ['SPORT', '/wheels/performance/sport/', 'product_32625.png'],
-      ['MOTORSPORT', '/wheels/performance/motorsport/', 'product_42860.png'],
+      ['STREET', '/wheels/purpose/street/', vehiclePhotos.hero],
+      ['SPORT', '/wheels/performance/sport/', vehiclePhotos.side],
+      ['MOTORSPORT', '/wheels/performance/motorsport/', vehiclePhotos.wheel],
     ],
   },
 ];
@@ -35,9 +40,8 @@ const sections = [
 /**
  * Porsche Design System's Model Navigation is a documented HTML/CSS pattern,
  * not a standalone tile web component. Its defining behaviour is a full-tile
- * anchor, transparent resting surface, and a cut-out vehicle image that shifts
- * toward the inline end on hover. This implementation applies that pattern to
- * the forged-wheel imagery inside the native PDS Drilldown.
+ * anchor and restrained photographic imagery. Porsche campaign photography
+ * is used as full-bleed tile imagery with a contrast gradient for legible labels.
  */
 function makeModelNavigationTile([title, href, image], modifier = '') {
   const tile = document.createElement('a');
@@ -54,7 +58,7 @@ function makeModelNavigationTile([title, href, image], modifier = '') {
   visual.setAttribute('aria-hidden', 'true');
 
   const img = document.createElement('img');
-  img.src = wheelBase + image;
+  img.src = image;
   img.alt = '';
   img.loading = 'lazy';
   img.decoding = 'async';
@@ -87,7 +91,7 @@ function installForgedWheelsNavigation() {
 
   root.append(
     makeModelNavigationTile(
-      ['ALL FORGED WHEELS', '/', 'product_38252.png'],
+      ['ALL FORGED WHEELS', '/', vehiclePhotos.hero],
       'vw-model-navigation-tile--featured'
     )
   );
