@@ -704,7 +704,7 @@ function validationError(message, sectionIndex) {
 let reviewExpanded = false;
 function updateStepButton() {
   $('#footer-product-name').textContent = (product.title || 'FORGED WHEEL').replaceAll('-', ' ').toUpperCase();
-  $('#step-next').textContent = currentStep >= accordions.length - 1 ? 'REVIEW' : 'CONTINUE';
+  $('#step-next').textContent = 'CONTINUE';
   $('#step-next').disabled = isSubmitting;
   $('#review-toggle').disabled = isSubmitting;
 }
@@ -843,6 +843,7 @@ $('#review-toggle').addEventListener('click', () => {
   }
 });
 $('#step-next').addEventListener('click', () => {
+  if (!validateStep(currentStep)) return;
   if (currentStep < accordions.length - 1) {
     setActiveStep(currentStep + 1);
     return;
