@@ -62,6 +62,8 @@ function appendFlag(parent, code, label) {
   if (pdsFlagCodes.has(code)) {
     const flag = document.createElement('p-flag');
     flag.name = code;
+    flag.size = 'medium';
+    flag.setAttribute('size', 'medium');
     flag.setAttribute('aria-label', label + ' flag');
     parent.append(flag);
   } else {
@@ -119,7 +121,7 @@ function fillMakeSelect(items) {
     option.append(document.createTextNode(label));
     options.push(option);
   });
-  select.replaceChildren(...options);
+  replaceSelectOptions(select, options);
   select.value = '';
   select.removeAttribute('disabled');
   select.disabled = false;
@@ -128,6 +130,7 @@ function fillMakeSelect(items) {
 function renderCountryOptions() {
   const select = $('#contact-country');
   const selected = $('#contact-country-selected');
+  if (!select || !selected) return;
   selected.textContent = 'Select Country / Region';
   countryGroups.forEach(group => {
     const optgroup = document.createElement('p-optgroup');
@@ -147,6 +150,7 @@ function renderCountryOptions() {
       : select.value === 'China · Macao SAR' ? 'mo'
       : select.value === 'China · Taiwan' ? 'tw'
       : countryGroups.flatMap(group => group.countries).find(([, label]) => label === select.value)?.[0];
+    if (!selected) return;
     selected.replaceChildren();
     if (code) appendFlag(selected, code, select.value);
     selected.append(document.createTextNode(select.value || ''));
@@ -250,6 +254,11 @@ function selectedValue(event, select) {
   }
   return '';
 }
+function replaceSelectOptions(select, options) {
+  if (!select) throw new Error('Vehicle selector is unavailable. Please reload the configurator.');
+  const namedSlots = [...select.children].filter(child => child.hasAttribute('slot'));
+  select.replaceChildren(...namedSlots, ...options);
+}
 function makeSelectOption(label, value = '') {
   const option = document.createElement('p-select-option');
   option.value = value;
@@ -258,6 +267,7 @@ function makeSelectOption(label, value = '') {
   return option;
 }
 function fillSelect(select, items, placeholder) {
+  if (!select) throw new Error('The requested vehicle selector could not be found.');
   const options = [makeSelectOption(placeholder)];
   const seen = new Set();
   items.forEach(item => {
@@ -268,7 +278,7 @@ function fillSelect(select, items, placeholder) {
       options.push(makeSelectOption(label, value));
     }
   });
-  select.replaceChildren(...options);
+  replaceSelectOptions(select, options);
   select.value = '';
   select.removeAttribute('disabled');
   select.disabled = false;
@@ -277,7 +287,7 @@ function fillSelect(select, items, placeholder) {
   return options.length - 1;
 }
 function resetSelect(select, placeholder) {
-  select.replaceChildren(makeSelectOption(placeholder));
+  replaceSelectOptions(select, [makeSelectOption(placeholder)]);
   select.value = '';
   select.disabled = true;
   select.setAttribute('disabled', '');
@@ -377,6 +387,7 @@ function normalizeFitmentRecords(payload) {
 function renderFitmentOptions(records) {
   const container = $('#fitment-results');
   const track = $('#fitment-options');
+  if (!container || !track) throw new Error('The wheel fitment results panel is unavailable.');
   fitmentRecords = records;
   track.replaceChildren();
   container.hidden = false;
@@ -459,7 +470,7 @@ function clearWheelSpecification() {
   state.fitmentModified = false;
   state.fitmentSource = 'manual';
   fitmentRecords = [];
-  $('#fitment-options').replaceChildren();
+  $('#fitment-options')?.replaceChildren();
   $('#fitment-results').hidden = true;
   $('#manual-fitment').hidden = true;
   $('#wheel-dimensions-fieldset').hidden = true;
@@ -551,7 +562,6 @@ async function handleMakeChange(event) {
   }
 }
 $('#vehicle-make').addEventListener('change', handleMakeChange);
-$('#vehicle-make').addEventListener('update', handleMakeChange);
 async function handleModelChange(event) {
   abortCatalogs('years', 'modifications');
   fitmentSearchController?.abort();
@@ -574,7 +584,6 @@ async function handleModelChange(event) {
   }
 }
 $('#vehicle-model').addEventListener('change', handleModelChange);
-$('#vehicle-model').addEventListener('update', handleModelChange);
 $('#vehicle-year').addEventListener('change', async event => {
   abortCatalogs('modifications');
   fitmentSearchController?.abort();
@@ -657,7 +666,7 @@ $('#quantity-value').addEventListener('input', event => {
   $('#preview-quantity').textContent = String(state.quantity).padStart(2, '0') + ' WHEELS';
   renderSummary();
 });
-['order-notes','custom-colour','custom-finish','contact-name','contact-email','contact-phone','contact-country'].forEach(id => {
+['order-notes','custom-colour','custom-finish','contact-name','contact-email','contact-phone','contact-country','contact-consent'].forEach(id => {
   const field = $('#' + id);
   field.addEventListener('input', renderSummary);
   field.addEventListener('change', renderSummary);
@@ -687,7 +696,8 @@ function renderSummary() {
     ['Original database specification', state.fitmentRecord ? 'Front ' + state.fitmentRecord.data.diameter[0] + ' × ' + state.fitmentRecord.data.front[0] + 'J / ET' + state.fitmentRecord.data.front[1] + ' · Rear ' + state.fitmentRecord.data.diameter[1] + ' × ' + state.fitmentRecord.data.rear[0] + 'J / ET' + state.fitmentRecord.data.rear[1] : '—'],
     ['Quantity', state.quantity + ' wheels'],
     ['Notes', fieldValue('order-notes') || '—'],
-    ['Contact', [fieldValue('contact-name'), fieldValue('contact-email'), fieldValue('contact-country')].filter(Boolean).join(' · ') || '—']
+    ['Contact', [fieldValue('contact-name'), fieldValue('contact-email'), fieldValue('contact-phone'), fieldValue('contact-country')].filter(Boolean).join(' · ') || '—'],
+    ['Contact consent', $('#contact-consent')?.checked ? 'Confirmed' : 'Not confirmed']
   ];
   const summary = $('#review-summary');
   summary.replaceChildren();
@@ -839,11 +849,12 @@ async function submitConfiguration() {
 $('#review-toggle').addEventListener('click', () => {
   reviewExpanded = !reviewExpanded;
   $('#review-panel').hidden = !reviewExpanded;
-  $('#review-toggle').setAttribute('icon', reviewExpanded ? 'arrow-down' : 'arrow-up');
+  $('#review-toggle').textContent = reviewExpanded ? '↓' : '↑';
   $('#review-toggle').setAttribute('aria-label', reviewExpanded ? 'Hide configuration review' : 'Show configuration review');
+  $('#review-toggle').setAttribute('aria-expanded', String(reviewExpanded));
   if (reviewExpanded) {
     renderSummary();
-    $('#review-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#review-panel').scrollTop = 0;
   }
 });
 $('#step-next').addEventListener('click', () => {
@@ -854,10 +865,11 @@ $('#step-next').addEventListener('click', () => {
   }
   reviewExpanded = true;
   $('#review-panel').hidden = false;
-  $('#review-toggle').setAttribute('icon', 'arrow-down');
+  $('#review-toggle').textContent = '↓';
   $('#review-toggle').setAttribute('aria-label', 'Hide configuration review');
+  $('#review-toggle').setAttribute('aria-expanded', 'true');
   renderSummary();
-  $('#review-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#review-panel').scrollTop = 0;
 });
 $('#submit-configuration').addEventListener('click', submitConfiguration);
 
