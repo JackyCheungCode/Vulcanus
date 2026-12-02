@@ -3,6 +3,114 @@ import './configure.css';
 import './forged-navigation.js';
 
 const $ = (selector) => document.querySelector(selector);
+const pdsFlagCodes = new Set('ad ae al am ar at au az ba bd be bg bh bn bo br by ca ch cl cn co cr cw cy cz de dk do dz ec ee eg es fi fr gb ge gh gi gr gt hn hr ht hu id ie il is it jm jo jp ke kh kr kw kz lb li lk lt lu lv ma mc md me mk mt mu mx my ng nl no nz om pa pe pf ph pk pl pr pt py qa re ro rs ru sa se si sk sv th tn tr tt tw ua us uy uz ve vn za ae il mo hk'.split(' '));
+const countryGroups = [
+  { continent: 'Asia', countries: [
+    ['cn','China (Mainland)'],['hk','China · Hong Kong SAR'],['mo','China · Macao SAR'],['tw','China · Taiwan'],
+    ['jp','Japan'],['kr','South Korea'],['in','India'],['sg','Singapore'],['my','Malaysia'],['th','Thailand'],['id','Indonesia'],['ph','Philippines'],['vn','Vietnam'],['bn','Brunei'],['kh','Cambodia'],['la','Laos'],['mm','Myanmar'],['np','Nepal'],['pk','Pakistan'],['bd','Bangladesh'],['lk','Sri Lanka'],['mn','Mongolia'],['kz','Kazakhstan'],['uz','Uzbekistan'],['ae','United Arab Emirates'],['sa','Saudi Arabia'],['qa','Qatar'],['kw','Kuwait'],['bh','Bahrain'],['om','Oman'],['il','Israel'],['jo','Jordan'],['lb','Lebanon'],['tr','Türkiye'],['ge','Georgia'],['am','Armenia'],['az','Azerbaijan']
+  ]},
+  { continent: 'Europe', countries: [
+    ['gb','United Kingdom'],['ie','Ireland'],['de','Germany'],['fr','France'],['it','Italy'],['es','Spain'],['pt','Portugal'],['nl','Netherlands'],['be','Belgium'],['lu','Luxembourg'],['ch','Switzerland'],['at','Austria'],['se','Sweden'],['no','Norway'],['dk','Denmark'],['fi','Finland'],['is','Iceland'],['pl','Poland'],['cz','Czechia'],['sk','Slovakia'],['hu','Hungary'],['ro','Romania'],['bg','Bulgaria'],['gr','Greece'],['hr','Croatia'],['si','Slovenia'],['rs','Serbia'],['me','Montenegro'],['mk','North Macedonia'],['al','Albania'],['ba','Bosnia and Herzegovina'],['ua','Ukraine'],['ru','Russia'],['ee','Estonia'],['lv','Latvia'],['lt','Lithuania'],['cy','Cyprus'],['mt','Malta'],['mc','Monaco'],['li','Liechtenstein'],['md','Moldova']
+  ]},
+  { continent: 'North America', countries: [
+    ['us','United States'],['ca','Canada'],['mx','Mexico'],['gt','Guatemala'],['cr','Costa Rica'],['pa','Panama'],['hn','Honduras'],['sv','El Salvador'],['do','Dominican Republic'],['jm','Jamaica'],['tt','Trinidad and Tobago'],['ht','Haiti']
+  ]},
+  { continent: 'South America', countries: [
+    ['br','Brazil'],['ar','Argentina'],['cl','Chile'],['co','Colombia'],['pe','Peru'],['uy','Uruguay'],['py','Paraguay'],['bo','Bolivia'],['ec','Ecuador'],['ve','Venezuela']
+  ]},
+  { continent: 'Africa', countries: [
+    ['za','South Africa'],['eg','Egypt'],['ma','Morocco'],['dz','Algeria'],['tn','Tunisia'],['ng','Nigeria'],['gh','Ghana'],['ke','Kenya'],['et','Ethiopia'],['tz','Tanzania'],['ug','Uganda'],['rw','Rwanda'],['sn','Senegal'],['ci',"Côte d’Ivoire"],['cm','Cameroon'],['ao','Angola'],['mz','Mozambique'],['mu','Mauritius']
+  ]},
+  { continent: 'Oceania', countries: [
+    ['au','Australia'],['nz','New Zealand'],['fj','Fiji'],['pg','Papua New Guinea']
+  ]}
+];
+function safeImageUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  try {
+    const url = new URL(value, location.origin);
+    return url.protocol === 'https:' || url.origin === location.origin ? url.href : '';
+  } catch { return ''; }
+}
+function appendFlag(parent, code, label) {
+  if (pdsFlagCodes.has(code)) {
+    const flag = document.createElement('p-flag');
+    flag.name = code;
+    flag.setAttribute('aria-label', label + ' flag');
+    parent.append(flag);
+  } else {
+    const image = document.createElement('img');
+    image.src = 'https://flagcdn.com/w40/' + code + '.png';
+    image.alt = label + ' flag';
+    image.loading = 'lazy';
+    image.width = 24;
+    image.height = 16;
+    parent.append(image);
+  }
+}
+function fillMakeSelect(items) {
+  const select = $('#vehicle-make');
+  const selected = $('#vehicle-make-selected');
+  const placeholder = makeSelectOption('Select Make', '');
+  placeholder.disabled = true;
+  const options = [placeholder];
+  items.forEach(item => {
+    const value = itemValue(item);
+    const label = itemLabel(item);
+    if (!value || !label) return;
+    const option = document.createElement('p-select-option');
+    option.value = value;
+    const rawLogo = item.logo ?? item.logo_url ?? item.image ?? item.image_url ?? item.icon ?? '';
+    const logo = safeImageUrl(typeof rawLogo === 'object' ? rawLogo.url ?? rawLogo.src : rawLogo);
+    if (logo) {
+      const image = document.createElement('img');
+      image.src = logo;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.width = 40;
+      image.height = 30;
+      option.append(image);
+    }
+    option.append(document.createTextNode(label));
+    options.push(option);
+  });
+  select.replaceChildren(...options);
+  select.value = '';
+  selected.replaceChildren();
+}
+function makeSelectOption(label, value) {
+  const option = document.createElement('p-select-option');
+  option.value = value;
+  option.textContent = label;
+  return option;
+}
+function renderCountryOptions() {
+  const select = $('#contact-country');
+  const selected = $('#contact-country-selected');
+  countryGroups.forEach(group => {
+    const optgroup = document.createElement('p-optgroup');
+    optgroup.label = group.continent;
+    group.countries.forEach(([code, label]) => {
+      const option = document.createElement('p-select-option');
+      option.value = label;
+      appendFlag(option, code, label);
+      option.append(document.createTextNode(label));
+      optgroup.append(option);
+    });
+    select.append(optgroup);
+  });
+  select.addEventListener('change', () => {
+    const code = select.value === 'China (Mainland)' ? 'cn'
+      : select.value === 'China · Hong Kong SAR' ? 'hk'
+      : select.value === 'China · Macao SAR' ? 'mo'
+      : select.value === 'China · Taiwan' ? 'tw'
+      : countryGroups.flatMap(group => group.countries).find(([, label]) => label === select.value)?.[0];
+    selected.replaceChildren();
+    if (code) appendFlag(selected, code, select.value);
+    selected.append(document.createTextNode(select.value || ''));
+  });
+}
+
 const params = new URLSearchParams(location.search);
 const product = {
   title: params.get('product') || 'Forged Wheel',
