@@ -25,6 +25,11 @@ jobs:
       - name: Build all Vite entries
         working-directory: templates
         run: npm run build
-      - name: Verify 3-Piece build output
+      - name: Verify catalogue build outputs
         working-directory: templates
-        run: test -s dist/wheels/construction/three-piece/index.html && test -s dist/assets
+        run: |
+          test -s dist/wheels/construction/three-piece/index.html
+          test -s dist/wheels/performance/sport/index.html
+          test -s dist/wheels/performance/motorsport/index.html
+          test -s dist/assets/wheel-sport.svg
+          test -s dist/assets/wheel-motorsport.svg
