@@ -55,6 +55,12 @@ jobs:
           test -s dist/assets/mood-porsche-gts.webp
           test -s dist/wheels/performance/sport/index.html
           test -s dist/wheels/performance/motorsport/index.html
+          test -s dist/wheels/design/index.html
+          test -s dist/wheels/design/y-spoke/index.html
+          test -s dist/wheels/design/multi-spoke/index.html
+          test -s dist/wheels/design/mesh/index.html
+          test -s dist/wheels/design/deep-dish/index.html
+          test -s dist/wheels/design/split-spoke/index.html
 
       - name: Validate Workers configuration without deploying
         run: npx cf deploy ./dist --dry-run
