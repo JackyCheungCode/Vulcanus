@@ -10,8 +10,6 @@
   min-width: 0;
 }
 
-#nav-drilldown p-drilldown-link.vw-menu-entry__unused { display: block; }
-
 #nav-drilldown p-drilldown-link.vw-menu-entry > a.vw-menu-entry__anchor {
   display: block;
   box-sizing: border-box;
