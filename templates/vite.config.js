@@ -6,8 +6,8 @@ import { Features } from 'lightningcss';
 import { defineConfig } from 'vite';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const REGEX_HEAD = /<\\/head>/;
-const REGEX_BODY = /<\\/body>/;
+const REGEX_HEAD = /<\/head>/;
+const REGEX_BODY = /<\/body>/;
 
 const transformIndexHtmlPlugin = () => ({
   name: 'html-transform',
