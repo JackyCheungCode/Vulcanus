@@ -141,6 +141,8 @@ const state = {
   sameSetup: false
 };
 const accordions = [...document.querySelectorAll('.vw-config-accordion')];
+let currentStep = 0;
+let isSubmitting = false;
 const apiStatus = $('#api-status');
 let fitmentRecords = [];
 
@@ -506,7 +508,7 @@ $('#finish-colours').addEventListener('change', event => {
   renderSummary();
 });
 $('#quantity-value').addEventListener('input', event => {
-  state.quantity = Math.max(4, Math.floor(Number(event.target.value) || 4));
+  state.quantity = Math.min(999, Math.max(4, Math.floor(Number(event.target.value) || 4)));
   $('#quantity-value').value = String(state.quantity);
   $('#preview-quantity').textContent = String(state.quantity).padStart(2, '0') + ' WHEELS';
   renderSummary();
@@ -535,8 +537,10 @@ function renderSummary() {
     ['PCD / Centre Bore', fieldValue('pcd') + ' / ' + fieldValue('centre-bore') + ' mm'],
     ['Bolt / Load', fieldValue('bolt-spec') + ' / ' + (fieldValue('load-rating') ? fieldValue('load-rating') + ' kg' : '')],
     ['Finish', state.finish + ' · ' + state.colour + (state.colour === 'Custom Colour' && fieldValue('custom-colour') ? ' (' + fieldValue('custom-colour') + ')' : '')],
+    ['Fitment source', state.fitmentSource === 'wheel-size' ? 'Wheel Size database' : state.fitmentSource === 'wheel-size-modified' ? 'Wheel Size database · Modified' : 'Manual specification'],
     ['Quantity', state.quantity + ' wheels'],
-    ['Notes', fieldValue('order-notes') || '—']
+    ['Notes', fieldValue('order-notes') || '—'],
+    ['Contact', [fieldValue('contact-name'), fieldValue('contact-email'), fieldValue('contact-country')].filter(Boolean).join(' · ') || '—']
   ];
   const summary = $('#review-summary');
   summary.replaceChildren();
@@ -554,6 +558,17 @@ function validationError(message, sectionIndex) {
   setSubmitStatus(message, 'error');
   openSection(sectionIndex);
 }
+function updateStepButton() {
+  const button = $('#step-next');
+  button.textContent = currentStep === accordions.length - 1 ? 'SUBMIT' : 'CONTINUE';
+}
+function setActiveStep(index) {
+  currentStep = Math.max(0, Math.min(index, accordions.length - 1));
+  $('#submit-status').hidden = true;
+  openSection(currentStep);
+  updateStepButton();
+  if (currentStep === accordions.length - 1) renderSummary();
+}
 function initializeAccordions() {
   accordions.forEach((accordion, index) => {
     accordion.open = index === 0;
@@ -561,37 +576,84 @@ function initializeAccordions() {
       const isOpen = Boolean(event.detail?.open);
       accordion.open = isOpen;
       if (isOpen) {
+        currentStep = index;
         accordions.forEach((other, otherIndex) => {
           if (otherIndex !== index) other.open = false;
         });
+        updateStepButton();
+        if (index === accordions.length - 1) renderSummary();
       }
     });
   });
+  updateStepButton();
 }
-
-$('#step-next').addEventListener('click', async () => {
-  syncFitmentState();
-  const requiredDimensions = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
-  if (requiredDimensions.some(id => !fieldValue(id))) {
-    validationError('Complete all required wheel dimensions in Vehicle & Fitment.', 0);
-    return;
+function validateStep(index) {
+  if (index === 0) {
+    syncFitmentState();
+    const required = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
+    if (required.some(id => !fieldValue(id))) {
+      validationError('Complete all required wheel dimensions.', 0);
+      return false;
+    }
+    const ranges = [
+      ['front-diameter',14,24],['rear-diameter',14,24],
+      ['front-width',5,15],['rear-width',5,15],
+      ['front-offset',-30,80],['rear-offset',-30,80]
+    ];
+    for (const [id,min,max] of ranges) {
+      const value = Number(fieldValue(id));
+      if (!Number.isFinite(value) || value < min || value > max) {
+        validationError('Check ' + id.replaceAll('-', ' ') + '. Enter a value from ' + min + ' to ' + max + '.', 0);
+        $('#' + id).focus?.();
+        return false;
+      }
+    }
+    if (!(Number(fieldValue('centre-bore')) > 0)) {
+      validationError('Centre Bore must be greater than zero.', 0);
+      return false;
+    }
+    return true;
+  }
+  if (index === 1 && state.colour === 'Custom Colour' && !fieldValue('custom-colour')) {
+    validationError('Enter the custom colour reference.', 1);
+    return false;
+  }
+  if (index === 2 && (!Number.isInteger(state.quantity) || state.quantity < 4 || state.quantity > 999)) {
+    validationError('Quantity must be between 4 and 999 wheels.', 2);
+    return false;
+  }
+  if (index === 3) {
+    const contact = collectContact();
+    if (!contact.name || !contact.email || !contact.country || !$('#contact-consent').checked) {
+      validationError('Complete your name, email, country / region and consent.', 3);
+      return false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
+      validationError('Enter a valid email address.', 3);
+      return false;
+    }
+  }
+  return true;
+}
+async function submitConfiguration() {
+  if (isSubmitting) return;
+  for (let index = 0; index < 4; index++) {
+    if (!validateStep(index)) {
+      setActiveStep(index);
+      return;
+    }
   }
   const contact = collectContact();
-  if (!contact.name || !contact.email || !contact.country || !$('#contact-consent').checked) {
-    validationError('Complete your name, email, country / region and consent before submitting.', 3);
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
-    validationError('Enter a valid email address.', 3);
-    return;
-  }
-  if (state.colour === 'Custom Colour' && !fieldValue('custom-colour')) {
-    validationError('Enter the custom colour reference.', 1);
-    return;
-  }
   const request = {
     product,
-    vehicle: state.vehicle,
+    vehicle: {
+      ...state.vehicle,
+      fitment_metadata: {
+        source: state.fitmentSource,
+        modified: state.fitmentModified,
+        original_specification: state.fitmentRecord?.data ?? null
+      }
+    },
     fitment_source: state.fitmentSource,
     wheel_specification: Object.fromEntries(fieldIds.map(id => [id, fieldValue(id)])),
     finish: state.finish,
@@ -604,6 +666,7 @@ $('#step-next').addEventListener('click', async () => {
     pricing_mode: 'quote'
   };
   const button = $('#step-next');
+  isSubmitting = true;
   button.disabled = true;
   setSubmitStatus('Saving your configuration securely…', 'info');
   try {
@@ -613,9 +676,18 @@ $('#step-next').addEventListener('click', async () => {
     button.textContent = 'SUBMITTED';
   } catch (error) {
     setSubmitStatus(error.message + ' Your entries remain on this page. Please try again.', 'error');
+    isSubmitting = false;
     button.disabled = false;
-    openSection(3);
+    setActiveStep(3);
   }
+}
+
+$('#step-next').addEventListener('click', async () => {
+  if (currentStep < accordions.length - 1) {
+    if (validateStep(currentStep)) setActiveStep(currentStep + 1);
+    return;
+  }
+  await submitConfiguration();
 });
 
 initializeAccordions();
