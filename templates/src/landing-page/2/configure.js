@@ -222,11 +222,13 @@ function catalogItems(payload, depth = 0) {
 }
 function itemValue(item) {
   if (typeof item === 'string' || typeof item === 'number') return String(item);
-  return String(item.slug ?? item.value ?? item.id ?? item.code ?? item.make?.slug ?? item.model?.slug ?? item.modification?.slug ?? item.year ?? item.production_start_year ?? item.make ?? item.model ?? item.modification ?? item.name ?? item.title ?? item.trim ?? '');
+  const scalar = value => (typeof value === 'string' || typeof value === 'number') ? String(value) : '';
+  return scalar(item.slug) || scalar(item.value) || scalar(item.id) || scalar(item.code) || scalar(item.make?.slug) || scalar(item.model?.slug) || scalar(item.modification?.slug) || scalar(item.year) || scalar(item.production_start_year) || scalar(item.make) || scalar(item.model) || scalar(item.modification) || scalar(item.name) || scalar(item.title) || scalar(item.trim) || '';
 }
 function itemLabel(item) {
   if (typeof item === 'string' || typeof item === 'number') return String(item);
-  return String(item.name ?? item.title ?? item.label ?? item.trim ?? item.model?.name ?? item.make?.name ?? item.modification?.name ?? item.model ?? item.make ?? item.modification ?? item.year ?? item.production_start_year ?? item.slug ?? item.value ?? '');
+  const scalar = value => (typeof value === 'string' || typeof value === 'number') ? String(value) : '';
+  return scalar(item.name) || scalar(item.title) || scalar(item.label) || scalar(item.trim) || scalar(item.model?.name) || scalar(item.make?.name) || scalar(item.modification?.name) || scalar(item.model) || scalar(item.make) || scalar(item.modification) || scalar(item.year) || scalar(item.production_start_year) || scalar(item.slug) || scalar(item.value) || '';
 }
 function selectedValue(event, select) {
   const candidates = [event?.detail?.value, select?.value, event?.target?.value];
@@ -680,9 +682,12 @@ function validationError(message, sectionIndex) {
   setSubmitStatus(message, 'error');
   openSection(sectionIndex);
 }
+let allSectionsExpanded = false;
 function updateStepButton() {
   const button = $('#step-next');
-  button.textContent = currentStep === accordions.length - 1 ? 'SUBMIT' : 'CONTINUE';
+  button.textContent = (product.title || 'FORGED WHEEL').replaceAll('-', ' ').toUpperCase();
+  button.setAttribute('icon', 'arrow-up');
+  button.disabled = isSubmitting;
 }
 function setActiveStep(index) {
   currentStep = Math.max(0, Math.min(index, accordions.length - 1));
@@ -791,7 +796,7 @@ async function submitConfiguration() {
     consent: true,
     pricing_mode: 'quote'
   };
-  const button = $('#step-next');
+  const button = $('#submit-configuration');
   isSubmitting = true;
   button.disabled = true;
   setSubmitStatus('Saving your configuration securely…', 'info');
@@ -808,13 +813,16 @@ async function submitConfiguration() {
   }
 }
 
-$('#step-next').addEventListener('click', async () => {
-  if (currentStep < accordions.length - 1) {
-    if (validateStep(currentStep)) setActiveStep(currentStep + 1);
-    return;
+$('#step-next').addEventListener('click', () => {
+  allSectionsExpanded = !allSectionsExpanded;
+  accordions.forEach(accordion => { accordion.open = allSectionsExpanded; });
+  $('#step-next').setAttribute('icon', allSectionsExpanded ? 'arrow-down' : 'arrow-up');
+  if (allSectionsExpanded) {
+    accordions[0]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    renderSummary();
   }
-  await submitConfiguration();
 });
+$('#submit-configuration').addEventListener('click', submitConfiguration);
 
 initializeAccordions();
 renderCountryOptions();
