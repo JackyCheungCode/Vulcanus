@@ -52,3 +52,6 @@ jobs:
         run: |
           test -s dist/index.html
           test -s dist/assets/mood-porsche-gts.webp
+
+      - name: Validate Workers configuration without deploying
+        run: npx cf deploy ./dist --dry-run
