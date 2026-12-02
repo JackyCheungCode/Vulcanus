@@ -555,7 +555,7 @@ async function loadMakes() {
     const items = catalogItems(payload);
     if (!items.length) throw new Error('The Wheel Size catalog returned no manufacturers.');
     fillMakeSelect(items);
-    setApiStatus('Live vehicle catalog loaded. Select Make, Model, Year and Version.');
+    setApiStatus('Live vehicle catalog loaded. Select Make, Model and Year; Version is an optional refinement.');
   } catch (error) {
     setApiStatus(error.message + ' You can still enter wheel dimensions manually.', 'error');
   }
@@ -631,6 +631,7 @@ $('#vehicle-year').addEventListener('change', async event => {
     const requestedYear = state.vehicle.year;
     await loadCatalog('modifications', { make: state.vehicle.make, model: state.vehicle.model, year: requestedYear }, $('#vehicle-trim'), 'Select Version');
     if (requestedYear !== state.vehicle.year) return;
+    setApiStatus('Vehicle selected. Search wheel sizes now. Choose a version only if you want a more specific result.');
   } catch (error) {
     if (error.name === 'AbortError' || !state.vehicle.year) return;
     resetSelect($('#vehicle-trim'), 'Catalog unavailable');
