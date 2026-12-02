@@ -1,180 +1,138 @@
-/* Porsche Design System Drilldown navigation.
-   The interactive surface is the native p-drilldown-link component.
-   The slotted layout follows the official Porsche Model Navigation tile pattern. */
+/* Porsche Design System v4 — Model Navigation tile pattern.
+   This is intentionally a pattern implementation, not a p-link-tile or
+   p-button-tile: each tile is one full-area navigation anchor. */
 
-#nav-drilldown .vw-forged-root {
-  --p-drilldown-grid-template: auto / minmax(0, 1fr);
-  --p-drilldown-gap: 0px;
+#nav-drilldown .vw-model-navigation-grid {
+  --p-drilldown-grid-template: auto / repeat(2, minmax(0, 1fr));
+  --p-drilldown-gap: 0px 16px;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
 }
 
-#nav-drilldown p-drilldown-link.vw-menu-entry {
-  display: block;
+#nav-drilldown .vw-model-navigation-tile {
+  position: relative;
+  display: flex;
   box-sizing: border-box;
-  width: calc(100% - 32px);
   min-width: 0;
-  margin: 0 16px 8px;
-  padding: 0;
-  border-radius: 12px;
-  background: var(--p-color-background-surface, #f0f0ee);
+  min-height: 132px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   overflow: hidden;
-}
-
-#nav-drilldown p-drilldown-link.vw-menu-entry--all {
-  margin-top: 12px;
-  margin-bottom: 20px;
-}
-
-#nav-drilldown .vw-menu-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 116px;
-  align-items: center;
-  column-gap: 12px;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: 104px;
-  padding: 12px 14px 12px 18px;
-  color: inherit;
-  text-align: start;
-  transition: background-color 160ms ease;
-}
-
-#nav-drilldown .vw-menu-card__copy {
-  display: flex;
-  grid-column: 1;
-  grid-row: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 5px;
-  min-width: 0;
-  text-align: start;
-}
-
-#nav-drilldown .vw-menu-card__title {
-  display: block;
-  max-width: 100%;
+  padding: 16px 12px 16px 20px;
+  border-radius: 8px;
   color: var(--p-color-text-primary, #17191b);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .025em;
-  line-height: 1.3;
-  text-align: start;
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-#nav-drilldown .vw-menu-card__description {
+#nav-drilldown .vw-model-navigation-tile:hover {
+  background: var(--p-color-background-surface-hover, #ededeb);
+}
+
+#nav-drilldown .vw-model-navigation-tile:focus-visible {
+  outline: 2px solid var(--p-color-border-focus, currentColor);
+  outline-offset: -2px;
+}
+
+#nav-drilldown .vw-model-navigation-tile__title {
+  position: relative;
+  z-index: 1;
   display: block;
-  max-width: 100%;
-  color: var(--p-color-text-secondary, #62676b);
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.4;
-  text-align: start;
+  flex: 0 1 48%;
+  min-width: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .015em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
-#nav-drilldown .vw-menu-card__visual {
+#nav-drilldown .vw-model-navigation-tile__visual {
   display: flex;
-  grid-column: 2;
-  grid-row: 1;
+  flex: 1 1 52%;
+  min-width: 0;
+  height: 100px;
   align-items: center;
-  justify-content: center;
-  justify-self: end;
-  width: 116px;
-  height: 80px;
-  min-width: 116px;
-  overflow: visible;
+  justify-content: flex-end;
   pointer-events: none;
 }
 
-#nav-drilldown .vw-menu-card__visual img {
+#nav-drilldown .vw-model-navigation-tile__visual img {
   display: block;
   width: 100%;
   height: 100%;
-  max-width: 100%;
+  max-width: 180px;
   max-height: 100%;
-  margin: 0;
-  padding: 0;
   object-fit: contain;
-  object-position: center;
-  background: transparent;
-  transition: transform 180ms ease;
+  object-position: center right;
+  transform: translateX(0);
+  transition: transform 220ms cubic-bezier(.2, .7, .2, 1);
 }
 
-#nav-drilldown p-drilldown-link.vw-menu-entry:hover {
-  background: var(--p-color-background-surface-hover, #e8e8e5);
+#nav-drilldown .vw-model-navigation-tile:hover .vw-model-navigation-tile__visual img {
+  transform: translateX(5px);
 }
 
-#nav-drilldown p-drilldown-link.vw-menu-entry:hover .vw-menu-card__visual img {
-  transform: translateX(3px);
+#nav-drilldown .vw-model-navigation-tile--featured {
+  grid-column: 1 / -1;
+  min-height: 148px;
+  margin-bottom: 12px;
+  padding-left: 24px;
 }
 
-#nav-drilldown p-drilldown-link.vw-menu-entry:focus-within {
-  outline: 2px solid var(--p-color-border-focus, currentColor);
-  outline-offset: 2px;
+#nav-drilldown .vw-model-navigation-tile--featured .vw-model-navigation-tile__title {
+  font-size: 16px;
 }
 
-#nav-drilldown .vw-menu-group-title {
-  display: block;
+#nav-drilldown .vw-model-navigation-tile--featured .vw-model-navigation-tile__visual {
+  height: 116px;
+}
+
+#nav-drilldown .vw-model-navigation-section {
+  grid-column: 1 / -1;
   box-sizing: border-box;
-  width: calc(100% - 32px);
-  margin: 20px 16px 10px;
-  padding: 0;
+  margin: 18px 0 6px;
+  padding: 0 12px;
   color: var(--p-color-text-secondary, #777b80);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
   line-height: 1.4;
-  text-align: start;
   text-transform: uppercase;
 }
 
-@media (max-width: 600px) {
-  #nav-drilldown p-drilldown-link.vw-menu-entry {
-    width: calc(100% - 24px);
-    margin-right: 12px;
-    margin-left: 12px;
-    margin-bottom: 8px;
-    border-radius: 10px;
+@media (max-width: 760px) {
+  #nav-drilldown .vw-model-navigation-grid {
+    --p-drilldown-grid-template: auto / minmax(0, 1fr);
+    --p-drilldown-gap: 0px;
   }
 
-  #nav-drilldown p-drilldown-link.vw-menu-entry--all {
-    margin-top: 10px;
-    margin-bottom: 18px;
+  #nav-drilldown .vw-model-navigation-tile {
+    min-height: 112px;
+    padding: 12px 14px 12px 18px;
   }
 
-  #nav-drilldown .vw-menu-card {
-    grid-template-columns: minmax(0, 1fr) 104px;
-    column-gap: 8px;
-    min-height: 92px;
-    padding: 10px 10px 10px 14px;
+  #nav-drilldown .vw-model-navigation-tile__visual {
+    height: 84px;
   }
 
-  #nav-drilldown .vw-menu-card__visual {
-    width: 104px;
-    min-width: 104px;
-    height: 72px;
+  #nav-drilldown .vw-model-navigation-tile--featured {
+    min-height: 124px;
   }
 
-  #nav-drilldown .vw-menu-card__title {
-    font-size: 12px;
-  }
-
-  #nav-drilldown .vw-menu-card__description {
-    font-size: 10px;
-  }
-
-  #nav-drilldown .vw-menu-group-title {
-    width: calc(100% - 24px);
-    margin: 18px 12px 9px;
+  #nav-drilldown .vw-model-navigation-tile--featured .vw-model-navigation-tile__visual {
+    height: 100px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #nav-drilldown .vw-menu-card,
-  #nav-drilldown .vw-menu-card__visual img {
+  #nav-drilldown .vw-model-navigation-tile,
+  #nav-drilldown .vw-model-navigation-tile__visual img {
     transition: none;
   }
 }
