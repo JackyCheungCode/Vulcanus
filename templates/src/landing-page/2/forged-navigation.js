@@ -4,7 +4,7 @@ import './forged-navigation.css';
 const vehiclePhotos = {
   side: 'https://images-porsche.imgix.net/-/media/77C85E809B234E09B3F65E29FF111630_1DC8CA4151E9418D93815F42400C1912_Part3_017-Text-Media-Content_01_Mobile_1440x1080_pic2?auto=format&crop=focalpoint&q=80&w=1800',
   wheel: 'https://images-porsche.imgix.net/-/media/3F582BF536514A1B92101D7097ADCB59_B23D81088B5B467D8FFE6D8B47DFB6D9_Part2_016-Slider_Desktop_5120--2880_pic4?auto=format&crop=focalpoint&q=80&w=1800',
-  hero: 'https://images-porsche.imgix.net/-/media/911carreraTFormosa?auto=format&crop=focalpoint&q=80&w=1800',
+  hero: 'https://images-porsche.imgix.net/-/media/13F339DC540845519D86AC34EEFB219A_E39EA611C5A345FEAB0EEA5B545B424C_001-Hero_Desktop_5120x2194_?auto=format&crop=focalpoint&q=80&w=1800',
 };
 
 const sections = [
