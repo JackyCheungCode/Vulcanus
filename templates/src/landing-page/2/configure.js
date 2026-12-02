@@ -139,37 +139,43 @@ function tireLabel(side) {
   return tire?.full ?? tire?.size ?? side?.tire_full ?? side?.tire_size ?? '';
 }
 function normalizeFitmentRecords(payload) {
-  const records = catalogItems(payload);
-  return records.flatMap((record, recordIndex) => {
-    const setups = Array.isArray(record.wheels) && record.wheels.length
-      ? record.wheels
-      : [record.wheel ?? record];
+  return catalogItems(payload).flatMap((record, recordIndex) => {
+    const wheels = Array.isArray(record.wheels) ? record.wheels : [];
+    const stockWheels = wheels.filter(wheel => wheel.is_stock === true);
+    const setups = stockWheels.length ? stockWheels : wheels;
+    const technical = record.technical ?? {};
     return setups.map((setup, setupIndex) => {
-      const front = setup.front ?? setup;
-      const rear = setup.rear ?? setup;
-      const technical = record.technical ?? record;
-      const frontDiameter = nestedNumber(front, ['rim_diameter','rim.diameter','rim_diameter_in']);
-      const rearDiameter = nestedNumber(rear, ['rim_diameter','rim.diameter','rim_diameter_in']) || frontDiameter;
+      const front = setup.front ?? {};
+      const rear = setup.rear ?? front;
+      const fasteners = technical.wheel_fasteners;
+      const bolt = typeof fasteners === 'string'
+        ? fasteners
+        : fasteners?.thread_size ?? fasteners?.thread ?? fasteners?.bolt ?? '';
       const data = {
-        diameter: [frontDiameter, rearDiameter],
+        diameter: [front.rim_diameter ?? front.rim?.diameter ?? '', rear.rim_diameter ?? rear.rim?.diameter ?? front.rim_diameter ?? ''],
         front: [
-          nestedNumber(front, ['rim_width','rim.width','rim_width_in']),
-          nestedNumber(front, ['rim_offset','rim.offset','offset']),
-          tireLabel(front)
+          front.rim_width ?? front.rim?.width ?? '',
+          front.rim_offset ?? front.rim?.offset ?? '',
+          front.tire_full ?? tireLabel(front)
         ],
         rear: [
-          nestedNumber(rear, ['rim_width','rim.width','rim_width_in']),
-          nestedNumber(rear, ['rim_offset','rim.offset','offset']),
-          tireLabel(rear)
+          rear.rim_width ?? rear.rim?.width ?? front.rim_width ?? '',
+          rear.rim_offset ?? rear.rim?.offset ?? front.rim_offset ?? '',
+          rear.tire_full ?? tireLabel(rear)
         ],
         pcd: technical.bolt_pattern ?? technical.pcd ?? '',
-        bore: technical.centre_bore ?? technical.center_bore ?? technical.centre_bore_mm ?? '',
-        bolt: technical.bolt_thread ?? technical.bolt ?? technical.fasteners?.bolt ?? '',
-        load: technical.load_rating ?? technical.max_load ?? ''
+        bore: technical.centre_bore ?? technical.center_bore ?? '',
+        bolt,
+        load: ''
       };
-      const vehicleName = record.modification?.name ?? record.modification ?? record.name ?? '';
-      const generationName = record.generation?.name ?? record.generation ?? '';
-      const title = [vehicleName, generationName, setup.name ?? setup.title].filter(Boolean).join(' · ') || 'Wheel Size specification ' + (recordIndex + 1) + (setups.length > 1 ? '.' + (setupIndex + 1) : '');
+      const generation = record.generation?.name ?? '';
+      const title = [
+        record.name ?? record.trim ?? 'Vehicle fitment',
+        record.trim && record.trim !== record.name ? record.trim : '',
+        generation,
+        setup.is_stock ? 'Original Equipment' : 'Additional Fitment',
+        setups.length > 1 ? 'Option ' + (setupIndex + 1) : ''
+      ].filter(Boolean).join(' · ') || 'Wheel Size record ' + (recordIndex + 1);
       return { title, data, source: 'wheel-size' };
     }).filter(item => item.data.front[0] || item.data.front[1] || item.data.pcd);
   });
