@@ -184,6 +184,8 @@ const accordions = [...document.querySelectorAll('.vw-config-accordion')];
 let currentStep = 0;
 let isSubmitting = false;
 const apiStatus = $('#api-status');
+const catalogControllers = new Map();
+let fitmentSearchController = null;
 let fitmentRecords = [];
 
 function setApiStatus(message, mode = 'info') {
