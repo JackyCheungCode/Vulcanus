@@ -56,17 +56,13 @@ function makeCardContent([title, description, , image], modifier = '') {
 }
 
 function makeMenuLink(item, modifier = '') {
+  // Use Porsche Design System's Drilldown Link as the actual navigation control.
+  // Its own anchor handles pointer, keyboard, focus and navigation behavior.
+  // The slotted content follows Porsche's Model Navigation tile pattern.
   const link = document.createElement('p-drilldown-link');
   link.className = `vw-menu-entry${modifier ? ` ${modifier}` : ''}`;
-
-  // Porsche's Drilldown link component expects a real anchor in its light DOM.
-  // Keeping the destination on that anchor makes the entire card navigate reliably.
-  const anchor = document.createElement('a');
-  anchor.className = 'vw-menu-entry__anchor';
-  anchor.href = item[2];
-  anchor.setAttribute('aria-label', item[0]);
-  anchor.append(makeCardContent(item, modifier === 'vw-menu-entry--all' ? 'vw-menu-card--all' : ''));
-  link.append(anchor);
+  link.setAttribute('href', item[2]);
+  link.append(makeCardContent(item, modifier === 'vw-menu-entry--all' ? 'vw-menu-card--all' : ''));
   return link;
 }
 
@@ -74,8 +70,7 @@ function installForgedWheelsItems() {
   const drilldown = document.getElementById('nav-drilldown');
   if (!drilldown || drilldown.dataset.vulcanusNavigation === 'ready') return;
 
-  // Preserve the original p-drilldown and its external menu trigger.
-  // The item below uses the documented single-column Drilldown layout.
+  // Preserve the original Porsche Drilldown and its external menu trigger.
   drilldown.replaceChildren();
 
   const root = document.createElement('p-drilldown-item');
