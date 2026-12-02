@@ -1,3 +1,5 @@
+import './style.css';
+import './forged-navigation.js';
 import './manufacturing-process.css';
 import { manufacturingSteps, processFaq } from './manufacturing-process-data.js';
 
