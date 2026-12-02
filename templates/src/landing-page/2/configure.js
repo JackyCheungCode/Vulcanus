@@ -102,7 +102,7 @@ function fillMakeSelect(items) {
   });
   select.replaceChildren(...options);
   select.value = '';
-  selected.replaceChildren();
+  selected.replaceChildren(document.createTextNode('Select Make'));
   select.addEventListener('change', () => {
     const option = [...select.querySelectorAll('p-select-option')].find(node => node.value === select.value);
     selected.replaceChildren();
@@ -120,6 +120,7 @@ function fillMakeSelect(items) {
 function renderCountryOptions() {
   const select = $('#contact-country');
   const selected = $('#contact-country-selected');
+  selected.textContent = 'Select Country / Region';
   countryGroups.forEach(group => {
     const optgroup = document.createElement('p-optgroup');
     optgroup.label = group.continent;
