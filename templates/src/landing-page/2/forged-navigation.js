@@ -82,8 +82,8 @@ function installForgedWheelsNavigation() {
   root.className = 'vw-model-navigation-grid';
   root.setAttribute('identifier', 'forged-wheels');
   root.setAttribute('label', 'FORGED WHEELS');
-  root.style.setProperty('--p-drilldown-grid-template', 'auto / repeat(2, minmax(0, 1fr))');
-  root.style.setProperty('--p-drilldown-gap', '0px 16px');
+  root.style.setProperty('--p-drilldown-grid-template', 'auto / minmax(0, 1fr)');
+  root.style.setProperty('--p-drilldown-gap', '0px');
 
   root.append(
     makeModelNavigationTile(
