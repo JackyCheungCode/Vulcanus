@@ -167,8 +167,6 @@ body {
   padding-top: var(--p-spacing-fluid-md);
 }
 .subcategory-card__explore { margin-top: var(--p-spacing-static-sm); }
-.subcategory-card__download { flex: 0 0 auto; }
-.subcategory-card__availability { flex-basis: 100%; }
 
 .fitment-cta {
   display: flex;
