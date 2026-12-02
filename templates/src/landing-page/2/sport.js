@@ -1,6 +1,7 @@
 import './style.css';
 import './monoblock.css';
 import './sport.css';
+import './forged-navigation.js';
 const navDrilldown=document.getElementById('nav-drilldown'),navButton=document.getElementById('nav-button');
 if(navDrilldown&&navButton){navButton.addEventListener('click',()=>{navDrilldown.open=true});navDrilldown.addEventListener('dismiss',e=>{e.target.open=false});navDrilldown.addEventListener('update',e=>{e.target.activeIdentifier=e.detail.activeIdentifier})}
 const products=[
