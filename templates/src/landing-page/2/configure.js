@@ -74,16 +74,34 @@ function appendFlag(parent, code, label) {
     parent.append(image);
   }
 }
+function syncMakeSelectedLabel(value) {
+  const selected = $('#vehicle-make-selected');
+  const option = [...$('#vehicle-make').querySelectorAll('p-select-option')].find(node => String(node.value) === String(value));
+  selected.replaceChildren();
+  if (!option) {
+    selected.textContent = 'Select Make';
+    return;
+  }
+  const image = option.querySelector('img');
+  if (image) {
+    const preview = image.cloneNode();
+    preview.width = 28;
+    preview.height = 21;
+    selected.append(preview);
+  }
+  selected.append(document.createTextNode(option.textContent.trim()));
+}
 function fillMakeSelect(items) {
   const select = $('#vehicle-make');
-  const selected = $('#vehicle-make-selected');
   const placeholder = makeSelectOption('Select Make', '');
   placeholder.disabled = true;
   const options = [placeholder];
+  const seen = new Set();
   items.forEach(item => {
     const value = itemValue(item);
     const label = itemLabel(item);
-    if (!value || !label) return;
+    if (!value || !label || seen.has(value)) return;
+    seen.add(value);
     const option = document.createElement('p-select-option');
     option.value = value;
     const rawLogo = item.logo ?? item.logo_url ?? item.image ?? item.image_url ?? item.icon ?? '';
@@ -102,21 +120,9 @@ function fillMakeSelect(items) {
   });
   select.replaceChildren(...options);
   select.value = '';
-  selected.replaceChildren(document.createTextNode('Select Make'));
-  select.addEventListener('change', event => {
-    const currentValue = selectedValue(event, select);
-    const option = [...select.querySelectorAll('p-select-option')].find(node => node.value === currentValue);
-    selected.replaceChildren();
-    if (!option) return;
-    const image = option.querySelector('img');
-    if (image) {
-      const preview = image.cloneNode();
-      preview.width = 28;
-      preview.height = 21;
-      selected.append(preview);
-    }
-    selected.append(document.createTextNode(option.textContent.trim()));
-  });
+  select.removeAttribute('disabled');
+  select.disabled = false;
+  syncMakeSelectedLabel('');
 }
 function renderCountryOptions() {
   const select = $('#contact-country');
@@ -262,8 +268,11 @@ function fillSelect(select, items, placeholder) {
   });
   select.replaceChildren(...options);
   select.value = '';
-  select.disabled = false;
   select.removeAttribute('disabled');
+  select.disabled = false;
+  select.toggleAttribute('disabled', false);
+  select.setAttribute('aria-disabled', 'false');
+  return options.length - 1;
 }
 function resetSelect(select, placeholder) {
   select.replaceChildren(makeSelectOption(placeholder));
@@ -420,8 +429,11 @@ async function loadCatalog(path, query, select, placeholder) {
     const payload = await apiRequest('/api/wheel-size/' + path, query, { signal: controller.signal });
     if (controller.signal.aborted) return;
     const items = catalogItems(payload);
-    fillSelect(select, items, placeholder);
-    if (!items.length) throw new Error('The Wheel Size catalog returned no options for this selection.');
+    const optionCount = fillSelect(select, items, placeholder);
+    if (!optionCount) {
+      const meta = payload && typeof payload === 'object' ? Object.keys(payload).join(', ') : typeof payload;
+      throw new Error('Wheel Size returned no ' + path + ' options for the selected vehicle (response keys: ' + (meta || 'none') + ').');
+    }
   } catch (error) {
     if (error.name === 'AbortError') return;
     throw error;
@@ -503,18 +515,23 @@ async function loadMakes() {
   }
 }
 
-$('#vehicle-make').addEventListener('change', async event => {
+async function handleMakeChange(event) {
   abortCatalogs('models', 'years', 'modifications');
   fitmentSearchController?.abort();
   clearWheelSpecification();
   state.vehicle.make = selectedValue(event, $('#vehicle-make'));
+  syncMakeSelectedLabel(state.vehicle.make);
   if (!state.vehicle.make) {
     resetSelect($('#vehicle-model'), 'Select Make First');
     setApiStatus('The selected manufacturer value could not be read. Please select Make again.', 'error');
     return;
   }
   state.vehicle.model = state.vehicle.year = state.vehicle.trim = '';
-  resetSelect($('#vehicle-model'), 'Loading Models…');
+  const modelSelect = $('#vehicle-model');
+  modelSelect.replaceChildren(makeSelectOption('Loading Models…'));
+  modelSelect.removeAttribute('disabled');
+  modelSelect.disabled = false;
+  modelSelect.setAttribute('aria-disabled', 'false');
   resetSelect($('#vehicle-year'), 'Select Year');
   resetSelect($('#vehicle-trim'), 'Select Version');
   $('#vehicle-search').disabled = true;
@@ -527,10 +544,12 @@ $('#vehicle-make').addEventListener('change', async event => {
     setApiStatus('Select a model to continue.');
   } catch (error) {
     if (error.name === 'AbortError' || !state.vehicle.make) return;
-    resetSelect($('#vehicle-model'), 'Catalog unavailable');
+    fillSelect($('#vehicle-model'), [], 'Catalog unavailable');
     setApiStatus(error.message, 'error');
   }
-});
+}
+$('#vehicle-make').addEventListener('change', handleMakeChange);
+$('#vehicle-make').addEventListener('update', handleMakeChange);
 $('#vehicle-model').addEventListener('change', async event => {
   abortCatalogs('years', 'modifications');
   fitmentSearchController?.abort();
@@ -682,12 +701,12 @@ function validationError(message, sectionIndex) {
   setSubmitStatus(message, 'error');
   openSection(sectionIndex);
 }
-let allSectionsExpanded = false;
+let reviewExpanded = false;
 function updateStepButton() {
-  const button = $('#step-next');
-  button.textContent = (product.title || 'FORGED WHEEL').replaceAll('-', ' ').toUpperCase();
-  button.setAttribute('icon', 'arrow-up');
-  button.disabled = isSubmitting;
+  $('#footer-product-name').textContent = (product.title || 'FORGED WHEEL').replaceAll('-', ' ').toUpperCase();
+  $('#step-next').textContent = currentStep >= accordions.length - 1 ? 'REVIEW' : 'CONTINUE';
+  $('#step-next').disabled = isSubmitting;
+  $('#review-toggle').disabled = isSubmitting;
 }
 function setActiveStep(index) {
   currentStep = Math.max(0, Math.min(index, accordions.length - 1));
@@ -813,14 +832,27 @@ async function submitConfiguration() {
   }
 }
 
-$('#step-next').addEventListener('click', () => {
-  allSectionsExpanded = !allSectionsExpanded;
-  accordions.forEach(accordion => { accordion.open = allSectionsExpanded; });
-  $('#step-next').setAttribute('icon', allSectionsExpanded ? 'arrow-down' : 'arrow-up');
-  if (allSectionsExpanded) {
-    accordions[0]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+$('#review-toggle').addEventListener('click', () => {
+  reviewExpanded = !reviewExpanded;
+  $('#review-panel').hidden = !reviewExpanded;
+  $('#review-toggle').setAttribute('icon', reviewExpanded ? 'arrow-down' : 'arrow-up');
+  $('#review-toggle').setAttribute('aria-label', reviewExpanded ? 'Hide configuration review' : 'Show configuration review');
+  if (reviewExpanded) {
     renderSummary();
+    $('#review-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+});
+$('#step-next').addEventListener('click', () => {
+  if (currentStep < accordions.length - 1) {
+    setActiveStep(currentStep + 1);
+    return;
+  }
+  reviewExpanded = true;
+  $('#review-panel').hidden = false;
+  $('#review-toggle').setAttribute('icon', 'arrow-down');
+  $('#review-toggle').setAttribute('aria-label', 'Hide configuration review');
+  renderSummary();
+  $('#review-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 $('#submit-configuration').addEventListener('click', submitConfiguration);
 
