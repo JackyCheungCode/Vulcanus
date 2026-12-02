@@ -1,0 +1,29 @@
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { getComponentChunkLinks, getFontLinks, getIconLinks, getLoaderScript, getMetaTagsAndIconLinks } from '@porsche-design-system/components-js/partials';
+import tailwindcss from '@tailwindcss/vite';
+import { Features } from 'lightningcss';
+import { defineConfig } from 'vite';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REGEX_HEAD = /<\\/head>/;
+const REGEX_BODY = /<\\/body>/;
+
+const transformIndexHtmlPlugin = () => ({
+  name: 'html-transform',
+  transformIndexHtml(html) {
+    const headPartials = [
+      getComponentChunkLinks({ components: ['heading', 'text', 'carousel', 'link-tile', 'link-pure', 'link', 'button-pure', 'drilldown', 'select', 'flag', 'wordmark', 'crest'] }),
+      getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
+    ].join('');
+    return html.replace(REGEX_HEAD, `${headPartials}$&`).replace(REGEX_BODY, `${getLoaderScript()}$&`);
+  },
+});
+
+export default defineConfig({
+  root: 'src', publicDir: '../public', base: '/',
+  server: { host: true },
+  build: { outDir: '../dist/', emptyOutDir: true, rollupOptions: { input: { 'landing-page': resolve(__dirname, 'src/landing-page/1/index.html') } } },
+  css: { transformer: 'lightningcss', lightningcss: { exclude: Features.LightDark } },
+  plugins: [transformIndexHtmlPlugin(), tailwindcss()],
+});
