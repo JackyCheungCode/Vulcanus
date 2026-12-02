@@ -539,20 +539,20 @@ $('#same-setup').addEventListener('change', event => {
   }
   renderSummary();
 });
+function updateFinishPreview() {
+  $('#preview-finish').textContent = (state.finish + ' · ' + state.colour).toUpperCase();
+  $('#wheel-stage').dataset.finish = state.finish;
+  $('#wheel-stage').dataset.colour = state.colour;
+}
 $('#finish-process').addEventListener('change', event => {
   state.finish = event.target.value;
-  $('#preview-finish').textContent = state.finish.toUpperCase();
+  updateFinishPreview();
   renderSummary();
 });
 $('#finish-colours').addEventListener('change', event => {
   state.colour = event.target.value;
-  $('#preview-finish').textContent = state.colour.toUpperCase();
+  updateFinishPreview();
   $('#custom-colour-field').hidden = state.colour !== 'Custom Colour';
-  $('#wheel-preview').style.filter = state.colour === 'Satin Black' || state.colour === 'Gloss Black'
-    ? 'brightness(.72) contrast(1.12)'
-    : state.colour === 'Champagne Gold' || state.colour === 'Bronze'
-      ? 'sepia(.42) saturate(.85)'
-      : state.colour === 'Arctic White' ? 'brightness(1.12)' : 'none';
   renderSummary();
 });
 $('#quantity-value').addEventListener('input', event => {
