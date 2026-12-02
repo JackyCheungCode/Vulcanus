@@ -17,7 +17,8 @@ const transformIndexHtmlPlugin = () => ({
   name: 'html-transform',
   transformIndexHtml(html) {
     const isHomePage = /class=["'][^"']*forged-hero/.test(html);
-    const header = sharedHeader.replace('vw-site-header', 'vw-site-header' + (isHomePage ? ' vw-site-header--overlay' : ''));
+    const isConfigurePage = /class=["'][^"']*vw-configure-body/.test(html);
+    const header = sharedHeader.replace('vw-site-header', 'vw-site-header' + (isHomePage || isConfigurePage ? ' vw-site-header--overlay' : ''));
     const normalizedHtml = html
       .replace(/<body\b[^>]*>/i, match => match + header)
       .replace(/<\/body>/i, sharedFooter + '</body>');
