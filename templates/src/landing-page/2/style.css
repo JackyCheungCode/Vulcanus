@@ -136,8 +136,8 @@ body {
   position: relative;
   z-index: 2;
   aspect-ratio: 1.45 / 1;
-  margin-bottom: calc(-1 * var(--p-spacing-fluid-lg));
-  background: var(--p-color-surface);
+  margin-bottom: 0;
+  background: transparent;
 }
 .subcategory-card__media img {
   display: block;
@@ -157,7 +157,8 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--p-spacing-fluid-sm);
-  padding: var(--p-spacing-fluid-lg) var(--p-spacing-fluid-md) var(--p-spacing-fluid-md);
+  margin-top: -46%;
+  padding: calc(46% + var(--p-spacing-fluid-md)) var(--p-spacing-fluid-md) var(--p-spacing-fluid-md);
   background: var(--p-color-canvas);
   border-radius: var(--p-radius-3xl);
 }
