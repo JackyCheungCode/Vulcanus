@@ -20,7 +20,6 @@ const state = {
   vehicle: { make: '', model: '', year: '', trim: '' }, fitmentSource: 'manual',
   fitment: {}, contact: {}
 };
-const stepButtons = [...document.querySelectorAll('.vw-step')];
 const panels = [...document.querySelectorAll('.vw-config-step')];
 const apiStatus = $('#api-status');
 const makeModels = {
@@ -87,38 +86,74 @@ async function wheelSizeRequest(path, query = {}) {
   if (!response.ok) throw new Error('Wheel Size API proxy returned ' + response.status);
   return response.json();
 }
-async function loadVehicleFitment() {
-  const key = state.vehicle.make + '|' + state.vehicle.model;
-  try {
-    // The API key must remain server-side. The Worker proxy will call Wheel Size v2.
-    const payload = await wheelSizeRequest('search/by-model', {
-      make: state.vehicle.make, model: state.vehicle.model, year: state.vehicle.year,
-      modification: state.vehicle.trim, region: 'eudm'
-    });
-    const record = payload.data?.[0] || payload.results?.[0] || payload[0];
-    if (!record) throw new Error('No matching vehicle specification returned');
+function normalizeFitmentRecords(payload) {
+  const records = payload.data || payload.results || payload.items || (Array.isArray(payload) ? payload : []);
+  return records.map((record, index) => {
     const wheel = record.wheel || record;
     const front = wheel.front || wheel;
     const rear = wheel.rear || wheel;
-    setWheelData({
+    const data = {
       diameter: [front.rim_diameter || front.rim?.diameter, rear.rim_diameter || rear.rim?.diameter].filter(Boolean),
       front: [front.rim_width || front.rim?.width, front.rim_offset || front.rim?.offset, front.tire_full || front.tire],
       rear: [rear.rim_width || rear.rim?.width, rear.rim_offset || rear.rim?.offset, rear.tire_full || rear.tire],
       pcd: wheel.bolt_pattern || wheel.pcd, bore: wheel.centre_bore || wheel.center_bore,
       bolt: wheel.fasteners?.bolt || wheel.bolt, load: wheel.load_rating
+    };
+    const title = [record.name, record.trim, record.modification, record.generation].filter(Boolean).join(' · ') || `Specification ${index + 1}`;
+    return { title, data, raw: record };
+  }).filter(item => item.data.front.some(Boolean) || item.data.rear.some(Boolean) || item.data.pcd);
+}
+function renderFitmentCards(records) {
+  const container = $('#fitment-results');
+  container.replaceChildren();
+  container.hidden = false;
+  if (!records.length) { container.textContent = 'No wheel specifications found for this vehicle. Please enter dimensions manually.'; return; }
+  records.forEach((item, index) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'vw-fitment-card' + (index === 0 ? ' is-recommended' : '');
+    card.innerHTML = `<span class="vw-fitment-card__top"><strong>${item.title}</strong><span>${index === 0 ? 'REFERENCE' : 'OPTION ' + String(index + 1).padStart(2,'0')}</span></span><span class="vw-fitment-card__axles"><span><small>FRONT</small><b>${item.data.diameter?.[0] || '—'} × ${item.data.front?.[0] || '—'}J · ET${item.data.front?.[1] ?? '—'}</b><em>${item.data.front?.[2] || 'Tyre —'}</em></span><span><small>REAR</small><b>${item.data.diameter?.[1] || item.data.diameter?.[0] || '—'} × ${item.data.rear?.[0] || '—'}J · ET${item.data.rear?.[1] ?? '—'}</b><em>${item.data.rear?.[2] || 'Tyre —'}</em></span></span><span class="vw-fitment-card__foot">PCD ${item.data.pcd || '—'} · Centre Bore ${item.data.bore || '—'} mm <i>SELECT →</i></span>`;
+    card.addEventListener('click', () => {
+      setWheelData(item.data);
+      state.fitmentSource = 'wheel-size';
+      container.querySelectorAll('.vw-fitment-card').forEach(el => el.classList.toggle('is-selected', el === card));
+      setApiStatus('Selected wheel specification applied. You can edit every dimension below.', 'live');
+      syncFitmentState();
     });
+    container.append(card);
+  });
+}
+async function loadVehicleFitment() {
+  const key = state.vehicle.make + '|' + state.vehicle.model;
+  const button = $('#vehicle-search');
+  button.disabled = true;
+  button.textContent = 'SEARCHING…';
+  $('#fitment-results').hidden = true;
+  setApiStatus('Searching Wheel Size vehicle database…');
+  try {
+    const payload = await wheelSizeRequest('search/by-model', {
+      make: state.vehicle.make, model: state.vehicle.model, year: state.vehicle.year,
+      modification: state.vehicle.trim, region: 'eudm'
+    });
+    const records = normalizeFitmentRecords(payload);
+    if (!records.length) throw new Error('No matching wheel specifications returned');
+    renderFitmentCards(records);
     state.fitmentSource = 'wheel-size';
-    setApiStatus('Wheel Size vehicle specifications loaded. All dimensions remain editable.', 'live');
+    setApiStatus(records.length + ' wheel specification(s) found. Swipe horizontally and select one to apply.', 'live');
   } catch (error) {
     const fallback = demoFitments[key];
     if (fallback) {
-      setWheelData(fallback);
+      renderFitmentCards([{title: state.vehicle.year + ' ' + state.vehicle.make + ' ' + state.vehicle.model + ' · Illustrative reference', data: fallback}]);
       state.fitmentSource = 'demo';
-      setApiStatus('Wheel Size API is not connected yet. Showing illustrative reference data; verify before ordering.', 'error');
+      setApiStatus('Wheel Size API is not connected. Showing illustrative reference data only; verify all values before ordering.', 'error');
     } else {
+      $('#fitment-results').hidden = true;
       setApiStatus('No live vehicle data available. Enter or adjust the wheel specifications manually.', 'error');
       state.fitmentSource = 'manual';
     }
+  } finally {
+    button.disabled = false;
+    button.innerHTML = 'SEARCH WHEEL SIZE <span>→</span>';
   }
 }
 $('#vehicle-make').addEventListener('change', event => {
@@ -127,22 +162,28 @@ $('#vehicle-make').addEventListener('change', event => {
   fillSelect($('#vehicle-model'), makeModels[state.vehicle.make] || [], 'Select Model');
   resetSelect($('#vehicle-year'), 'Select Year');
   resetSelect($('#vehicle-trim'), 'Select Version');
-  setApiStatus('Select model, year and version to retrieve wheel specifications.');
+  $('#vehicle-search').disabled = true;
+  $('#fitment-results').hidden = true;
+  setApiStatus('Select year and version, then click Search Wheel Size.');
 });
 $('#vehicle-model').addEventListener('change', event => {
   state.vehicle.model = event.target.value;
   fillSelect($('#vehicle-year'), Array.from({length: 16}, (_, i) => String(2026 - i)), 'Select Year');
+  $('#vehicle-search').disabled = true;
+  $('#fitment-results').hidden = true;
   resetSelect($('#vehicle-trim'), 'Select Version');
 });
 $('#vehicle-year').addEventListener('change', event => {
   state.vehicle.year = event.target.value;
   const trims = ['Base', 'S', 'GTS', 'Turbo', 'Turbo S', 'GT3', 'GT3 RS'];
   fillSelect($('#vehicle-trim'), trims, 'Select Version');
+  $('#vehicle-search').disabled = true;
 });
 $('#vehicle-trim').addEventListener('change', event => {
   state.vehicle.trim = event.target.value;
-  if (state.vehicle.trim) loadVehicleFitment();
+  $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year && state.vehicle.trim);
 });
+$('#vehicle-search').addEventListener('click', loadVehicleFitment);
 const fieldIds = ['front-diameter','front-width','front-offset','front-tyre','rear-diameter','rear-width','rear-offset','rear-tyre','pcd','centre-bore','bolt-spec','load-rating'];
 function syncFitmentState() {
   fieldIds.forEach(id => state.fitment[id] = $('#' + id).value);
@@ -156,11 +197,14 @@ $('#same-setup').addEventListener('change', event => {
 document.querySelectorAll('[data-finish]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('[data-finish]').forEach(item => item.classList.toggle('is-selected', item === button));
   state.finish = button.dataset.finish;
+  $('#preview-finish').textContent = state.finish.toUpperCase();
+  $('#review-summary').innerHTML = reviewHtml();
 }));
 document.querySelectorAll('[data-colour]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('[data-colour]').forEach(item => item.classList.toggle('is-selected', item === button));
   state.colour = button.dataset.colour;
   state.colourHex = button.dataset.hex;
+  $('#review-summary').innerHTML = reviewHtml();
   $('#preview-finish').textContent = state.colour.toUpperCase();
   $('#custom-colour-field').hidden = state.colour !== 'Custom Colour';
   // A gentle tint cue only; this is not a material-accurate 3D render.
@@ -172,6 +216,7 @@ function setQuantity(value) {
   state.quantity = Math.max(4, Math.floor(Number(value) || 4));
   $('#quantity-value').textContent = state.quantity;
   $('#preview-quantity').textContent = String(state.quantity).padStart(2, '0') + ' WHEELS';
+  $('#review-summary').innerHTML = reviewHtml();
 }
 function collectContact() {
   return { name: $('#contact-name').value.trim(), email: $('#contact-email').value.trim(), phone: $('#contact-phone').value.trim(), country: $('#contact-country').value };
@@ -189,34 +234,36 @@ function reviewHtml() {
   ];
   return '<h3>CONFIGURATION SUMMARY</h3>' + values.map(([k,v]) => '<div class="vw-review-row"><span>' + k + '</span><strong>' + v + '</strong></div>').join('');
 }
-function showStep(index, shouldScroll = true) {
-  state.step = Math.max(0, Math.min(3, index));
-  panels.forEach((panel, i) => {
-    panel.hidden = false;
-    panel.classList.toggle('is-active', i === state.step);
+function initializeAccordion() {
+  panels.forEach((panel, index) => {
+    const heading = panel.querySelector('.vw-panel-heading');
+    if (!heading) return;
+    const content = document.createElement('div');
+    content.className = 'vw-accordion-content';
+    while (heading.nextSibling) content.append(heading.nextSibling);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'vw-accordion-trigger';
+    toggle.setAttribute('aria-expanded', index === 0 ? 'true' : 'false');
+    toggle.innerHTML = '<span class="vw-accordion-index">' + String(index + 1).padStart(2,'0') + '</span><span class="vw-accordion-heading"></span><span class="vw-accordion-chevron">+</span>';
+    toggle.querySelector('.vw-accordion-heading').append(...heading.childNodes);
+    heading.replaceWith(toggle);
+    panel.append(content);
+    panel.classList.toggle('is-open', index === 0);
+    content.hidden = index !== 0;
+    toggle.addEventListener('click', () => {
+      const opening = content.hidden;
+      content.hidden = !opening;
+      panel.classList.toggle('is-open', opening);
+      toggle.setAttribute('aria-expanded', String(opening));
+      toggle.querySelector('.vw-accordion-chevron').textContent = opening ? '−' : '+';
+    });
   });
-  stepButtons.forEach((button, i) => {
-    button.classList.toggle('is-active', i === state.step);
-    button.classList.toggle('is-complete', i < state.step);
-    button.setAttribute('aria-current', i === state.step ? 'step' : 'false');
-  });
-  $('#step-counter').textContent = 'SECTION ' + String(state.step + 1).padStart(2, '0') + ' / 04';
-  $('#step-back').disabled = state.step === 0;
-  $('#step-next').innerHTML = state.step === 3 ? 'SUBMIT REQUEST <span>→</span>' : 'NEXT SECTION <span>→</span>';
-  if (state.step === 3) $('#review-summary').innerHTML = reviewHtml();
-  if (shouldScroll) panels[state.step].scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-stepButtons.forEach(button => button.addEventListener('click', () => {
-  showStep(Number(button.dataset.step));
-}));
-$('#step-back').addEventListener('click', () => showStep(state.step - 1));
 $('#step-next').addEventListener('click', async () => {
-  if (state.step === 0) {
-    syncFitmentState();
-    const required = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
-    if (required.some(id => !String($('#' + id).value ?? '').trim())) { setApiStatus('Complete the required wheel dimensions before continuing.', 'error'); return; }
-  }
-  if (state.step < 3) { showStep(state.step + 1); return; }
+  syncFitmentState();
+  const required = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
+  if (required.some(id => !String($('#' + id).value ?? '').trim())) { setApiStatus('Complete the required wheel dimensions before submitting.', 'error'); document.querySelector('[data-panel="0"] .vw-accordion-trigger').click(); return; }
   const contact = collectContact();
   if (!contact.name || !contact.email || !$('#contact-country').value || !$('#contact-consent').checked) {
     $('#submit-status').className = 'vw-submit-status is-error';
@@ -252,4 +299,5 @@ $('#step-next').addEventListener('click', async () => {
     $('#step-next').disabled = false;
   }
 });
-showStep(0, false);
+initializeAccordion();
+$('#review-summary').innerHTML = reviewHtml();
