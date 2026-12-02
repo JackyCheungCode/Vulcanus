@@ -58,8 +58,15 @@ function makeCardContent([title, description, , image], modifier = '') {
 function makeMenuLink(item, modifier = '') {
   const link = document.createElement('p-drilldown-link');
   link.className = `vw-menu-entry${modifier ? ` ${modifier}` : ''}`;
-  link.setAttribute('href', item[2]);
-  link.append(makeCardContent(item, modifier === 'vw-menu-entry--all' ? 'vw-menu-card--all' : ''));
+
+  // Porsche's Drilldown link component expects a real anchor in its light DOM.
+  // Keeping the destination on that anchor makes the entire card navigate reliably.
+  const anchor = document.createElement('a');
+  anchor.className = 'vw-menu-entry__anchor';
+  anchor.href = item[2];
+  anchor.setAttribute('aria-label', item[0]);
+  anchor.append(makeCardContent(item, modifier === 'vw-menu-entry--all' ? 'vw-menu-card--all' : ''));
+  link.append(anchor);
   return link;
 }
 
