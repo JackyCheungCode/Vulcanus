@@ -666,7 +666,7 @@ $('#quantity-value').addEventListener('input', event => {
   $('#preview-quantity').textContent = String(state.quantity).padStart(2, '0') + ' WHEELS';
   renderSummary();
 });
-['order-notes','custom-colour','custom-finish','contact-name','contact-email','contact-phone','contact-country'].forEach(id => {
+['order-notes','custom-colour','custom-finish','contact-name','contact-email','contact-phone','contact-country','contact-consent'].forEach(id => {
   const field = $('#' + id);
   field.addEventListener('input', renderSummary);
   field.addEventListener('change', renderSummary);
@@ -849,7 +849,7 @@ async function submitConfiguration() {
 $('#review-toggle').addEventListener('click', () => {
   reviewExpanded = !reviewExpanded;
   $('#review-panel').hidden = !reviewExpanded;
-  $('#review-toggle').setAttribute('icon', reviewExpanded ? 'arrow-down' : 'arrow-up');
+  $('#review-toggle').textContent = reviewExpanded ? '↓' : '↑';
   $('#review-toggle').setAttribute('aria-label', reviewExpanded ? 'Hide configuration review' : 'Show configuration review');
   $('#review-toggle').setAttribute('aria-expanded', String(reviewExpanded));
   if (reviewExpanded) {
@@ -865,7 +865,7 @@ $('#step-next').addEventListener('click', () => {
   }
   reviewExpanded = true;
   $('#review-panel').hidden = false;
-  $('#review-toggle').setAttribute('icon', 'arrow-down');
+  $('#review-toggle').textContent = '↓';
   $('#review-toggle').setAttribute('aria-label', 'Hide configuration review');
   $('#review-toggle').setAttribute('aria-expanded', 'true');
   renderSummary();
