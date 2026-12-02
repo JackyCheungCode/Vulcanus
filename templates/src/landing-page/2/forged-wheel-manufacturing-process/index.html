@@ -50,14 +50,14 @@
 <body>
 <main class="manufacturing-page">
   <section class="mp-hero" aria-labelledby="mp-title">
-    <video class="mp-hero__video" autoplay muted loop playsinline preload="metadata" poster="/assets/manufacturing/forging-hero.webp" aria-hidden="true"><source src="/assets/manufacturing/forging-process.mp4" type="video/mp4"></video>
+    <iframe class="mp-hero__video" src="https://www.youtube-nocookie.com/embed/pdySnVuXSIY?autoplay=1&mute=1&loop=1&playlist=pdySnVuXSIY&controls=0&modestbranding=1&playsinline=1&rel=0" title="Forged aluminium wheel manufacturing at SAI Taiwan — industry reference footage" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
     <div class="mp-hero__veil"></div>
     <div class="mp-hero__content">
       <p class="mp-eyebrow">VULCANUS / ENGINEERING &amp; PROCESS</p>
       <h1 id="mp-title">How Vulcanus<br>Forged Wheels Are Made</h1>
-      <p class="mp-hero__lead">From aerospace-grade 6061 billet to a finished wheel. Every step in our own factory.</p>
-      <div class="mp-hero__badges"><span>6061-T6</span><span>12,000T Forging Press</span><span>100% Inspected</span></div>
-      <a class="mp-button mp-button--primary" href="#inquiry" data-cta="hero">Request a Quote <span aria-hidden="true">↗</span></a>
+      <p class="mp-hero__lead">A process-led view of the engineering stages behind a forged aluminium wheel.</p>
+      <div class="mp-hero__badges"><p-tag variant="secondary">6061 Aluminium</p-tag><p-tag variant="secondary">12,000T Press Capacity</p-tag><p-tag variant="secondary">Process Inspection</p-tag></div>
+      <p-link class="mp-hero__cta" href="#inquiry" data-cta="hero" icon="arrow-up-right">Request a Quote</p-link>
     </div>
     <span class="mp-hero__index">V / 01 — MANUFACTURING</span>
   </section>
@@ -66,7 +66,7 @@
 
   <section class="mp-timeline mp-section-dark" id="process">
     <div class="mp-section-head"><div><p class="mp-eyebrow">FROM BILLET TO FINISH</p><h2>Nine Steps.<br>One Forged Standard.</h2></div><p>Controlled process stages, documented parameters and inspection points throughout production.</p></div>
-    <div class="mp-timeline__toolbar"><span id="mp-step-count">01 / 09</span><div class="mp-progress" role="progressbar" aria-label="Manufacturing process progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><span id="mp-progress-fill"></span></div><div class="mp-arrows"><button type="button" id="mp-prev" aria-label="Previous manufacturing step">←</button><button type="button" id="mp-next" aria-label="Next manufacturing step">→</button></div></div>
+    <div class="mp-timeline__toolbar"><span id="mp-step-count">01 / 09</span><div class="mp-progress" role="progressbar" aria-label="Manufacturing process progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><span id="mp-progress-fill"></span></div><div class="mp-arrows"><p-button-pure type="button" id="mp-prev" icon="arrow-left" hide-label="true" color="contrast-higher" aria="{'aria-label': 'Previous manufacturing step'}">Previous step</p-button-pure><p-button-pure type="button" id="mp-next" icon="arrow-right" hide-label="true" color="contrast-higher" aria="{'aria-label': 'Next manufacturing step'}">Next step</p-button-pure></div></div>
     <div class="mp-timeline__track" id="mp-timeline" tabindex="0" aria-label="Manufacturing steps. Use left and right arrow keys."></div>
   </section>
 
@@ -102,9 +102,9 @@
   </section>
 
   <section class="mp-media mp-section-light">
-    <div class="mp-section-head mp-section-head--light"><div><p class="mp-eyebrow">INSIDE PRODUCTION</p><h2>See the Process<br>in Motion.</h2></div><p>Factory footage and production photography will appear here once approved source media is supplied.</p></div>
-    <div class="mp-media__video" id="mp-video-shell"><div class="mp-media__placeholder"><span class="mp-play" aria-hidden="true">▶</span><strong>Manufacturing process film</strong><small>Factory video asset pending upload</small></div></div>
-    <div class="mp-media__gallery"><div>FORGING / 01</div><div>HEAT TREATMENT / 02</div><div>FLOW FORMING / 03</div><div>5-AXIS CNC / 04</div><div>SURFACE FINISH / 05</div><div>INSPECTION / 06</div></div>
+    <div class="mp-section-head mp-section-head--light"><div><p class="mp-eyebrow">INSIDE PRODUCTION</p><h2>See the Process<br>in Motion.</h2></div><p>Selected industry footage and process photography are identified by their original publishers. These references are not represented as Vulcanus factory records.</p></div>
+    <div class="mp-media__video" id="mp-video-shell"><iframe src="https://www.youtube-nocookie.com/embed/pdySnVuXSIY?rel=0&modestbranding=1" title="Forged aluminium wheel mass-production process — SAI Taiwan, via Lemon Films" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="mp-media__source">Industry footage: SAI Taiwan production facility, filmed and published by <a href="https://www.youtube.com/watch?v=pdySnVuXSIY" target="_blank" rel="noopener noreferrer">Lemon Films / 檸檬職人探索頻道 ↗</a>. Not Vulcanus factory footage.</p>
+    <div class="mp-media__gallery"></div>
   </section>
 
   <section class="mp-faq mp-section-light">
@@ -115,10 +115,25 @@
   <section class="mp-inquiry" id="inquiry">
     <div class="mp-inquiry__copy"><p class="mp-eyebrow">START A PROJECT</p><h2>Ready to Build<br>Your Wheel?</h2><p>Share your vehicle, wheel specification and target quantity. Our team will review your requirements and respond within 24 hours on business days.</p><div class="mp-inquiry__contacts"><a href="https://wa.me/?text=Hello%20Vulcanus%2C%20I%27d%20like%20to%20discuss%20a%20forged%20wheel%20project." target="_blank" rel="noopener">WhatsApp ↗</a><a href="mailto:contact@vulcanus.com">contact@vulcanus.com ↗</a></div></div>
     <form class="mp-form" id="mp-inquiry-form" novalidate>
-      <div class="mp-form__grid"><label>Name *<input name="name" autocomplete="name" required maxlength="120"></label><label>Email *<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Company<input name="company" autocomplete="organization" maxlength="160"></label><label>Quantity *<input name="quantity" type="number" min="1" max="99999" step="1" required></label><label class="mp-form__wide">Vehicle / Wheel Specification<input name="specification" maxlength="1000" placeholder="Vehicle, diameter, width, PCD, offset, finish…"></label><label class="mp-form__wide">Message<textarea name="message" rows="4" maxlength="4000"></textarea></label></div>
+      <p-fieldset label="Contact details">
+        <div class="mp-form__grid">
+          <p-input-text label="Name" name="name" auto-complete="name" required="true" max-length="120"></p-input-text>
+          <p-input-email label="Email" name="email" auto-complete="email" required="true" max-length="254"></p-input-email>
+          <p-input-text label="Company" name="company" auto-complete="organization" max-length="160"></p-input-text>
+          <p-input-number label="Quantity" name="quantity" min="1" max="99999" step="1" required="true"></p-input-number>
+        </div>
+      </p-fieldset>
+      <p-fieldset label="Project specification">
+        <div class="mp-form__grid">
+          <p-input-text class="mp-form__wide" label="Vehicle / Wheel Specification" name="specification" max-length="1000" placeholder="Vehicle, diameter, width, PCD, offset, finish…"></p-input-text>
+          <p-textarea class="mp-form__wide" label="Message" name="message" rows="4" max-length="4000"></p-textarea>
+        </div>
+      </p-fieldset>
       <div class="mp-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="source_page" value="/forged-wheel-manufacturing-process">
-      <button class="mp-button mp-button--primary" type="submit">Send Enquiry <span aria-hidden="true">↗</span></button><p class="mp-form__status" id="mp-form-status" role="status" aria-live="polite"></p><small>By submitting, you agree that Vulcanus may contact you about this enquiry.</small>
+      <p-button class="mp-form__submit" type="submit" variant="primary">Send Enquiry</p-button>
+      <p-text class="mp-form__status" id="mp-form-status" role="status" aria-live="polite"></p-text>
+      <small>By submitting, you agree that Vulcanus may contact you about this enquiry.</small>
     </form>
   </section>
 </main>
