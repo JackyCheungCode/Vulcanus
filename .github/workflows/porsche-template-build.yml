@@ -49,12 +49,21 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Validate design catalogue inventory
+        run: node scripts/validate-design-catalogue.mjs
+
       - name: Verify root document and local media
         run: |
           test -s dist/index.html
           test -s dist/assets/mood-porsche-gts.webp
           test -s dist/wheels/performance/sport/index.html
           test -s dist/wheels/performance/motorsport/index.html
+          test -s dist/wheels/design/index.html
+          test -s dist/wheels/design/y-spoke/index.html
+          test -s dist/wheels/design/multi-spoke/index.html
+          test -s dist/wheels/design/mesh/index.html
+          test -s dist/wheels/design/deep-dish/index.html
+          test -s dist/wheels/design/split-spoke/index.html
 
       - name: Validate Workers configuration without deploying
         run: npx cf deploy ./dist --dry-run
