@@ -82,9 +82,32 @@ async function saveConfiguration(request, env) {
   if (!input.wheel_specification || typeof input.wheel_specification !== 'object') {
     return json({ error: 'Wheel specification is required.' }, 400);
   }
+  const wheel = input.wheel_specification;
   const requiredWheelFields = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
-  if (requiredWheelFields.some(field => !cleanString(String(input.wheel_specification[field] ?? ''), 40))) {
+  if (requiredWheelFields.some(field => !cleanString(String(wheel[field] ?? ''), 40))) {
     return json({ error: 'Required front/rear wheel dimensions, PCD and centre bore must be supplied.' }, 400);
+  }
+  const numericRules = [
+    ['front-diameter', 14, 24], ['rear-diameter', 14, 24],
+    ['front-width', 5, 15], ['rear-width', 5, 15],
+    ['front-offset', -30, 80], ['rear-offset', -30, 80],
+    ['centre-bore', 0.1, 200]
+  ];
+  for (const [field, min, max] of numericRules) {
+    const value = Number(wheel[field]);
+    if (!Number.isFinite(value) || value < min || value > max) {
+      return json({ error: 'Invalid wheel specification: ' + field + ' must be between ' + min + ' and ' + max + '.' }, 400);
+    }
+  }
+  if (wheel['load-rating'] && (!Number.isFinite(Number(wheel['load-rating'])) || Number(wheel['load-rating']) <= 0 || Number(wheel['load-rating']) > 10000)) {
+    return json({ error: 'Load rating must be a positive value no greater than 10000 kg.' }, 400);
+  }
+  const fitmentSource = cleanString(input.fitment_source, 40) || 'manual';
+  if (!['manual', 'wheel-size', 'wheel-size-modified'].includes(fitmentSource)) {
+    return json({ error: 'Invalid fitment data source.' }, 400);
+  }
+  if (!cleanString(input.finish, 80) || !cleanString(input.colour, 80)) {
+    return json({ error: 'Finish and colour selections are required.' }, 400);
   }
   if (input.colour === 'Custom Colour' && !cleanString(input.custom_colour, 120)) {
     return json({ error: 'A custom colour reference is required.' }, 400);
@@ -120,7 +143,7 @@ async function saveConfiguration(request, env) {
         phone: cleanString(contact.phone, 60),
         country: cleanString(contact.country, 100)
       }),
-      cleanString(input.fitment_source, 40) || 'manual',
+      fitmentSource,
       stamp
     ).run();
 
