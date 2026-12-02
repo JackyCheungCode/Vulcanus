@@ -47,6 +47,7 @@ export default defineConfig({
         sport: resolve(__dirname, 'src/landing-page/2/wheels/performance/sport/index.html'),
         motorsport: resolve(__dirname, 'src/landing-page/2/wheels/performance/motorsport/index.html'),
         design: resolve(__dirname, 'src/landing-page/2/wheels/design/index.html'),
+        configure: resolve(__dirname, 'src/landing-page/2/configure/index.html'),
         ySpoke: resolve(__dirname, 'src/landing-page/2/wheels/design/y-spoke/index.html'),
         multiSpoke: resolve(__dirname, 'src/landing-page/2/wheels/design/multi-spoke/index.html'),
         mesh: resolve(__dirname, 'src/landing-page/2/wheels/design/mesh/index.html'),
