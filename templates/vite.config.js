@@ -18,16 +18,14 @@ const transformIndexHtmlPlugin = () => ({
   transformIndexHtml(html) {
     const isHomePage = /class=["'][^"']*forged-hero/.test(html);
     const header = sharedHeader.replace('vw-site-header', 'vw-site-header' + (isHomePage ? ' vw-site-header--overlay' : ''));
-    // Source pages intentionally contain no duplicated chrome. Inject the
-    // canonical shared components at the body boundaries on every route.
     const normalizedHtml = html
-      .replace(/<body\b[^>]*>/i, match => match + header)
-      .replace(/<\/body>/i, sharedFooter + '</body>');
+      .replace(/<body\\b[^>]*>/i, match => match + header)
+      .replace(/<\\/body>/i, sharedFooter + '</body>');
     const headPartials = [
       getComponentChunkLinks({ components: ['heading', 'text', 'carousel', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'drilldown', 'select', 'flag', 'wordmark', 'crest'] }),
       getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
     ].join('');
-    return normalizedHtml.replace(REGEX_HEAD, headPartials + '    return normalizedHtml.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + `<script type="module" src="/forged-navigation.js"></script>` + '$&');').replace(REGEX_BODY, getLoaderScript() + '    return normalizedHtml.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + `<script type="module" src="/forged-navigation.js"></script>` + '$&');');
+    return normalizedHtml.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + '$&');
   },
 });
 
