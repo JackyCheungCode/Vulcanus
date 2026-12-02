@@ -231,7 +231,7 @@ function catalogItems(payload, depth = 0) {
   if (!payload || typeof payload !== 'object' || depth > 5) return [];
   // The fitment endpoint can return either a list or one vehicle record containing wheels.
   if (Array.isArray(payload.wheels) || (payload.wheel && typeof payload.wheel === 'object')) return [payload];
-  for (const key of ['data', 'results', 'items', 'makes', 'models', 'years', 'generations', 'modifications', 'fitments', 'records', 'search_results']) {
+  for (const key of ['data', 'results', 'items', 'makes', 'models', 'years', 'generations', 'modifications', 'fitments', 'records', 'search_results', 'vehicle', 'result', 'response', 'wheel_data']) {
     if (payload[key] !== undefined) {
       const found = catalogItems(payload[key], depth + 1);
       if (found.length) return found;
@@ -634,11 +634,15 @@ $('#vehicle-year').addEventListener('change', async event => {
     const requestedYear = state.vehicle.year;
     await loadCatalog('modifications', { make: state.vehicle.make, model: state.vehicle.model, year: requestedYear }, $('#vehicle-trim'), 'Select Version');
     if (requestedYear !== state.vehicle.year) return;
+    $('#vehicle-search').removeAttribute('disabled');
+    $('#vehicle-search').disabled = false;
     setApiStatus('Vehicle selected. Search wheel sizes now. Choose a version only if you want a more specific result.');
   } catch (error) {
     if (error.name === 'AbortError' || !state.vehicle.year) return;
     resetSelect($('#vehicle-trim'), 'Catalog unavailable');
-    setApiStatus(error.message, 'error');
+    $('#vehicle-search').removeAttribute('disabled');
+    $('#vehicle-search').disabled = false;
+    setApiStatus(error.message + ' Wheel size search is still available using Make, Model and Year.', 'error');
   }
 });
 $('#vehicle-trim').addEventListener('change', event => {
