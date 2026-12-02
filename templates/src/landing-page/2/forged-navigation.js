@@ -22,25 +22,27 @@ const sections = [
   ]},
 ];
 
-const makeCard = ([title, description, href, image], modifier = '') => {
-  const link = document.createElement('a');
-  link.className = `vw-menu-card${modifier ? ` ${modifier}` : ''}`;
-  link.href = href;
-  link.setAttribute('aria-label', `${title}: ${description}`);
+function makeCardContent([title, description, , image], modifier = '') {
+  const card = document.createElement('span');
+  card.className = `vw-menu-card${modifier ? ` ${modifier}` : ''}`;
 
   const copy = document.createElement('span');
   copy.className = 'vw-menu-card__copy';
+
   const heading = document.createElement('span');
   heading.className = 'vw-menu-card__title';
   heading.textContent = title;
+
   const detail = document.createElement('span');
   detail.className = 'vw-menu-card__description';
   detail.textContent = description;
+
   copy.append(heading, detail);
 
   const visual = document.createElement('span');
   visual.className = 'vw-menu-card__visual';
   visual.setAttribute('aria-hidden', 'true');
+
   const img = document.createElement('img');
   img.src = wheelBase + image;
   img.alt = '';
@@ -48,47 +50,51 @@ const makeCard = ([title, description, href, image], modifier = '') => {
   img.decoding = 'async';
   img.referrerPolicy = 'no-referrer';
   visual.append(img);
-  link.append(copy, visual);
-  return link;
-};
 
-const installForgedWheelsItems = () => {
+  card.append(copy, visual);
+  return card;
+}
+
+function makeMenuLink(item, modifier = '') {
+  const link = document.createElement('p-drilldown-link');
+  link.className = `vw-menu-entry${modifier ? ` ${modifier}` : ''}`;
+  link.setAttribute('href', item[2]);
+  link.append(makeCardContent(item, modifier === 'vw-menu-entry--all' ? 'vw-menu-card--all' : ''));
+  return link;
+}
+
+function installForgedWheelsItems() {
   const drilldown = document.getElementById('nav-drilldown');
   if (!drilldown || drilldown.dataset.vulcanusNavigation === 'ready') return;
 
-  // Keep the original Porsche Design System trigger and drilldown component.
-  // Only replace the placeholder content inside the existing drilldown.
+  // Preserve the original p-drilldown and its external menu trigger.
+  // The item below uses the documented single-column Drilldown layout.
   drilldown.replaceChildren();
 
   const root = document.createElement('p-drilldown-item');
+  root.className = 'vw-forged-root';
   root.setAttribute('identifier', 'forged-wheels');
   root.setAttribute('label', 'FORGED WHEELS');
+  root.style.setProperty('--p-drilldown-grid-template', 'auto / minmax(0, 1fr)');
+  root.style.setProperty('--p-drilldown-gap', '0px');
 
-  const allEntry = document.createElement('p-drilldown-link');
-  allEntry.className = 'vw-menu-entry vw-menu-entry--all';
-  allEntry.append(makeCard(
+  root.append(makeMenuLink(
     ['ALL FORGED WHEELS', 'Explore the complete forged wheel collection', '/', 'product_38252.png'],
-    'vw-menu-card--all'
+    'vw-menu-entry--all'
   ));
-  root.append(allEntry);
 
   sections.forEach(section => {
-    const group = document.createElement('div');
-    group.className = 'vw-menu-group-title';
-    group.textContent = section.title;
-    root.append(group);
+    const groupTitle = document.createElement('div');
+    groupTitle.className = 'vw-menu-group-title';
+    groupTitle.textContent = section.title;
+    root.append(groupTitle);
 
-    section.items.forEach(item => {
-      const entry = document.createElement('p-drilldown-link');
-      entry.className = 'vw-menu-entry';
-      entry.append(makeCard(item));
-      root.append(entry);
-    });
+    section.items.forEach(item => root.append(makeMenuLink(item)));
   });
 
   drilldown.append(root);
   drilldown.dataset.vulcanusNavigation = 'ready';
-};
+}
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', installForgedWheelsItems, { once: true });
