@@ -624,7 +624,7 @@ $('#vehicle-year').addEventListener('change', async event => {
   state.vehicle.year = selectedValue(event, $('#vehicle-year'));
   state.vehicle.trim = '';
   resetSelect($('#vehicle-trim'), 'Loading Versions…');
-  $('#vehicle-search').disabled = true;
+  $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year);
   $('#fitment-results').hidden = true;
   renderSummary();
   try {
