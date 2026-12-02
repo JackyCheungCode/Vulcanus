@@ -13,9 +13,9 @@ function cleanString(value, maxLength = 2000) {
 }
 
 async function wheelSizeProxy(url, env) {
-  if (!env.WHEEL_SIZE_API_KEY) {
+  if (!env.WHEELSIZE_API_KEY) {
     return json({
-      error: 'Wheel Size API is not configured. Add WHEEL_SIZE_API_KEY as a Worker secret to enable live vehicle data.'
+      error: 'Wheel Size API is not configured. Add WHEELSIZE_API_KEY as a Worker secret to enable live vehicle data.'
     }, 503);
   }
 
@@ -35,7 +35,7 @@ async function wheelSizeProxy(url, env) {
     const value = url.searchParams.get(key);
     if (value) upstreamUrl.searchParams.set(key, value);
   }
-  upstreamUrl.searchParams.set('user_key', env.WHEEL_SIZE_API_KEY);
+  upstreamUrl.searchParams.set('user_key', env.WHEELSIZE_API_KEY);
 
   try {
     const upstream = await fetch(upstreamUrl.toString(), {
@@ -62,7 +62,9 @@ async function saveConfiguration(request, env) {
 
   let input;
   try {
-    input = await request.json();
+    const raw = await request.text();
+    if (raw.length > 40000) return json({ error: 'Configuration payload is too large.' }, 413);
+    input = JSON.parse(raw);
   } catch {
     return json({ error: 'Invalid JSON request.' }, 400);
   }
@@ -80,6 +82,13 @@ async function saveConfiguration(request, env) {
   if (!input.wheel_specification || typeof input.wheel_specification !== 'object') {
     return json({ error: 'Wheel specification is required.' }, 400);
   }
+  const requiredWheelFields = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
+  if (requiredWheelFields.some(field => !cleanString(String(input.wheel_specification[field] ?? ''), 40))) {
+    return json({ error: 'Required front/rear wheel dimensions, PCD and centre bore must be supplied.' }, 400);
+  }
+  if (input.colour === 'Custom Colour' && !cleanString(input.custom_colour, 120)) {
+    return json({ error: 'A custom colour reference is required.' }, 400);
+  }
 
   const id = crypto.randomUUID();
   const stamp = new Date().toISOString();
@@ -91,8 +100,8 @@ async function saveConfiguration(request, env) {
       `INSERT INTO configurations (
         id, configuration_number, created_at, status, product_json, vehicle_json,
         wheel_specification_json, finish, colour, custom_colour, quantity,
-        notes, contact_json, fitment_source, pricing_mode
-      ) VALUES (?, ?, ?, 'submitted', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'quote')`
+        notes, contact_json, fitment_source, pricing_mode, consent_at, consent_version
+      ) VALUES (?, ?, ?, 'submitted', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'quote', ?, 'contact-response-v1')`
     ).bind(
       id,
       configurationNumber,
@@ -111,7 +120,8 @@ async function saveConfiguration(request, env) {
         phone: cleanString(contact.phone, 60),
         country: cleanString(contact.country, 100)
       }),
-      cleanString(input.fitment_source, 40) || 'manual'
+      cleanString(input.fitment_source, 40) || 'manual',
+      stamp
     ).run();
 
     return json({
