@@ -39,7 +39,7 @@
       <section class="vw-configurator__panel">
         <div class="vw-panel-scroll">
           <section class="vw-config-step is-active" data-panel="0">
-            <div class="vw-panel-heading"><p class="vw-kicker">STEP 01 / VEHICLE & FITMENT</p><h2>Configure Your Fitment</h2><p>Select your vehicle to retrieve factory wheel specifications, then adjust the dimensions to your requirements.</p></div>
+            <div class="vw-panel-heading"><p class="vw-kicker">VEHICLE & FITMENT</p><h2>Configure Your Fitment</h2><p>Select your vehicle to retrieve factory wheel specifications, then adjust the dimensions to your requirements.</p></div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Select Your Vehicle</h3></div>
               <div class="vw-select-grid">
@@ -48,12 +48,15 @@
                 <p-select label="Year" id="vehicle-year" disabled><p-select-option value="">Select Year</p-select-option></p-select>
                 <p-select label="Generation / Trim" id="vehicle-trim" disabled><p-select-option value="">Select Version</p-select-option></p-select>
               </div>
-              <div class="vw-vehicle-search-row"><p-button id="vehicle-search" type="button" disabled>SEARCH WHEEL SIZE <span>→</span></p-button><span class="vw-search-hint">Select Make, Model, Year and Version first.</span></div>
+              <div class="vw-vehicle-search-row"><p-button id="vehicle-search" type="button" disabled>SEARCH WHEEL SIZES <span>→</span></p-button><span class="vw-search-hint">Select Make, Model, Year and Version first.</span></div>
               <div class="vw-api-status" id="api-status" role="status"><span class="vw-status-dot"></span><span>Choose your vehicle, then search available wheel specifications.</span></div>
-              <div class="vw-fitment-results" id="fitment-results" aria-label="Available wheel specifications" hidden></div>
+              <div class="vw-fitment-results" id="fitment-results" aria-label="Available wheel specifications" hidden>
+                <div class="vw-results-heading"><strong>AVAILABLE WHEEL SIZES</strong><span>Swipe horizontally to compare and select a setup</span></div>
+                <div class="vw-fitment-track" id="fitment-track"></div>
+              </div>
             </div>
             <div class="vw-fieldset">
-              <div class="vw-fieldset__title"><span>02</span><h3>Wheel Dimensions</h3><span class="vw-fieldset__hint">Factory data · Editable</span></div>
+              <div class="vw-fieldset__title" id="wheel-dimensions-anchor"><span>02</span><h3>Wheel Dimensions</h3><span class="vw-fieldset__hint">Factory data · Editable</span></div>
               <div class="vw-axle-block">
                 <div class="vw-axle-title"><strong>FRONT AXLE</strong><span>01 / 02</span></div>
                 <div class="vw-spec-grid">
@@ -83,7 +86,7 @@
           </section>
 
           <section class="vw-config-step" data-panel="1">
-            <div class="vw-panel-heading"><p class="vw-kicker">STEP 02 / FINISH & COLOUR</p><h2>Make It Yours</h2><p>Choose the surface treatment and colour for your forged wheels.</p></div>
+            <div class="vw-panel-heading"><p class="vw-kicker">FINISH & COLOUR</p><h2>Make It Yours</h2><p>Choose the surface treatment and colour for your forged wheels.</p></div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Surface Treatment</h3></div>
               <div class="vw-finish-grid" id="finish-process">
@@ -111,7 +114,7 @@
           </section>
 
           <section class="vw-config-step" data-panel="2">
-            <div class="vw-panel-heading"><p class="vw-kicker">STEP 03 / ORDER</p><h2>Order Details</h2><p>Specify the quantity required for your wheel set.</p></div>
+            <div class="vw-panel-heading"><p class="vw-kicker">ORDER</p><h2>Order Details</h2><p>Specify the quantity required for your wheel set.</p></div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Order Quantity</h3></div>
               <div class="vw-quantity-control"><p-button type="button" id="quantity-minus" aria-label="Decrease quantity">−</p-button><output id="quantity-value">4</output><p-button type="button" id="quantity-plus" aria-label="Increase quantity">+</p-button><span>WHEELS</span></div>
@@ -125,7 +128,7 @@
           </section>
 
           <section class="vw-config-step" data-panel="3">
-            <div class="vw-panel-heading"><p class="vw-kicker">STEP 04 / YOUR DETAILS</p><h2>Where Should We Reach You?</h2><p>Provide your contact details so our team can review your configuration and prepare a quotation.</p></div>
+            <div class="vw-panel-heading"><p class="vw-kicker">YOUR DETAILS</p><h2>Where Should We Reach You?</h2><p>Provide your contact details so our team can review your configuration and prepare a quotation.</p></div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Personal Information</h3></div>
               <div class="vw-select-grid">
@@ -140,7 +143,7 @@
             <div class="vw-submit-status" id="submit-status" role="status" aria-live="polite"></div>
           </section>
         </div>
-        <div class="vw-panel-footer"><span>VULCANUS / CUSTOM FORGED</span><p-button class="vw-next-button" id="step-next" type="button">SUBMIT CONFIGURATION <span>→</span></p-button></div>
+        <div class="vw-panel-footer"><span id="footer-summary">4 WHEELS · QUOTE REQUEST</span><p-button class="vw-next-button" id="step-next" type="button">SUBMIT CONFIGURATION <span>→</span></p-button></div>
       </section>
     </div>
   </main>
