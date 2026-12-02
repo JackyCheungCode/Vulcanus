@@ -228,8 +228,10 @@ async function apiRequest(path, query = {}, options = {}) {
 }
 function catalogItems(payload, depth = 0) {
   if (Array.isArray(payload)) return payload;
-  if (!payload || typeof payload !== 'object' || depth > 3) return [];
-  for (const key of ['data', 'results', 'items', 'makes', 'models', 'years', 'generations', 'modifications']) {
+  if (!payload || typeof payload !== 'object' || depth > 5) return [];
+  // The fitment endpoint can return either a list or one vehicle record containing wheels.
+  if (Array.isArray(payload.wheels) || (payload.wheel && typeof payload.wheel === 'object')) return [payload];
+  for (const key of ['data', 'results', 'items', 'makes', 'models', 'years', 'generations', 'modifications', 'fitments', 'records', 'search_results', 'vehicle', 'result', 'response', 'wheel_data']) {
     if (payload[key] !== undefined) {
       const found = catalogItems(payload[key], depth + 1);
       if (found.length) return found;
@@ -493,6 +495,7 @@ function clearWheelSpecification() {
   renderSummary();
 }
 async function loadVehicleFitment() {
+  if (fitmentSearchController && !fitmentSearchController.signal.aborted) return;
   if (!state.vehicle.make || !state.vehicle.model || !state.vehicle.year) {
     setApiStatus('Select a make, model and year before searching wheel specifications. Version is optional.', 'warning');
     return;
@@ -631,11 +634,15 @@ $('#vehicle-year').addEventListener('change', async event => {
     const requestedYear = state.vehicle.year;
     await loadCatalog('modifications', { make: state.vehicle.make, model: state.vehicle.model, year: requestedYear }, $('#vehicle-trim'), 'Select Version');
     if (requestedYear !== state.vehicle.year) return;
+    $('#vehicle-search').removeAttribute('disabled');
+    $('#vehicle-search').disabled = false;
     setApiStatus('Vehicle selected. Search wheel sizes now. Choose a version only if you want a more specific result.');
   } catch (error) {
     if (error.name === 'AbortError' || !state.vehicle.year) return;
     resetSelect($('#vehicle-trim'), 'Catalog unavailable');
-    setApiStatus(error.message, 'error');
+    $('#vehicle-search').removeAttribute('disabled');
+    $('#vehicle-search').disabled = false;
+    setApiStatus(error.message + ' Wheel size search is still available using Make, Model and Year.', 'error');
   }
 });
 $('#vehicle-trim').addEventListener('change', event => {
@@ -645,7 +652,15 @@ $('#vehicle-trim').addEventListener('change', event => {
   $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year);
   renderSummary();
 });
-$('#vehicle-search').addEventListener('click', loadVehicleFitment);
+const vehicleSearchButton = $('#vehicle-search');
+const triggerVehicleSearch = event => {
+  if (event.type === 'click') event.preventDefault();
+  void loadVehicleFitment();
+};
+// PDS buttons expose a composed click event; pointerup is retained as a fallback
+// for embedded/shadow-button activation. The active-request guard prevents duplicates.
+vehicleSearchButton.addEventListener('pointerup', triggerVehicleSearch);
+vehicleSearchButton.addEventListener('click', triggerVehicleSearch);
 $('#manual-fitment').addEventListener('click', () => {
   $('#wheel-dimensions-fieldset').hidden = false;
   state.fitmentRecord = null;
@@ -716,29 +731,58 @@ function collectContact() {
 }
 function renderSummary() {
   const vehicle = [state.vehicle.year, state.vehicle.make, state.vehicle.model, state.vehicle.trim].filter(Boolean).join(' / ') || 'Manual specification';
-  const values = [
-    ['Product', product.brand + ' · ' + product.title],
-    ['Vehicle', vehicle],
-    ['Front', fieldValue('front-diameter') + ' × ' + fieldValue('front-width') + 'J / ET' + fieldValue('front-offset') + (fieldValue('front-tyre') ? ' · ' + fieldValue('front-tyre') : '')],
-    ['Rear', fieldValue('rear-diameter') + ' × ' + fieldValue('rear-width') + 'J / ET' + fieldValue('rear-offset') + (fieldValue('rear-tyre') ? ' · ' + fieldValue('rear-tyre') : '')],
-    ['PCD / Centre Bore', fieldValue('pcd') + ' / ' + fieldValue('centre-bore') + ' mm'],
-    ['Bolt / Load', fieldValue('bolt-spec') + ' / ' + (fieldValue('load-rating') ? fieldValue('load-rating') + ' kg' : '')],
-    ['Surface treatment', state.finish + (state.finish === 'Custom' && fieldValue('custom-finish') ? ' (' + fieldValue('custom-finish') + ')' : '')],
-    ['Colour', state.colour + (state.colour === 'Custom Colour' && fieldValue('custom-colour') ? ' (' + fieldValue('custom-colour') + ')' : '')],
-    ['Fitment record', state.fitmentRecord ? state.fitmentRecord.title + ' · ' + state.fitmentRecord.fitmentType : 'No database record selected'],
-    ['Fitment source', state.fitmentSource === 'wheel-size' ? 'Wheel Size database · Unmodified' : state.fitmentSource === 'wheel-size-modified' ? 'Wheel Size database · User modified' : 'Manual specification'],
-    ['Original database specification', state.fitmentRecord ? 'Front ' + state.fitmentRecord.data.diameter[0] + ' × ' + state.fitmentRecord.data.front[0] + 'J / ET' + state.fitmentRecord.data.front[1] + ' · Rear ' + state.fitmentRecord.data.diameter[1] + ' × ' + state.fitmentRecord.data.rear[0] + 'J / ET' + state.fitmentRecord.data.rear[1] : '—'],
-    ['Quantity', state.quantity + ' wheels'],
-    ['Notes', fieldValue('order-notes') || '—'],
-    ['Contact', [fieldValue('contact-name'), fieldValue('contact-email'), fieldValue('contact-phone'), fieldValue('contact-country')].filter(Boolean).join(' · ') || '—'],
-    ['Contact consent', $('#contact-consent')?.checked ? 'Confirmed' : 'Not confirmed']
+  const groups = [
+    { title: 'PRODUCT & VEHICLE', rows: [
+      ['Product', product.brand + ' · ' + product.title],
+      ['Vehicle', vehicle]
+    ]},
+    { title: 'WHEEL SPECIFICATION', rows: [
+      ['Front axle', fieldValue('front-diameter') + ' × ' + fieldValue('front-width') + 'J / ET' + fieldValue('front-offset') + (fieldValue('front-tyre') ? ' · ' + fieldValue('front-tyre') : '')],
+      ['Rear axle', fieldValue('rear-diameter') + ' × ' + fieldValue('rear-width') + 'J / ET' + fieldValue('rear-offset') + (fieldValue('rear-tyre') ? ' · ' + fieldValue('rear-tyre') : '')],
+      ['PCD / Centre bore', fieldValue('pcd') + ' / ' + fieldValue('centre-bore') + ' mm'],
+      ['Bolt / Load', fieldValue('bolt-spec') + ' / ' + (fieldValue('load-rating') ? fieldValue('load-rating') + ' kg' : '')],
+      ['Fitment record', state.fitmentRecord ? state.fitmentRecord.title + ' · ' + state.fitmentRecord.fitmentType : 'No database record selected'],
+      ['Fitment source', state.fitmentSource === 'wheel-size' ? 'Wheel Size database · Unmodified' : state.fitmentSource === 'wheel-size-modified' ? 'Wheel Size database · User modified' : 'Manual specification'],
+      ['Original database specification', state.fitmentRecord ? 'Front ' + state.fitmentRecord.data.diameter[0] + ' × ' + state.fitmentRecord.data.front[0] + 'J / ET' + state.fitmentRecord.data.front[1] + ' · Rear ' + state.fitmentRecord.data.diameter[1] + ' × ' + state.fitmentRecord.data.rear[0] + 'J / ET' + state.fitmentRecord.data.rear[1] : '—']
+    ]},
+    { title: 'FINISH & COLOUR', rows: [
+      ['Surface treatment', state.finish + (state.finish === 'Custom' && fieldValue('custom-finish') ? ' (' + fieldValue('custom-finish') + ')' : '')],
+      ['Colour', state.colour + (state.colour === 'Custom Colour' && fieldValue('custom-colour') ? ' (' + fieldValue('custom-colour') + ')' : '')]
+    ]},
+    { title: 'ORDER', rows: [
+      ['Quantity', state.quantity + ' wheels'],
+      ['Additional requirements', fieldValue('order-notes') || '—']
+    ]},
+    { title: 'CONTACT', rows: [
+      ['Name', fieldValue('contact-name') || '—'],
+      ['Email', fieldValue('contact-email') || '—'],
+      ['Phone', fieldValue('contact-phone') || '—'],
+      ['Country / Region', fieldValue('contact-country') || '—'],
+      ['Contact consent', $('#contact-consent')?.checked ? 'Confirmed' : 'Not confirmed']
+    ]}
   ];
   const summary = $('#review-summary');
   summary.replaceChildren();
-  values.forEach(([label, value]) => {
-    const line = document.createElement('p-text');
-    line.textContent = label + ': ' + (value || '—');
-    summary.append(line);
+  groups.forEach(group => {
+    const section = document.createElement('section');
+    section.className = 'vw-review-group';
+    const heading = document.createElement('h4');
+    heading.textContent = group.title;
+    section.append(heading);
+    const rows = document.createElement('dl');
+    rows.className = 'vw-review-group__rows';
+    group.rows.forEach(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'vw-review-row';
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const detail = document.createElement('dd');
+      detail.textContent = value || '—';
+      row.append(term, detail);
+      rows.append(row);
+    });
+    section.append(rows);
+    summary.append(section);
   });
 }
 function openSection(index) {
@@ -752,13 +796,13 @@ function validationError(message, sectionIndex) {
 let reviewExpanded = false;
 function updateStepButton() {
   $('#footer-product-name').textContent = (product.title || 'FORGED WHEEL').replaceAll('-', ' ').toUpperCase();
-  $('#step-next').textContent = 'CONTINUE';
+  const isFinalStep = currentStep === accordions.length - 1;
+  $('#step-next').textContent = isSubmitting ? 'SUBMITTING…' : isFinalStep ? 'SUBMIT' : 'CONTINUE';
   $('#step-next').disabled = isSubmitting;
   $('#review-toggle').disabled = isSubmitting;
 }
 function setActiveStep(index) {
   currentStep = Math.max(0, Math.min(index, accordions.length - 1));
-  $('#submit-status').hidden = true;
   openSection(currentStep);
   updateStepButton();
   if (currentStep === accordions.length - 1) renderSummary();
@@ -863,10 +907,10 @@ async function submitConfiguration() {
     consent: true,
     pricing_mode: 'quote'
   };
-  const button = $('#submit-configuration');
+  const button = $('#step-next');
   isSubmitting = true;
-  button.disabled = true;
-  setSubmitStatus('Saving your configuration securely…', 'info');
+  updateStepButton();
+  setSubmitStatus('Submitting your configuration securely…', 'info');
   try {
     const result = await apiRequest('/api/configurations', {}, { method: 'POST', body: request });
     $('#configuration-ref').textContent = 'CONFIGURATION / ' + result.configuration_number;
@@ -875,8 +919,7 @@ async function submitConfiguration() {
   } catch (error) {
     setSubmitStatus(error.message + ' Your entries remain on this page. Please try again.', 'error');
     isSubmitting = false;
-    button.disabled = false;
-    setActiveStep(3);
+    updateStepButton();
   }
 }
 
@@ -892,20 +935,15 @@ $('#review-toggle').addEventListener('click', () => {
   }
 });
 $('#step-next').addEventListener('click', () => {
-  if (!validateStep(currentStep)) return;
+  if (isSubmitting) return;
+  $('#submit-status').hidden = true;
   if (currentStep < accordions.length - 1) {
+    if (!validateStep(currentStep)) return;
     setActiveStep(currentStep + 1);
     return;
   }
-  reviewExpanded = true;
-  $('#review-panel').hidden = false;
-  $('#review-toggle').textContent = '↓';
-  $('#review-toggle').setAttribute('aria-label', 'Hide configuration review');
-  $('#review-toggle').setAttribute('aria-expanded', 'true');
-  renderSummary();
-  $('#review-panel').scrollTop = 0;
+  void submitConfiguration();
 });
-$('#submit-configuration').addEventListener('click', submitConfiguration);
 
 initializeAccordions();
 renderCountryOptions();
