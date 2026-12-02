@@ -49,6 +49,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Validate design catalogue inventory
+        run: node scripts/validate-design-catalogue.mjs
+
       - name: Verify root document and local media
         run: |
           test -s dist/index.html
