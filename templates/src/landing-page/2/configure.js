@@ -103,8 +103,9 @@ function fillMakeSelect(items) {
   select.replaceChildren(...options);
   select.value = '';
   selected.replaceChildren(document.createTextNode('Select Make'));
-  select.addEventListener('change', () => {
-    const option = [...select.querySelectorAll('p-select-option')].find(node => node.value === select.value);
+  select.addEventListener('change', event => {
+    const currentValue = selectedValue(event, select);
+    const option = [...select.querySelectorAll('p-select-option')].find(node => node.value === currentValue);
     selected.replaceChildren();
     if (!option) return;
     const image = option.querySelector('img');
@@ -208,23 +209,29 @@ async function apiRequest(path, query = {}, options = {}) {
   }
   return payload;
 }
-function catalogItems(payload) {
-  const source = payload.data ?? payload.results ?? payload.items ?? payload;
-  if (Array.isArray(source)) return source;
-  if (source && typeof source === 'object') {
-    for (const key of ['makes', 'models', 'years', 'generations', 'modifications', 'items', 'results']) {
-      if (Array.isArray(source[key])) return source[key];
+function catalogItems(payload, depth = 0) {
+  if (Array.isArray(payload)) return payload;
+  if (!payload || typeof payload !== 'object' || depth > 3) return [];
+  for (const key of ['data', 'results', 'items', 'makes', 'models', 'years', 'generations', 'modifications']) {
+    if (payload[key] !== undefined) {
+      const found = catalogItems(payload[key], depth + 1);
+      if (found.length) return found;
     }
   }
   return [];
 }
 function itemValue(item) {
   if (typeof item === 'string' || typeof item === 'number') return String(item);
-  return String(item.slug ?? item.id ?? item.code ?? item.name ?? item.title ?? item.trim ?? '');
+  return String(item.slug ?? item.value ?? item.id ?? item.code ?? item.make ?? item.model ?? item.modification ?? item.name ?? item.title ?? item.trim ?? '');
 }
 function itemLabel(item) {
   if (typeof item === 'string' || typeof item === 'number') return String(item);
-  return String(item.name ?? item.title ?? item.trim ?? item.label ?? item.slug ?? '');
+  return String(item.name ?? item.title ?? item.label ?? item.model ?? item.make ?? item.modification ?? item.trim ?? item.slug ?? item.value ?? '');
+}
+function selectedValue(event, select) {
+  const raw = event?.detail?.value ?? event?.target?.value ?? select?.value ?? '';
+  if (raw && typeof raw === 'object') return String(raw.value ?? raw.slug ?? raw.id ?? '');
+  return String(raw ?? '');
 }
 function makeSelectOption(label, value = '') {
   const option = document.createElement('p-select-option');
@@ -459,7 +466,7 @@ $('#vehicle-make').addEventListener('change', async event => {
   abortCatalogs('models', 'years', 'modifications');
   fitmentSearchController?.abort();
   clearWheelSpecification();
-  state.vehicle.make = event.target.value;
+  state.vehicle.make = selectedValue(event, $('#vehicle-make'));
   state.vehicle.model = state.vehicle.year = state.vehicle.trim = '';
   resetSelect($('#vehicle-model'), 'Loading Models…');
   resetSelect($('#vehicle-year'), 'Select Year');
@@ -482,7 +489,7 @@ $('#vehicle-model').addEventListener('change', async event => {
   abortCatalogs('years', 'modifications');
   fitmentSearchController?.abort();
   clearWheelSpecification();
-  state.vehicle.model = event.target.value;
+  state.vehicle.model = selectedValue(event, $('#vehicle-model'));
   state.vehicle.year = state.vehicle.trim = '';
   resetSelect($('#vehicle-year'), 'Loading Years…');
   resetSelect($('#vehicle-trim'), 'Select Version');
@@ -503,7 +510,7 @@ $('#vehicle-year').addEventListener('change', async event => {
   abortCatalogs('modifications');
   fitmentSearchController?.abort();
   clearWheelSpecification();
-  state.vehicle.year = event.target.value;
+  state.vehicle.year = selectedValue(event, $('#vehicle-year'));
   state.vehicle.trim = '';
   resetSelect($('#vehicle-trim'), 'Loading Versions…');
   $('#vehicle-search').disabled = true;
@@ -522,7 +529,7 @@ $('#vehicle-year').addEventListener('change', async event => {
 $('#vehicle-trim').addEventListener('change', event => {
   fitmentSearchController?.abort();
   clearWheelSpecification();
-  state.vehicle.trim = event.target.value;
+  state.vehicle.trim = selectedValue(event, $('#vehicle-trim'));
   $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year && state.vehicle.trim);
   renderSummary();
 });
@@ -768,5 +775,6 @@ $('#step-next').addEventListener('click', async () => {
 });
 
 initializeAccordions();
+renderCountryOptions();
 renderSummary();
 loadMakes();
