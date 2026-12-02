@@ -1,0 +1,70 @@
+name: Porsche template build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - chore/porsche-pds-foundation
+    paths:
+      - "templates/**"
+      - ".github/workflows/porsche-template-build.yml"
+  pull_request:
+    paths:
+      - "templates/**"
+      - ".github/workflows/porsche-template-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: porsche-template-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: templates
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: templates/.nvmrc
+
+      - name: Pin npm
+        run: npm install --global npm@11.12.1
+
+      - name: Verify toolchain
+        run: |
+          node --version
+          npm --version
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify root document and local media
+        run: |
+          test -s dist/index.html
+          test -s dist/assets/mood-porsche-gts.webp
+          test -s dist/wheels/performance/sport/index.html
+          test -s dist/wheels/performance/motorsport/index.html
+
+      - name: Validate Workers configuration without deploying
+        run: npx cf deploy ./dist --dry-run
+
+      - name: Deploy isolated Workers preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Preview deployment skipped. Add the CLOUDFLARE_API_TOKEN repository secret to enable it."
+            exit 0
+          fi
+          npm run cf:preview

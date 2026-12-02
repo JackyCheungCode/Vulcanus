@@ -1,0 +1,13 @@
+/* 3-Piece page inherits the MONOBLOCK reference design system without visual divergence. */
+.three-piece-card .subcategory-card__media{aspect-ratio:1.45/1;padding-block:8%}
+.three-piece-card .subcategory-card__media img{width:70%;height:auto;max-height:100%;object-fit:contain;object-position:center;mix-blend-mode:multiply}
+.three-piece-card .subcategory-card__body{gap:var(--p-spacing-fluid-sm)}
+.three-piece-card .subcategory-card__facts{margin-top:0}
+.three-piece-card .subcategory-card__fact{align-items:flex-start}
+.three-piece-card .subcategory-card__actions{margin-top:auto;padding-top:var(--p-spacing-fluid-md)}
+.three-piece-status{display:inline-flex;align-items:center;gap:5px;color:var(--p-color-contrast-medium);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.three-piece-card .mono-finish{display:flex;align-items:center;gap:7px;min-height:20px}
+.three-piece-card .mono-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #bbb}
+.three-piece-card .mono-finish em{font-style:normal;font-size:var(--p-typescale-sm);margin-left:4px}
+.three-piece-card .subcategory-card__media img[data-missing="true"]{display:none}
+.three-piece-image-pending{display:grid;place-items:center;width:70%;height:70%;min-height:120px;border:1px solid var(--p-color-state-disabled);color:var(--p-color-contrast-medium);font-size:10px;letter-spacing:.12em;text-align:center}

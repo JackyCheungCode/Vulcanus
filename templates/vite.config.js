@@ -1,0 +1,45 @@
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { getComponentChunkLinks, getFontLinks, getIconLinks, getLoaderScript, getMetaTagsAndIconLinks } from '@porsche-design-system/components-js/partials';
+import tailwindcss from '@tailwindcss/vite';
+import { Features } from 'lightningcss';
+import { defineConfig } from 'vite';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REGEX_HEAD = /<\/head>/;
+const REGEX_BODY = /<\/body>/;
+
+const transformIndexHtmlPlugin = () => ({
+  name: 'html-transform',
+  transformIndexHtml(html) {
+    const headPartials = [
+      getComponentChunkLinks({ components: ['heading', 'text', 'carousel', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'drilldown', 'select', 'flag', 'wordmark', 'crest'] }),
+      getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
+    ].join('');
+    return html.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + '$&');
+  },
+});
+
+export default defineConfig({
+  root: resolve(__dirname, 'src/landing-page/2'),
+  publicDir: resolve(__dirname, 'public'),
+  base: '/',
+  server: { host: true },
+  build: {
+    outDir: resolve(__dirname, 'dist'),
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'src/landing-page/2/index.html'),
+        monoblock: resolve(__dirname, 'src/landing-page/2/wheels/construction/monoblock/index.html'),
+        threePiece: resolve(__dirname, 'src/landing-page/2/wheels/construction/three-piece/index.html'),
+        twoPiece: resolve(__dirname, 'src/landing-page/2/wheels/construction/two-piece/index.html'),
+        street: resolve(__dirname, 'src/landing-page/2/wheels/purpose/street/index.html'),
+        sport: resolve(__dirname, 'src/landing-page/2/wheels/performance/sport/index.html'),
+        motorsport: resolve(__dirname, 'src/landing-page/2/wheels/performance/motorsport/index.html'),
+      },
+    },
+  },
+  css: { transformer: 'lightningcss', lightningcss: { exclude: Features.LightDark } },
+  plugins: [transformIndexHtmlPlugin(), tailwindcss()],
+});
