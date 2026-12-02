@@ -19,9 +19,10 @@ const transformIndexHtmlPlugin = () => ({
     const isHomePage = /class=["'][^"']*forged-hero/.test(html);
     const isConfigurePage = /class=["'][^"']*vw-configure-body/.test(html);
     const header = sharedHeader.replace('vw-site-header', 'vw-site-header' + (isHomePage || isConfigurePage ? ' vw-site-header--overlay' : ''));
+    const adaptiveThemeScript = '<script type="module" src="/adaptive-button-theme.js"></script>';
     const normalizedHtml = html
       .replace(/<body\b[^>]*>/i, match => match + header)
-      .replace(/<\/body>/i, sharedFooter + '</body>');
+      .replace(/<\/body>/i, sharedFooter + adaptiveThemeScript + '</body>');
     const headPartials = [
       getComponentChunkLinks({ components: ['accordion', 'heading', 'text', 'carousel', 'scroller', 'radio-group', 'inline-notification', 'fieldset', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'button-tile', 'checkbox', 'drilldown', 'input-email', 'input-number', 'input-tel', 'input-text', 'select', 'textarea', 'flag', 'wordmark', 'crest'] }),
       getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
