@@ -71,19 +71,25 @@ function itemLabel(item) {
   if (typeof item === 'string' || typeof item === 'number') return String(item);
   return String(item.name ?? item.title ?? item.trim ?? item.label ?? item.slug ?? '');
 }
+function makeSelectOption(label, value = '') {
+  const option = document.createElement('p-select-option');
+  option.value = value;
+  option.textContent = label;
+  return option;
+}
 function fillSelect(select, items, placeholder) {
-  const options = [new Option(placeholder, '')];
+  const options = [makeSelectOption(placeholder)];
   items.forEach(item => {
     const value = itemValue(item);
     const label = itemLabel(item);
-    if (value && label) options.push(new Option(label, value));
+    if (value && label) options.push(makeSelectOption(label, value));
   });
   select.replaceChildren(...options);
   select.value = '';
   select.disabled = false;
 }
 function resetSelect(select, placeholder) {
-  select.replaceChildren(new Option(placeholder, ''));
+  select.replaceChildren(makeSelectOption(placeholder));
   select.value = '';
   select.disabled = true;
 }
