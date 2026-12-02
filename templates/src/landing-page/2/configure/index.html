@@ -15,7 +15,6 @@
       <div class="vw-configurator__ref" id="configuration-ref">CONFIGURATION / NEW</div>
     </div>
 
-    <div class="vw-accordion-intro">Configure each section below. Open any section to review or change your selections.</div>
 
     <div class="vw-configurator__workspace">
       <section class="vw-configurator__visual" aria-label="Wheel preview">
@@ -33,13 +32,13 @@
           <div><span class="vw-mini-label">FINISH</span><strong id="preview-finish">SATIN BLACK</strong></div>
           <div><span class="vw-mini-label">QUANTITY</span><strong id="preview-quantity">04 WHEELS</strong></div>
         </div>
-        <p class="vw-preview-note">Preview is representative. Final appearance and fitment are subject to product and vehicle verification.</p>
+        <p class="vw-preview-note"></p>
       </section>
 
       <section class="vw-configurator__panel">
         <div class="vw-panel-scroll">
-          <p-accordion class="vw-config-accordion" open><p-heading slot="summary" tag="h2" size="small" weight="bold">01 · Vehicle & Fitment — Configure Your Fitment</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">VEHICLE & FITMENT</p><h2>Configure Your Fitment</h2><p>Select your vehicle to retrieve factory wheel specifications, then adjust the dimensions to your requirements.</p></div>
+          <p-accordion class="vw-config-accordion" open><p-heading slot="summary" tag="h2" size="small" weight="bold">01 · Vehicle & Fitment</p-heading>
+            <div class="vw-panel-heading"><p class="vw-kicker">VEHICLE & FITMENT</p></div>
             <p-fieldset label="01 · Select Your Vehicle">
               
               <div class="vw-select-grid">
@@ -48,10 +47,10 @@
                 <p-select label="Year" id="vehicle-year" disabled><p-select-option value="">Select Year</p-select-option></p-select>
                 <p-select label="Generation / Trim" id="vehicle-trim" disabled><p-select-option value="">Select Version</p-select-option></p-select>
               </div>
-              <div class="vw-vehicle-search-row"><p-button id="vehicle-search" type="button" disabled>SEARCH WHEEL SIZES <span>→</span></p-button><span class="vw-search-hint">Select Make, Model, Year and Version first.</span></div>
+              <div class="vw-vehicle-search-row"><p-button id="vehicle-search" type="button" disabled>SEARCH WHEEL SIZES <span>→</span></p-button></div>
               <p-inline-notification id="api-status" heading="Vehicle fitment" description="Choose your vehicle, then search available wheel specifications." state="info" dismiss-button="false"></p-inline-notification>
               <div class="vw-fitment-results" id="fitment-results" aria-label="Available wheel specifications" hidden>
-                <div class="vw-results-heading"><strong>AVAILABLE WHEEL SIZES</strong><span>Swipe horizontally to compare and select a setup</span></div>
+                <div class="vw-results-heading"><strong>AVAILABLE WHEEL SIZES</strong></div>
                 <p-scroller class="vw-fitment-scroller" scrollbar><p-radio-group id="fitment-options" label="Available wheel specifications" direction="row" hide-label></p-radio-group></p-scroller>
               </div>
             </p-fieldset>
@@ -82,11 +81,11 @@
                 <p-input-number id="load-rating" label="Load Rating (KG / WHEEL)" value=""></p-input-number>
               </div>
             </p-fieldset>
-            <p-inline-notification heading="Fitment Verification Required" description="Wheel Size data is a starting reference. Final clearance, load rating and brake compatibility require confirmation." state="warning" dismiss-button="false"></p-inline-notification>
+            
           </p-accordion>
 
-          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">02 · Finish & Colour — Make It Yours</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">FINISH & COLOUR</p><h2>Make It Yours</h2><p>Choose the surface treatment and colour for your forged wheels.</p></div>
+          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">02 · Finish & Colour</p-heading>
+            <div class="vw-panel-heading"><p class="vw-kicker">FINISH & COLOUR</p></div>
             <p-fieldset label="01 · Surface Treatment">
               
               <p-radio-group id="finish-process" label="Select a surface treatment" hide-label direction="row" value="Painted">
@@ -113,8 +112,8 @@
             </p-fieldset>
           </p-accordion>
 
-          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">03 · Order — Order Details</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">ORDER</p><h2>Order Details</h2><p>Specify the quantity required for your wheel set.</p></div>
+          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">03 · Order</p-heading>
+            <div class="vw-panel-heading"><p class="vw-kicker">ORDER</p></div>
             <p-fieldset label="01 · Order Quantity">
               
               <p-input-number id="quantity-value" label="Quantity (Wheels)" min="4" max="999" step="1" value="4" required></p-input-number>
@@ -124,11 +123,11 @@
               
               <div class="vw-full-field"><p-textarea label="Special Instructions" id="order-notes" rows="4" placeholder="Tell us about your intended use, preferred delivery timing or any special requirements."></p-textarea></div>
             </p-fieldset>
-            <div class="vw-quote-note"><span>QUOTE ONLY</span><p>No prices are displayed at this stage. Vulcanus will review your specification and contact you with a quotation.</p></div>
+            
           </p-accordion>
 
-          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">04 · Your Details — Contact Information</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">YOUR DETAILS</p><h2>Where Should We Reach You?</h2><p>Provide your contact details so our team can review your configuration and prepare a quotation.</p></div>
+          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">04 · Your Details</p-heading>
+            <div class="vw-panel-heading"><p class="vw-kicker">YOUR DETAILS</p></div>
             <p-fieldset label="01 · Personal Information">
               
               <div class="vw-select-grid">
