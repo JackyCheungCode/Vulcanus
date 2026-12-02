@@ -21,7 +21,7 @@ const transformIndexHtmlPlugin = () => ({
 });
 
 export default defineConfig({
-  root: resolve(__dirname, 'src/landing-page/1'),
+  root: resolve(__dirname, 'src/landing-page/2'),
   publicDir: resolve(__dirname, 'public'),
   base: '/',
   server: { host: true },
