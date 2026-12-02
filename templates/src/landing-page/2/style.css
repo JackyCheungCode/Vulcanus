@@ -139,13 +139,16 @@ body {
   place-items: center;
   width: 100%;
   aspect-ratio: 1.45 / 1;
+  padding-block: 8%;
+  box-sizing: border-box;
   overflow: hidden;
   background: var(--p-color-canvas);
 }
 .subcategory-card__media img {
   display: block;
   width: 70%;
-  height: 100%;
+  height: auto;
+  max-height: 100%;
   padding: 0;
   object-fit: contain;
   object-position: center;
