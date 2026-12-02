@@ -136,7 +136,7 @@ body {
 .subcategory-card__media {
   overflow: hidden;
   aspect-ratio: 1.45 / 1;
-  background: var(--p-color-surface);
+  background: var(--p-color-canvas);
 }
 .subcategory-card__media img {
   display: block;
