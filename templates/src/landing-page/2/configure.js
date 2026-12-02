@@ -44,9 +44,25 @@ function setApiStatus(message, mode = '') {
   apiStatus.lastElementChild.textContent = message;
 }
 function fillSelect(select, values, placeholder) {
-  select.replaceChildren(new Option(placeholder, ''));
-  values.forEach(value => select.add(new Option(value, value)));
+  const placeholderOption = document.createElement('p-select-option');
+  placeholderOption.value = '';
+  placeholderOption.textContent = placeholder;
+  select.replaceChildren(placeholderOption);
+  values.forEach(value => {
+    const option = document.createElement('p-select-option');
+    option.value = value;
+    option.textContent = value;
+    select.append(option);
+  });
   select.disabled = false;
+}
+function resetSelect(select, placeholder) {
+  const option = document.createElement('p-select-option');
+  option.value = '';
+  option.textContent = placeholder;
+  select.replaceChildren(option);
+  select.value = '';
+  select.disabled = true;
 }
 function setWheelData(data) {
   if (!data) return;
@@ -109,14 +125,14 @@ $('#vehicle-make').addEventListener('change', event => {
   state.vehicle.make = event.target.value;
   state.vehicle.model = state.vehicle.year = state.vehicle.trim = '';
   fillSelect($('#vehicle-model'), makeModels[state.vehicle.make] || [], 'Select Model');
-  $('#vehicle-year').replaceChildren(new Option('Select Year', '')); $('#vehicle-year').disabled = true;
-  $('#vehicle-trim').replaceChildren(new Option('Select Version', '')); $('#vehicle-trim').disabled = true;
+  resetSelect($('#vehicle-year'), 'Select Year');
+  resetSelect($('#vehicle-trim'), 'Select Version');
   setApiStatus('Select model, year and version to retrieve wheel specifications.');
 });
 $('#vehicle-model').addEventListener('change', event => {
   state.vehicle.model = event.target.value;
   fillSelect($('#vehicle-year'), Array.from({length: 16}, (_, i) => String(2026 - i)), 'Select Year');
-  $('#vehicle-trim').replaceChildren(new Option('Select Version', '')); $('#vehicle-trim').disabled = true;
+  resetSelect($('#vehicle-trim'), 'Select Version');
 });
 $('#vehicle-year').addEventListener('change', event => {
   state.vehicle.year = event.target.value;
