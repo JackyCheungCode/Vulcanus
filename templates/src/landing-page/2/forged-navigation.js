@@ -134,7 +134,7 @@ function installForgedWheelsNavigation() {
 
   const about = document.createElement('p-drilldown-item');
   about.setAttribute('identifier', 'about-vulcanus');
-  about.setAttribute('label', 'About Vulcanus');
+  about.setAttribute('label', 'About');
   const aboutLink = document.createElement('a');
   aboutLink.className = 'vw-about-navigation-link';
   aboutLink.href = '/forged-wheel-manufacturing-process';
