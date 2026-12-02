@@ -222,16 +222,24 @@ function catalogItems(payload, depth = 0) {
 }
 function itemValue(item) {
   if (typeof item === 'string' || typeof item === 'number') return String(item);
-  return String(item.slug ?? item.value ?? item.id ?? item.code ?? item.make ?? item.model ?? item.modification ?? item.name ?? item.title ?? item.trim ?? '');
+  return String(item.slug ?? item.value ?? item.id ?? item.code ?? item.make?.slug ?? item.model?.slug ?? item.modification?.slug ?? item.year ?? item.production_start_year ?? item.make ?? item.model ?? item.modification ?? item.name ?? item.title ?? item.trim ?? '');
 }
 function itemLabel(item) {
   if (typeof item === 'string' || typeof item === 'number') return String(item);
-  return String(item.name ?? item.title ?? item.label ?? item.model ?? item.make ?? item.modification ?? item.trim ?? item.slug ?? item.value ?? '');
+  return String(item.name ?? item.title ?? item.label ?? item.trim ?? item.model?.name ?? item.make?.name ?? item.modification?.name ?? item.model ?? item.make ?? item.modification ?? item.year ?? item.production_start_year ?? item.slug ?? item.value ?? '');
 }
 function selectedValue(event, select) {
-  const raw = event?.detail?.value ?? event?.target?.value ?? select?.value ?? '';
-  if (raw && typeof raw === 'object') return String(raw.value ?? raw.slug ?? raw.id ?? '');
-  return String(raw ?? '');
+  const candidates = [event?.detail?.value, select?.value, event?.target?.value];
+  for (const candidate of candidates) {
+    if (candidate === undefined || candidate === null || candidate === '') continue;
+    if (typeof candidate === 'object') {
+      const value = candidate.value ?? candidate.slug ?? candidate.id ?? candidate.code;
+      if (value !== undefined && value !== null && String(value) !== '') return String(value);
+      continue;
+    }
+    return String(candidate);
+  }
+  return '';
 }
 function makeSelectOption(label, value = '') {
   const option = document.createElement('p-select-option');
@@ -241,19 +249,25 @@ function makeSelectOption(label, value = '') {
 }
 function fillSelect(select, items, placeholder) {
   const options = [makeSelectOption(placeholder)];
+  const seen = new Set();
   items.forEach(item => {
     const value = itemValue(item);
     const label = itemLabel(item);
-    if (value && label) options.push(makeSelectOption(label, value));
+    if (value && label && !seen.has(value)) {
+      seen.add(value);
+      options.push(makeSelectOption(label, value));
+    }
   });
   select.replaceChildren(...options);
   select.value = '';
   select.disabled = false;
+  select.removeAttribute('disabled');
 }
 function resetSelect(select, placeholder) {
   select.replaceChildren(makeSelectOption(placeholder));
   select.value = '';
   select.disabled = true;
+  select.setAttribute('disabled', '');
 }
 function fieldValue(id) {
   const value = $('#' + id).value;
@@ -349,30 +363,51 @@ function normalizeFitmentRecords(payload) {
 }
 function renderFitmentOptions(records) {
   const container = $('#fitment-results');
-  const group = $('#fitment-options');
+  const track = $('#fitment-options');
   fitmentRecords = records;
-  group.replaceChildren();
-  group.value = '';
+  track.replaceChildren();
   container.hidden = false;
+  $('#wheel-dimensions-fieldset').hidden = true;
+  $('#manual-fitment').hidden = false;
   if (!records.length) {
-    setApiStatus('The live Wheel Size response contained no usable wheel specifications. Enter dimensions manually.', 'warning');
+    setApiStatus('No usable wheel specifications were returned. You can enter dimensions manually.', 'warning');
     return;
   }
   records.forEach((item, index) => {
     const front = item.data.front;
     const rear = item.data.rear;
-    const label = [
-      '[' + item.fitmentType + ']',
-      item.title,
-      'FRONT ' + (item.data.diameter[0] || '—') + ' × ' + (front[0] || '—') + 'J / ET' + (front[1] || '—') + (front[2] ? ' · TYRE ' + front[2] : ''),
-      'REAR ' + (item.data.diameter[1] || '—') + ' × ' + (rear[0] || '—') + 'J / ET' + (rear[1] || '—') + (rear[2] ? ' · TYRE ' + rear[2] : ''),
-      'PCD ' + (item.data.pcd || '—') + ' · CB ' + (item.data.bore || '—') + ' mm',
-      'BOLT ' + (item.data.bolt || '—')
-    ].join('   |   ');
-    const option = document.createElement('p-radio-group-option');
-    option.value = String(index);
-    option.label = label;
-    group.append(option);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'vw-fitment-card';
+    card.setAttribute('role', 'option');
+    card.setAttribute('aria-selected', 'false');
+    card.dataset.index = String(index);
+    const type = document.createElement('span');
+    type.className = 'vw-fitment-card__type';
+    type.textContent = item.fitmentType === 'OE' ? 'ORIGINAL EQUIPMENT' : 'ALTERNATIVE FITMENT';
+    const title = document.createElement('strong');
+    title.className = 'vw-fitment-card__title';
+    title.textContent = item.title;
+    const specs = document.createElement('span');
+    specs.className = 'vw-fitment-card__specs';
+    specs.textContent = 'FRONT  ' + (item.data.diameter[0] || '—') + ' × ' + (front[0] || '—') + 'J / ET' + (front[1] || '—') +
+      '     REAR  ' + (item.data.diameter[1] || '—') + ' × ' + (rear[0] || '—') + 'J / ET' + (rear[1] || '—');
+    const technical = document.createElement('span');
+    technical.className = 'vw-fitment-card__technical';
+    technical.textContent = 'PCD ' + (item.data.pcd || '—') + '  ·  CB ' + (item.data.bore || '—') + ' mm';
+    card.append(type, title, specs, technical);
+    card.addEventListener('click', () => {
+      track.querySelectorAll('.vw-fitment-card').forEach(node => node.setAttribute('aria-selected', node === card ? 'true' : 'false'));
+      setWheelData(item.data);
+      state.fitmentRecord = item;
+      state.fitmentModified = false;
+      state.fitmentSource = 'wheel-size';
+      $('#wheel-dimensions-fieldset').hidden = false;
+      $('#wheel-dimensions-fieldset').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setApiStatus('Selected fitment applied. All wheel dimensions remain editable.', 'success');
+      renderSummary();
+    });
+    track.append(card);
   });
 }
 async function loadCatalog(path, query, select, placeholder) {
@@ -410,6 +445,8 @@ function clearWheelSpecification() {
   fitmentRecords = [];
   $('#fitment-options').replaceChildren();
   $('#fitment-results').hidden = true;
+  $('#manual-fitment').hidden = true;
+  $('#wheel-dimensions-fieldset').hidden = true;
   syncFitmentState();
   renderSummary();
 }
@@ -422,6 +459,7 @@ async function loadVehicleFitment() {
   button.disabled = true;
   button.textContent = 'SEARCHING…';
   $('#fitment-results').hidden = true;
+  $('#wheel-dimensions-fieldset').hidden = true;
   setApiStatus('Searching the live Wheel Size database…');
   try {
     const payload = await apiRequest('/api/wheel-size/search/by_model', {
@@ -441,7 +479,8 @@ async function loadVehicleFitment() {
     if (error.name === 'AbortError') return;
     state.fitmentSource = 'manual';
     $('#fitment-results').hidden = true;
-    setApiStatus(error.message + ' No sample or substitute data will be shown.', 'error');
+    $('#wheel-dimensions-fieldset').hidden = false;
+    setApiStatus(error.message + ' No sample or substitute data will be shown. You can enter dimensions manually.', 'error');
   } finally {
     if (fitmentSearchController === controller) {
       fitmentSearchController = null;
@@ -467,6 +506,11 @@ $('#vehicle-make').addEventListener('change', async event => {
   fitmentSearchController?.abort();
   clearWheelSpecification();
   state.vehicle.make = selectedValue(event, $('#vehicle-make'));
+  if (!state.vehicle.make) {
+    resetSelect($('#vehicle-model'), 'Select Make First');
+    setApiStatus('The selected manufacturer value could not be read. Please select Make again.', 'error');
+    return;
+  }
   state.vehicle.model = state.vehicle.year = state.vehicle.trim = '';
   resetSelect($('#vehicle-model'), 'Loading Models…');
   resetSelect($('#vehicle-year'), 'Select Year');
@@ -534,14 +578,12 @@ $('#vehicle-trim').addEventListener('change', event => {
   renderSummary();
 });
 $('#vehicle-search').addEventListener('click', loadVehicleFitment);
-$('#fitment-options').addEventListener('change', event => {
-  const item = fitmentRecords[Number(event.target.value)];
-  if (!item) return;
-  setWheelData(item.data);
-  state.fitmentRecord = item;
-  state.fitmentModified = false;
-  state.fitmentSource = 'wheel-size';
-  setApiStatus('Live Wheel Size specification applied. Dimensions remain editable.', 'success');
+$('#manual-fitment').addEventListener('click', () => {
+  $('#wheel-dimensions-fieldset').hidden = false;
+  state.fitmentRecord = null;
+  state.fitmentSource = 'manual';
+  setApiStatus('Manual wheel dimensions enabled.', 'info');
+  $('#wheel-dimensions-fieldset').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 
 const fieldIds = ['front-diameter','front-width','front-offset','front-tyre','rear-diameter','rear-width','rear-offset','rear-tyre','pcd','centre-bore','bolt-spec','load-rating'];
@@ -776,5 +818,9 @@ $('#step-next').addEventListener('click', async () => {
 
 initializeAccordions();
 renderCountryOptions();
+$('#configure-banner-video')?.addEventListener('error', () => {
+  $('#configure-banner-video').hidden = true;
+  $('#configure-banner-fallback').hidden = false;
+});
 renderSummary();
 loadMakes();
