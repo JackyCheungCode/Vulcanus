@@ -37,3 +37,5 @@
 .mp-form__status{min-height:1.5em;color:var(--p-color-primary)}
 @media(max-width:767px){.mp-hero__video{width:177.78vh;height:100vh;min-width:177.78vh;min-height:100vh}.mp-media__gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-form__grid{grid-template-columns:1fr}.mp-form__wide{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.mp-hero__video{display:none}}
+
+.mp-hero,.mp-section-dark{color-scheme:dark}
