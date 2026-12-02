@@ -6,12 +6,13 @@
 
 :root {
   color-scheme: light;
+  background: var(--p-color-surface);
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: var(--p-color-canvas);
+  background: var(--p-color-surface);
   color: var(--p-color-primary);
 }
 
