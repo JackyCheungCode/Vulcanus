@@ -25,7 +25,7 @@ const transformIndexHtmlPlugin = () => ({
       getComponentChunkLinks({ components: ['heading', 'text', 'carousel', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'drilldown', 'select', 'flag', 'wordmark', 'crest'] }),
       getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
     ].join('');
-    return normalizedHtml.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + \`<script type="module" src="/forged-navigation.js"></script>\` + '$&');
+    return normalizedHtml.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + `<script type="module" src="/forged-navigation.js"></script>` + '$&');
   },
 });
 
