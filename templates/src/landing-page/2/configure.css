@@ -26,7 +26,6 @@
 .vw-configurator__panel{min-width:0;overflow:hidden;background:var(--p-color-background-base);border:1px solid var(--p-color-border-subtle);border-radius:var(--p-radius-large)}
 .vw-config-accordion{display:block;--p-accordion-px:24px;--p-accordion-py:22px}
 .vw-config-accordion+.vw-config-accordion{border-top:1px solid var(--p-color-border-subtle)}
-.vw-config-accordion [slot="summary"]{font-size:var(--p-typescale-lg);font-weight:500;letter-spacing:-.015em}
 .vw-config-accordion p-kicker{display:block}
 .vw-config-accordion[open]{background:var(--p-color-background-base)}
 .vw-panel-heading{padding:0 0 20px}
@@ -56,7 +55,6 @@
 .vw-axle-title p-checkbox{margin-left:auto}
 .vw-spec-grid--technical{padding-top:18px;border-top:1px solid var(--p-color-border-subtle)}
 #finish-process,#finish-colours{display:block}
-#finish-process p-radio-group-option,#finish-colours p-radio-group-option{display:inline-block;margin:0 20px 12px 0}
 .vw-custom-colour{max-width:480px;margin-top:18px}
 .vw-field-note{margin:12px 0 0}
 .vw-full-field{max-width:760px}
