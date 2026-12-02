@@ -307,3 +307,9 @@ html,body.vw-configure-body{margin:0!important;padding-top:0!important}
   #review-summary{grid-template-columns:minmax(0,1fr);gap:18px}
   .vw-review-row{grid-template-columns:minmax(104px,.7fr) minmax(0,1.3fr);gap:10px}
 }
+
+
+/* Product identity supplied by the selected product-list card. */
+.vw-product-details{max-width:54ch;font-size:12px!important;line-height:1.6;color:var(--p-color-contrast-medium)}
+.vw-product-details:empty{display:none}
+.vw-product-source{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;color:var(--p-color-contrast-high)}
