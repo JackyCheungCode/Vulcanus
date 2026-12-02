@@ -173,3 +173,49 @@ html{scroll-behavior:smooth}
 .vw-next-button{justify-self:end}
 @media(max-width:900px){.vw-finish-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vw-colour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.vw-accordion-intro{padding:14px 14px 0;font-size:10px}.vw-accordion-trigger{grid-template-columns:24px minmax(0,1fr) 30px;gap:9px;padding:17px 14px}.vw-accordion-heading h2{font-size:17px}.vw-accordion-content{padding:14px 12px 20px}.vw-vehicle-search-row{align-items:flex-start;flex-direction:column;gap:9px}.vw-vehicle-search-row p-button{width:100%}.vw-finish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vw-finish-swatch{height:58px}.vw-colour-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vw-colour{min-height:60px;padding:8px;gap:8px}.vw-colour i{width:30px;height:30px;flex-basis:30px}.vw-colour span{font-size:9px}.vw-colour.is-selected{padding:7px}.vw-panel-footer{padding:10px 14px}.vw-panel-footer>span{font-size:8px}}
+
+/* Refined wheel-size result carousel and disciplined finish / colour grids */
+.vw-fitment-results{display:block;margin-top:18px;padding:16px;background:#f2f4f5;border:1px solid #e0e3e6}
+.vw-results-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.vw-results-heading strong{font-size:10px;letter-spacing:.12em;font-weight:500}
+.vw-results-heading span{font-size:10px;color:#737b82}
+.vw-fitment-track{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.vw-fitment-card{flex:0 0 clamp(280px,32%,370px);min-width:0;display:flex;flex-direction:column;gap:14px;padding:16px;background:#fff;border:1px solid #d9dde0;text-align:left;scroll-snap-align:start;cursor:pointer;font:inherit;transition:border-color .16s,box-shadow .16s}
+.vw-fitment-card:hover{border-color:#777f86}
+.vw-fitment-card.is-selected{border:2px solid #17191c;padding:15px;box-shadow:inset 0 0 0 1px #17191c}
+.vw-fitment-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.vw-fitment-card__top strong{font-size:12px;line-height:1.4;font-weight:500}
+.vw-fitment-card__top>span{font-size:8px;letter-spacing:.1em;color:#737b82;white-space:nowrap}
+.vw-fitment-card__axles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vw-fitment-card__axles>span{display:grid;gap:5px;padding:10px;background:#f0f2f3;min-width:0}
+.vw-fitment-card__axles small{font-size:8px;letter-spacing:.1em;color:#737b82}
+.vw-fitment-card__axles b{font-size:11px;font-weight:400}
+.vw-fitment-card__axles em{font-size:9px;line-height:1.45;color:#737b82;font-style:normal;overflow-wrap:anywhere}
+.vw-fitment-card__foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #e5e7e9;font-size:9px;color:#687078}
+.vw-fitment-card__foot i{font-style:normal;color:#17191c;white-space:nowrap}
+.vw-fitment-card.is-selected .vw-fitment-card__foot i{color:#28734e}
+.vw-fitment-empty{font-size:11px;color:#737b82;padding:12px}
+.vw-finish-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.vw-finish-grid .vw-option-card{min-height:138px;padding:12px;gap:10px}
+.vw-finish-swatch{height:76px}
+.vw-colour-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vw-colour{display:flex;align-items:center;justify-content:flex-start;min-height:78px;padding:12px;gap:12px;border:1px solid #dce0e3;background:#fff}
+.vw-colour i{width:42px;height:42px;flex:0 0 42px;border-radius:2px;box-shadow:none;border:1px solid rgba(0,0,0,.16)}
+.vw-colour span{font-size:11px;line-height:1.35;text-align:left}
+.vw-colour.is-selected{padding:11px;border:2px solid #17191c;background:#fff}
+.vw-colour.is-selected:after{content:"✓";margin-left:auto;color:#17191c;font-size:13px}
+.vw-panel-footer{grid-template-columns:1fr auto}
+@media(max-width:900px){.vw-finish-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vw-colour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .vw-fitment-results{padding:12px}
+ .vw-results-heading{align-items:flex-start;flex-direction:column;gap:5px}
+ .vw-fitment-card{flex-basis:82vw}
+ .vw-finish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .vw-finish-grid .vw-option-card{min-height:118px;padding:9px}
+ .vw-finish-swatch{height:62px}
+ .vw-colour-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .vw-colour{min-height:64px;padding:8px;gap:8px}
+ .vw-colour.is-selected{padding:7px}
+ .vw-colour i{width:32px;height:32px;flex-basis:32px}
+ .vw-colour span{font-size:9px}
+}
