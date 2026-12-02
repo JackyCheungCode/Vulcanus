@@ -98,3 +98,30 @@ p-fieldset{display:block;min-width:0;margin:0 0 22px}
 .vw-custom-colour,.vw-custom-colour p-input-text{width:100%}
 #preview-disclaimer{max-width:560px}
 @media(max-width:640px){.vw-finish-options,.vw-colour-options{grid-template-columns:minmax(0,1fr)}.vw-colour-options .vw-colour-option{min-height:58px}}
+
+
+/* Configurator hero reuses the homepage motion asset with a poster-image fallback. */
+.vw-configure-banner{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(260px,42vw,520px);overflow:hidden;background:#171717;color:#fff}
+.vw-configure-banner>video,.vw-configure-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.vw-configure-banner>img[hidden]{display:none}
+.vw-configure-banner__overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.38),transparent 70%)}
+.vw-configure-banner__content{position:relative;z-index:1;width:min(1472px,100%);margin:0 auto;padding:clamp(28px,5vw,72px) clamp(20px,4vw,64px)}
+.vw-configure-banner__content .vw-kicker{color:rgba(255,255,255,.78);letter-spacing:.16em}
+.vw-configure-banner__content h1{margin:0;color:#fff;font-size:clamp(32px,5vw,64px);font-weight:400;letter-spacing:-.04em}
+.vw-configure-banner__content p:last-child{margin:10px 0 0;color:rgba(255,255,255,.85);font-size:clamp(14px,1.5vw,18px)}
+.vw-configurator__workspace{padding-top:clamp(22px,3vw,40px)}
+.vw-fitment-results{margin-top:20px;padding:18px;background:#f1f2f3;border:1px solid #e5e6e8;border-radius:20px}
+.vw-fitment-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.vw-fitment-card{display:flex;flex:0 0 min(360px,82vw);flex-direction:column;align-items:flex-start;gap:12px;min-height:176px;padding:20px;text-align:left;background:#fff;border:1px solid #e0e2e5;border-radius:16px;color:#171717;cursor:pointer;scroll-snap-align:start;transition:border-color .18s,background .18s,box-shadow .18s}
+.vw-fitment-card:hover{border-color:#8b8f94}
+.vw-fitment-card[aria-selected="true"]{border-color:#171717;background:#f7f7f7;box-shadow:inset 0 0 0 1px #171717}
+.vw-fitment-card__type{font-size:10px;font-weight:650;letter-spacing:.12em;color:#686d72}
+.vw-fitment-card__title{font-size:15px;font-weight:600;line-height:1.4}
+.vw-fitment-card__specs,.vw-fitment-card__technical{font-size:11px;line-height:1.6;color:#4d5257}
+.vw-fitment-results p-button{margin-top:8px}
+#wheel-dimensions-fieldset[hidden]{display:none}
+#manual-fitment[hidden]{display:none}
+#contact-country p-select-option p-flag,#contact-country-selected p-flag{display:inline-flex;width:22px;height:22px;flex:0 0 22px;overflow:hidden;clip-path:circle(50%);border-radius:50%;vertical-align:middle}
+#contact-country p-select-option img,#contact-country-selected img{display:inline-block;width:22px;height:22px;flex:0 0 22px;object-fit:cover;clip-path:circle(50%);border-radius:50%;vertical-align:middle}
+#contact-country-selected{gap:9px}
+@media(max-width:640px){.vw-configure-banner{min-height:260px}.vw-configure-banner__content{padding:28px 16px}.vw-fitment-results{padding:12px;border-radius:16px}.vw-fitment-card{flex-basis:86vw;min-height:160px;padding:16px}}
