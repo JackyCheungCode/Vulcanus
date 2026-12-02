@@ -34,6 +34,7 @@ export default defineConfig({
         monoblock: resolve(__dirname, 'src/landing-page/2/wheels/construction/monoblock/index.html'),
         threePiece: resolve(__dirname, 'src/landing-page/2/wheels/construction/three-piece/index.html'),
         twoPiece: resolve(__dirname, 'src/landing-page/2/wheels/construction/two-piece/index.html'),
+        street: resolve(__dirname, 'src/landing-page/2/wheels/purpose/street/index.html'),
       },
     },
   },
