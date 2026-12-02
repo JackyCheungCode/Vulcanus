@@ -13,7 +13,7 @@ const transformIndexHtmlPlugin = () => ({
   name: 'html-transform',
   transformIndexHtml(html) {
     const headPartials = [
-      getComponentChunkLinks({ components: ['heading', 'text', 'carousel', 'link-tile', 'link-pure', 'link', 'button-pure', 'drilldown', 'select', 'flag', 'wordmark', 'crest'] }),
+      getComponentChunkLinks({ components: ['heading', 'text', 'carousel', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'drilldown', 'select', 'flag', 'wordmark', 'crest'] }),
       getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
     ].join('');
     return html.replace(REGEX_HEAD, `${headPartials}$&`).replace(REGEX_BODY, `${getLoaderScript()}$&`);
