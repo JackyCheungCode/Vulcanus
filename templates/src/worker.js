@@ -1,0 +1,146 @@
+const JSON_HEADERS = {
+  'content-type': 'application/json; charset=utf-8',
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff'
+};
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+}
+
+function cleanString(value, maxLength = 2000) {
+  return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
+}
+
+async function wheelSizeProxy(url, env) {
+  if (!env.WHEEL_SIZE_API_KEY) {
+    return json({
+      error: 'Wheel Size API is not configured. Add WHEEL_SIZE_API_KEY as a Worker secret to enable live vehicle data.'
+    }, 503);
+  }
+
+  const resource = url.pathname.replace(/^\/api\/wheel-size\//, '').replace(/\/$/, '');
+  const allowed = new Set([
+    'makes',
+    'models',
+    'years',
+    'generations',
+    'modifications',
+    'search/by_model'
+  ]);
+  if (!allowed.has(resource)) return json({ error: 'Wheel Size endpoint is not allowed.' }, 404);
+
+  const upstreamUrl = new URL('https://api.wheel-size.com/v2/' + resource + '/');
+  for (const key of ['make', 'model', 'year', 'generation', 'modification', 'region', 'offset', 'limit']) {
+    const value = url.searchParams.get(key);
+    if (value) upstreamUrl.searchParams.set(key, value);
+  }
+  upstreamUrl.searchParams.set('user_key', env.WHEEL_SIZE_API_KEY);
+
+  try {
+    const upstream = await fetch(upstreamUrl.toString(), {
+      headers: { accept: 'application/json' }
+    });
+    const body = await upstream.text();
+    return new Response(body, {
+      status: upstream.status,
+      headers: {
+        ...JSON_HEADERS,
+        'cache-control': 'no-store'
+      }
+    });
+  } catch {
+    return json({ error: 'Unable to reach the Wheel Size service. Please try again.' }, 502);
+  }
+}
+
+async function saveConfiguration(request, env) {
+  if (!env.DB) return json({ error: 'Configuration storage is not available.' }, 503);
+
+  const length = Number(request.headers.get('content-length') || 0);
+  if (length > 40000) return json({ error: 'Configuration payload is too large.' }, 413);
+
+  let input;
+  try {
+    input = await request.json();
+  } catch {
+    return json({ error: 'Invalid JSON request.' }, 400);
+  }
+
+  const contact = input.contact || {};
+  const quantity = Number(input.quantity);
+  const email = cleanString(contact.email, 254);
+  if (!cleanString(contact.name, 120) || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !cleanString(contact.country, 100) || input.consent !== true) {
+    return json({ error: 'Valid contact details and explicit consent are required.' }, 400);
+  }
+  if (!Number.isInteger(quantity) || quantity < 4 || quantity > 999) {
+    return json({ error: 'Quantity must be an integer between 4 and 999 wheels.' }, 400);
+  }
+  if (!input.wheel_specification || typeof input.wheel_specification !== 'object') {
+    return json({ error: 'Wheel specification is required.' }, 400);
+  }
+
+  const id = crypto.randomUUID();
+  const stamp = new Date().toISOString();
+  const datePart = stamp.slice(0, 10).replaceAll('-', '');
+  const configurationNumber = 'VUL-' + datePart + '-' + crypto.randomUUID().slice(0, 6).toUpperCase();
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO configurations (
+        id, configuration_number, created_at, status, product_json, vehicle_json,
+        wheel_specification_json, finish, colour, custom_colour, quantity,
+        notes, contact_json, fitment_source, pricing_mode
+      ) VALUES (?, ?, ?, 'submitted', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'quote')`
+    ).bind(
+      id,
+      configurationNumber,
+      stamp,
+      JSON.stringify(input.product || {}),
+      JSON.stringify(input.vehicle || {}),
+      JSON.stringify(input.wheel_specification),
+      cleanString(input.finish, 80),
+      cleanString(input.colour, 80),
+      cleanString(input.custom_colour, 120),
+      quantity,
+      cleanString(input.notes, 5000),
+      JSON.stringify({
+        name: cleanString(contact.name, 120),
+        email,
+        phone: cleanString(contact.phone, 60),
+        country: cleanString(contact.country, 100)
+      }),
+      cleanString(input.fitment_source, 40) || 'manual'
+    ).run();
+
+    return json({
+      success: true,
+      id,
+      configuration_number: configurationNumber,
+      created_at: stamp,
+      status: 'submitted'
+    }, 201);
+  } catch {
+    return json({ error: 'The configuration could not be saved. No submission was recorded; please retry.' }, 500);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname.startsWith('/api/wheel-size/')) {
+      if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405);
+      return wheelSizeProxy(url, env);
+    }
+
+    if (url.pathname === '/api/configurations') {
+      if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
+      return saveConfiguration(request, env);
+    }
+
+    if (url.pathname.startsWith('/api/')) return json({ error: 'API route not found.' }, 404);
+    return env.ASSETS.fetch(request);
+  }
+};
