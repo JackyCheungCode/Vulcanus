@@ -123,44 +123,44 @@ body {
 }
 .subcategory-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
-/* Editorial product tiles follow the image-first hierarchy of Porsche model overview cards. */
+/* Product imagery stays fully integrated within each white category panel. */
 .subcategory-card {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  overflow: visible;
-  background: transparent;
+  overflow: hidden;
+  background: var(--p-color-canvas);
   color: var(--p-color-primary);
+  border-radius: var(--p-radius-3xl);
 }
 .subcategory-card__media {
   position: relative;
-  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
   aspect-ratio: 1.45 / 1;
-  margin-bottom: 0;
-  background: transparent;
+  overflow: hidden;
+  background: var(--p-color-canvas);
 }
 .subcategory-card__media img {
   display: block;
-  width: 100%;
+  width: 70%;
   height: 100%;
-  padding: var(--p-spacing-fluid-sm);
+  padding: 0;
   object-fit: contain;
+  object-position: center;
   mix-blend-mode: multiply;
-  transition: transform var(--p-duration-md) var(--p-ease-in-out);
 }
-.subcategory-card:hover .subcategory-card__media img { transform: scale(1.035); }
 .subcategory-card__body {
   position: relative;
-  z-index: 1;
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--p-spacing-fluid-sm);
-  margin-top: -46%;
-  padding: calc(46% + var(--p-spacing-fluid-md)) var(--p-spacing-fluid-md) var(--p-spacing-fluid-md);
+  margin: 0;
+  padding: var(--p-spacing-fluid-md);
   background: var(--p-color-canvas);
-  border-radius: var(--p-radius-3xl);
 }
 .subcategory-card__description {
   display: block;
