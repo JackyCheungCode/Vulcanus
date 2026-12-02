@@ -25,6 +25,32 @@ const countryGroups = [
     ['au','Australia'],['nz','New Zealand'],['fj','Fiji'],['pg','Papua New Guinea']
   ]}
 ];
+const additionalCountryGroups = [
+  { continent: 'Asia', countries: [
+    ['af','Afghanistan'],['bt','Bhutan'],['ir','Iran'],['iq','Iraq'],['kp','North Korea'],['kg','Kyrgyzstan'],['mv','Maldives'],['ps','Palestine'],['sy','Syria'],['tj','Tajikistan'],['tl','Timor-Leste'],['tm','Turkmenistan'],['ye','Yemen']
+  ]},
+  { continent: 'Europe', countries: [
+    ['ad','Andorra'],['by','Belarus'],['sm','San Marino'],['va','Vatican City'],['xk','Kosovo']
+  ]},
+  { continent: 'North America', countries: [
+    ['ag','Antigua and Barbuda'],['bs','Bahamas'],['bb','Barbados'],['bz','Belize'],['cu','Cuba'],['dm','Dominica'],['gd','Grenada'],['ni','Nicaragua'],['kn','Saint Kitts and Nevis'],['lc','Saint Lucia'],['vc','Saint Vincent and the Grenadines'],['pr','Puerto Rico'],['bm','Bermuda']
+  ]},
+  { continent: 'South America', countries: [
+    ['gy','Guyana'],['sr','Suriname'],['gf','French Guiana']
+  ]},
+  { continent: 'Africa', countries: [
+    ['bj','Benin'],['bw','Botswana'],['bf','Burkina Faso'],['bi','Burundi'],['cv','Cabo Verde'],['cf','Central African Republic'],['td','Chad'],['km','Comoros'],['cg','Republic of the Congo'],['cd','Democratic Republic of the Congo'],['dj','Djibouti'],['gq','Equatorial Guinea'],['er','Eritrea'],['sz','Eswatini'],['ga','Gabon'],['gm','Gambia'],['gn','Guinea'],['gw','Guinea-Bissau'],['ls','Lesotho'],['lr','Liberia'],['ly','Libya'],['mg','Madagascar'],['mw','Malawi'],['ml','Mali'],['mr','Mauritania'],['na','Namibia'],['ne','Niger'],['sc','Seychelles'],['sl','Sierra Leone'],['so','Somalia'],['ss','South Sudan'],['sd','Sudan'],['tg','Togo'],['zm','Zambia'],['zw','Zimbabwe']
+  ]},
+  { continent: 'Oceania', countries: [
+    ['fj','Fiji'],['ki','Kiribati'],['mh','Marshall Islands'],['fm','Micronesia'],['nr','Nauru'],['pw','Palau'],['pg','Papua New Guinea'],['ws','Samoa'],['sb','Solomon Islands'],['to','Tonga'],['tv','Tuvalu'],['vu','Vanuatu'],['nc','New Caledonia'],['pf','French Polynesia'],['gu','Guam']
+  ]}
+];
+additionalCountryGroups.forEach(extra => {
+  const target = countryGroups.find(group => group.continent === extra.continent);
+  if (!target) return;
+  const existing = new Set(target.countries.map(([code]) => code));
+  extra.countries.forEach(country => { if (!existing.has(country[0])) target.countries.push(country); });
+});
 function safeImageUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
   try {
@@ -218,6 +244,9 @@ function syncFitmentState() {
   const ids = ['front-diameter','front-width','front-offset','front-tyre','rear-diameter','rear-width','rear-offset','rear-tyre','pcd','centre-bore','bolt-spec','load-rating'];
   ids.forEach(id => { state.fitment[id] = fieldValue(id); });
 }
+function setRearFieldsLinked(linked) {
+  ['rear-diameter','rear-width','rear-offset','rear-tyre'].forEach(id => { $('#' + id).disabled = linked; });
+}
 function copyFrontToRear() {
   ['diameter','width','offset','tyre'].forEach(part => {
     $('#rear-' + part).value = $('#front-' + part).value;
@@ -350,6 +379,7 @@ function clearWheelSpecification() {
   fieldIds.forEach(id => { $('#' + id).value = ''; });
   $('#same-setup').checked = false;
   state.sameSetup = false;
+  setRearFieldsLinked(false);
   state.fitment = {};
   state.fitmentRecord = null;
   state.fitmentModified = false;
@@ -489,6 +519,7 @@ fieldIds.forEach(id => {
 });
 $('#same-setup').addEventListener('change', event => {
   state.sameSetup = Boolean(event.target.checked);
+  setRearFieldsLinked(state.sameSetup);
   if (state.sameSetup) copyFrontToRear();
 });
 $('#finish-process').addEventListener('change', event => {
