@@ -40,8 +40,8 @@
         <div class="vw-panel-scroll">
           <p-accordion class="vw-config-accordion" open><p-heading slot="summary" tag="h2" size="small">01 · Vehicle & Fitment — Configure Your Fitment</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">VEHICLE & FITMENT</p><h2>Configure Your Fitment</h2><p>Select your vehicle to retrieve factory wheel specifications, then adjust the dimensions to your requirements.</p></div>
-            <div class="vw-fieldset">
-              <div class="vw-fieldset__title"><span>01</span><h3>Select Your Vehicle</h3></div>
+            <p-fieldset label="01 · Select Your Vehicle">
+              
               <div class="vw-select-grid">
                 <p-select label="Make" id="vehicle-make"><p-select-option value="">Select Make</p-select-option><p-select-option value="porsche">Porsche</p-select-option><p-select-option value="bmw">BMW</p-select-option><p-select-option value="mercedes-benz">Mercedes-Benz</p-select-option><p-select-option value="audi">Audi</p-select-option><p-select-option value="land-rover">Land Rover</p-select-option><p-select-option value="ferrari">Ferrari</p-select-option></p-select>
                 <p-select label="Model" id="vehicle-model" disabled><p-select-option value="">Select Model</p-select-option></p-select>
@@ -54,9 +54,9 @@
                 <div class="vw-results-heading"><strong>AVAILABLE WHEEL SIZES</strong><span>Swipe horizontally to compare and select a setup</span></div>
                 <p-scroller class="vw-fitment-scroller" scrollbar><p-radio-group id="fitment-options" label="Available wheel specifications" direction="row" hide-label></p-radio-group></p-scroller>
               </div>
-            </div>
-            <div class="vw-fieldset">
-              <div class="vw-fieldset__title" id="wheel-dimensions-anchor"><span>02</span><h3>Wheel Dimensions</h3><span class="vw-fieldset__hint">Factory data · Editable</span></div>
+            </p-fieldset>
+            <p-fieldset label="02 · Wheel Dimensions">
+              
               <div class="vw-axle-block">
                 <div class="vw-axle-title"><strong>FRONT AXLE</strong><span>01 / 02</span></div>
                 <div class="vw-spec-grid">
@@ -81,14 +81,14 @@
                 <p-input-text id="bolt-spec" label="Bolt Specification" value="M14 × 1.5"></p-input-text>
                 <p-input-number id="load-rating" label="Load Rating (KG / WHEEL)" value="700"></p-input-number>
               </div>
-            </div>
+            </p-fieldset>
             <p-inline-notification heading="Fitment Verification Required" description="Wheel Size data is a starting reference. Final clearance, load rating and brake compatibility require confirmation." state="warning" dismiss-button="false"></p-inline-notification>
           </p-accordion>
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small">02 · Finish & Colour — Make It Yours</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">FINISH & COLOUR</p><h2>Make It Yours</h2><p>Choose the surface treatment and colour for your forged wheels.</p></div>
-            <div class="vw-fieldset">
-              <div class="vw-fieldset__title"><span>01</span><h3>Surface Treatment</h3></div>
+            <p-fieldset label="01 · Surface Treatment">
+              
               <p-radio-group id="finish-process" label="Surface Treatment" direction="row" value="Painted">
                 <p-radio-group-option value="Painted" label="Painted — Solid colour coating"></p-radio-group-option>
                 <p-radio-group-option value="Brushed" label="Brushed — Directional brushed texture"></p-radio-group-option>
@@ -96,9 +96,9 @@
                 <p-radio-group-option value="Polished" label="Polished — High-reflective polished surface"></p-radio-group-option>
                 <p-radio-group-option value="Custom" label="Custom Finish — Bespoke surface treatment"></p-radio-group-option>
               </p-radio-group>
-            </div>
-            <div class="vw-fieldset">
-              <div class="vw-fieldset__title"><span>02</span><h3>Colour Selection</h3><span class="vw-fieldset__hint">Choose one</span></div>
+            </p-fieldset>
+            <p-fieldset label="02 · Colour Selection">
+              
               <p-radio-group id="finish-colours" label="Colour Selection" direction="row" value="Satin Black">
                 <p-radio-group-option value="Satin Black" label="Satin Black"></p-radio-group-option>
                 <p-radio-group-option value="Gloss Black" label="Gloss Black"></p-radio-group-option>
@@ -110,27 +110,27 @@
                 <p-radio-group-option value="Custom Colour" label="Custom Colour"></p-radio-group-option>
               </p-radio-group>
               <div class="vw-custom-colour" id="custom-colour-field" hidden><p-input-text label="Custom Colour Reference" id="custom-colour" placeholder="e.g. RAL 9005 / Pantone / Reference code"></p-input-text></div>
-            </div>
+            </p-fieldset>
           </p-accordion>
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small">03 · Order — Order Details</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">ORDER</p><h2>Order Details</h2><p>Specify the quantity required for your wheel set.</p></div>
-            <div class="vw-fieldset">
-              <div class="vw-fieldset__title"><span>01</span><h3>Order Quantity</h3></div>
+            <p-fieldset label="01 · Order Quantity">
+              
               <p-input-number id="quantity-value" label="Quantity (Wheels)" min="4" max="999" step="1" value="4" required></p-input-number>
               <p class="vw-field-note">Minimum order quantity is 4 wheels.</p>
-            </div>
-            <div class="vw-fieldset">
-              <div class="vw-fieldset__title"><span>02</span><h3>Additional Requirements</h3></div>
+            </p-fieldset>
+            <p-fieldset label="02 · Additional Requirements">
+              
               <div class="vw-full-field"><p-textarea label="Special Instructions" id="order-notes" rows="4" placeholder="Tell us about your intended use, preferred delivery timing or any special requirements."></p-textarea></div>
-            </div>
+            </p-fieldset>
             <div class="vw-quote-note"><span>QUOTE ONLY</span><p>No prices are displayed at this stage. Vulcanus will review your specification and contact you with a quotation.</p></div>
           </p-accordion>
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small">04 · Your Details — Contact Information</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">YOUR DETAILS</p><h2>Where Should We Reach You?</h2><p>Provide your contact details so our team can review your configuration and prepare a quotation.</p></div>
-            <div class="vw-fieldset">
-              <div class="vw-fieldset__title"><span>01</span><h3>Personal Information</h3></div>
+            <p-fieldset label="01 · Personal Information">
+              
               <div class="vw-select-grid">
                 <p-input-text label="Full Name" id="contact-name"  autocomplete="name" placeholder="Your full name" required></p-input-text>
                 <p-input-email label="Email Address" id="contact-email"  autocomplete="email" placeholder="name@example.com" required></p-input-email>
@@ -138,7 +138,7 @@
                 <p-select label="Country / Region" id="contact-country"><p-select-option value="">Select Country / Region</p-select-option><p-select-option value="Taiwan">Taiwan</p-select-option><p-select-option value="Hong Kong">Hong Kong</p-select-option><p-select-option value="Japan">Japan</p-select-option><p-select-option value="South Korea">South Korea</p-select-option><p-select-option value="Singapore">Singapore</p-select-option><p-select-option value="United States">United States</p-select-option><p-select-option value="United Kingdom">United Kingdom</p-select-option><p-select-option value="Germany">Germany</p-select-option><p-select-option value="Other">Other</p-select-option></p-select>
               </div>
               <div class="vw-consent"><p-checkbox id="contact-consent" label="I agree that Vulcanus may use my contact information to respond to this configuration request." required></p-checkbox></div>
-            </div>
+            </p-fieldset>
             <section class="vw-review-card" aria-label="Configuration summary"><h3>Configuration Summary</h3><div id="review-summary"></div></section>
             <p-inline-notification id="submit-status" heading="Submission status" description="" state="info" dismiss-button="false" hidden></p-inline-notification>
           </p-accordion>
