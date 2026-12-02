@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "cf:preview": "npm run build && cf previews deploy ./dist --preview-name porsche-pds-preview",
-    "cf:deploy": "npm run build && cf deploy ./dist"
+    "cf:deploy": "npm run build && cf deploy ./dist --force"
   },
   "dependencies": {
     "@porsche-design-system/components-js": "4.8.0",
