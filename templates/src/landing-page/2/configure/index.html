@@ -63,26 +63,26 @@
               <div class="vw-axle-block">
                 <div class="vw-axle-title"><strong>FRONT AXLE</strong><span>01 / 02</span></div>
                 <div class="vw-spec-grid">
-                  <label>Diameter <span>IN</span><p-input-number id="front-diameter" label="Diameter (IN)"  min="14" max="24" step="0.5" value="20"></p-input-number></label>
-                  <label>Width <span>IN</span><p-input-number id="front-width" label="Width (IN)"  min="5" max="15" step="0.5" value="9"></p-input-number></label>
-                  <label>Offset (ET) <span>MM</span><p-input-number id="front-offset" label="Offset (ET, MM)"  min="-30" max="80" value="45"></p-input-number></label>
-                  <label>Tyre Size <span>MM</span><p-input-text id="front-tyre" label="Tyre Size"  value="245/35 R20"></p-input-text></div>
+                  <p-input-number id="front-diameter" label="Diameter (IN)" min="14" max="24" step="0.5" value="20"></p-input-number>
+                  <p-input-number id="front-width" label="Width (IN)" min="5" max="15" step="0.5" value="9"></p-input-number>
+                  <p-input-number id="front-offset" label="Offset (ET, MM)" min="-30" max="80" value="45"></p-input-number>
+                  <p-input-text id="front-tyre" label="Tyre Size" value="245/35 R20"></p-input-text>
                 </div>
               </div>
               <div class="vw-axle-block">
                 <div class="vw-axle-title"><strong>REAR AXLE</strong><span>02 / 02</span><label class="vw-switch"><p-checkbox id="same-setup" label="Same as front"></p-checkbox></label></div>
                 <div class="vw-spec-grid">
-                  <label>Diameter <span>IN</span><p-input-number id="rear-diameter" label="Diameter (IN)"  min="14" max="24" step="0.5" value="21"></p-input-number></label>
-                  <label>Width <span>IN</span><p-input-number id="rear-width" label="Width (IN)"  min="5" max="15" step="0.5" value="11"></p-input-number></label>
-                  <label>Offset (ET) <span>MM</span><p-input-number id="rear-offset" label="Offset (ET, MM)"  min="-30" max="80" value="58"></p-input-number></label>
-                  <label>Tyre Size <span>MM</span><p-input-text id="rear-tyre" label="Tyre Size"  value="305/30 R21"></p-input-text></label>
+                  <p-input-number id="rear-diameter" label="Diameter (IN)" min="14" max="24" step="0.5" value="21"></p-input-number>
+                  <p-input-number id="rear-width" label="Width (IN)" min="5" max="15" step="0.5" value="11"></p-input-number>
+                  <p-input-number id="rear-offset" label="Offset (ET, MM)" min="-30" max="80" value="58"></p-input-number>
+                  <p-input-text id="rear-tyre" label="Tyre Size" value="305/30 R21"></p-input-text>
                 </div>
               </div>
               <div class="vw-spec-grid vw-spec-grid--technical">
-                <label>PCD <span>MM</span><p-input-text id="pcd" label="PCD (MM)"  value="5×130"></p-input-text></label>
-                <label>Centre Bore <span>MM</span><p-input-number id="centre-bore" label="Centre Bore (MM)"  step="0.1" value="71.6"></p-input-number></label>
-                <p-input-text label="Bolt Specification" id="bolt-spec" label="Bolt Specification"  value="M14 × 1.5"></p-input-text>
-                <label>Load Rating <span>KG / WHEEL</span><p-input-number id="load-rating" label="Load Rating (KG / WHEEL)"  value="700"></p-input-number></label>
+                <p-input-text id="pcd" label="PCD (MM)" value="5×130"></p-input-text>
+                <p-input-number id="centre-bore" label="Centre Bore (MM)" step="0.1" value="71.6"></p-input-number>
+                <p-input-text id="bolt-spec" label="Bolt Specification" value="M14 × 1.5"></p-input-text>
+                <p-input-number id="load-rating" label="Load Rating (KG / WHEEL)" value="700"></p-input-number>
               </div>
             </div>
             <div class="vw-fitment-message" id="fitment-message"><span class="vw-fitment-icon">i</span><div><strong>Fitment Verification Required</strong><p>Wheel Size data is a starting reference. Final clearance, load rating and brake compatibility require confirmation.</p></div></div>
@@ -137,7 +137,7 @@
               <div class="vw-select-grid">
                 <p-input-text label="Full Name" id="contact-name"  autocomplete="name" placeholder="Your full name" required></p-input-text>
                 <p-input-email label="Email Address" id="contact-email"  autocomplete="email" placeholder="name@example.com" required></p-input-email>
-                <label class="vw-pds-field"><p-input-tel label="Phone Number (Optional)" id="contact-phone" label="Phone Number (Optional)"  autocomplete="tel" placeholder="+886"></p-input-tel></label>
+                <p-input-tel label="Phone Number (Optional)" id="contact-phone" autocomplete="tel" placeholder="+886"></p-input-tel>
                 <p-select label="Country / Region" id="contact-country"><p-select-option value="">Select Country / Region</p-select-option><p-select-option>Taiwan</p-select-option><p-select-option>Hong Kong</p-select-option><p-select-option>Japan</p-select-option><p-select-option>South Korea</p-select-option><p-select-option>Singapore</p-select-option><p-select-option>United States</p-select-option><p-select-option>United Kingdom</p-select-option><p-select-option>Germany</p-select-option><p-select-option>Other</p-select-option></p-select>
               </div>
               <label class="vw-consent"><p-checkbox id="contact-consent" label="I agree that Vulcanus may use my contact information to respond to this configuration request." required></p-checkbox></label>
