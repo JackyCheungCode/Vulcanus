@@ -75,6 +75,61 @@ async function wheelSizeProxy(url, env) {
   }
 }
 
+
+async function saveManufacturingInquiry(request, env) {
+  if (!env.DB) return json({ error: 'Enquiry storage is not available. Please email contact@vulcanus.com.' }, 503);
+  const raw = await request.text();
+  if (raw.length > 12000) return json({ error: 'Enquiry is too large.' }, 413);
+  let input;
+  try { input = JSON.parse(raw); } catch { return json({ error: 'Invalid enquiry.' }, 400); }
+  if (cleanString(input.website, 200)) return json({ success: true }, 200);
+  const name = cleanString(input.name, 120);
+  const email = cleanString(input.email, 254);
+  const company = cleanString(input.company, 160);
+  const specification = cleanString(input.specification, 1000);
+  const message = cleanString(input.message, 4000);
+  const quantity = Number(input.quantity);
+  const sourcePage = cleanString(input.source_page, 180) || '/forged-wheel-manufacturing-process';
+  if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99999) {
+    return json({ error: 'Please provide a valid name, email and whole-number quantity.' }, 400);
+  }
+  if (!sourcePage.startsWith('/') || sourcePage.startsWith('//')) return json({ error: 'Invalid source page.' }, 400);
+  const id = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+  try {
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS manufacturing_inquiries (
+      id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL,
+      company TEXT, quantity INTEGER NOT NULL, specification TEXT, message TEXT, source_page TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'new'
+    )`).run();
+    await env.DB.prepare(`INSERT INTO manufacturing_inquiries
+      (id, created_at, name, email, company, quantity, specification, message, source_page, status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`)
+      .bind(id, createdAt, name, email, company, quantity, specification, message, sourcePage).run();
+  } catch {
+    return json({ error: 'We could not save your enquiry. Please email contact@vulcanus.com.' }, 500);
+  }
+
+  let emailSent = false;
+  if (env.RESEND_API_KEY && env.ENQUIRY_NOTIFICATION_EMAIL) {
+    try {
+      const mail = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          from: env.ENQUIRY_FROM_EMAIL || 'Vulcanus Website <onboarding@resend.dev>',
+          to: [env.ENQUIRY_NOTIFICATION_EMAIL],
+          subject: 'New Vulcanus manufacturing enquiry',
+          text: ['Name: ' + name, 'Email: ' + email, 'Company: ' + company, 'Quantity: ' + quantity,
+            'Specification: ' + specification, 'Message: ' + message, 'Source: ' + sourcePage, 'ID: ' + id].join('\\n')
+        })
+      });
+      emailSent = mail.ok;
+    } catch { emailSent = false; }
+  }
+  return json({ success: true, id, email_notification_sent: emailSent }, 201);
+}
+
 async function saveConfiguration(request, env) {
   if (!env.DB) return json({ error: 'Configuration storage is not available.' }, 503);
 
@@ -192,7 +247,7 @@ export default {
       return wheelSizeProxy(url, env);
     }
 
-    if (url.pathname === '/api/configurations') {
+    if (url.pathname === '/api/inquiries') {\n      if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);\n      return saveManufacturingInquiry(request, env);\n    }\n\n    if (url.pathname === '/api/configurations') {
       if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
       return saveConfiguration(request, env);
     }
