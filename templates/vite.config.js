@@ -21,9 +21,14 @@ const transformIndexHtmlPlugin = () => ({
 });
 
 export default defineConfig({
-  root: 'src', publicDir: '../public', base: '/',
+  root: resolve(__dirname, 'src/landing-page/1'),
+  publicDir: resolve(__dirname, 'public'),
+  base: '/',
   server: { host: true },
-  build: { outDir: '../dist/', emptyOutDir: true, rollupOptions: { input: { index: resolve(__dirname, 'src/landing-page/1/index.html') } } },
+  build: {
+    outDir: resolve(__dirname, 'dist'),
+    emptyOutDir: true,
+  },
   css: { transformer: 'lightningcss', lightningcss: { exclude: Features.LightDark } },
   plugins: [transformIndexHtmlPlugin(), tailwindcss()],
 });
