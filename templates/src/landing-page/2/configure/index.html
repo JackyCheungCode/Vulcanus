@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Configure your Vulcanus forged wheels.">
-  <meta name="theme-color" content="#eeeff2">
+  <meta name="theme-color" content="#ffffff">
   <title>Wheel Configurator | Vulcanus</title>
 </head>
 <body class="vw-configure-body">
@@ -38,7 +38,7 @@
 
       <section class="vw-configurator__panel">
         <div class="vw-panel-scroll">
-          <p-accordion class="vw-config-accordion" open><p-heading slot="summary" tag="h2" size="small">01 · Vehicle & Fitment — Configure Your Fitment</p-heading>
+          <p-accordion class="vw-config-accordion" open><p-heading slot="summary" tag="h2" size="small" weight="bold">01 · Vehicle & Fitment — Configure Your Fitment</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">VEHICLE & FITMENT</p><h2>Configure Your Fitment</h2><p>Select your vehicle to retrieve factory wheel specifications, then adjust the dimensions to your requirements.</p></div>
             <p-fieldset label="01 · Select Your Vehicle">
               
@@ -140,10 +140,10 @@
               <div class="vw-consent"><p-checkbox id="contact-consent" label="I agree that Vulcanus may use my contact information to respond to this configuration request." required></p-checkbox></div>
             </p-fieldset>
             <section class="vw-review-card" aria-label="Configuration summary"><h3>Configuration Summary</h3><div id="review-summary"></div></section>
-            <p-inline-notification id="submit-status" heading="Submission status" description="" state="info" dismiss-button="false" hidden></p-inline-notification>
           </p-accordion>
+          <p-inline-notification id="submit-status" heading="Submission status" description="" state="info" dismiss-button="false" hidden></p-inline-notification>
         </div>
-        <div class="vw-panel-footer"><span id="footer-summary">4 WHEELS · QUOTE REQUEST</span><p-button class="vw-next-button" id="step-next" type="button">SUBMIT CONFIGURATION <span>→</span></p-button></div>
+        <div class="vw-panel-footer"><p-button class="vw-next-button" id="step-next" type="button">SUBMIT</p-button></div>
       </section>
     </div>
   </main>
