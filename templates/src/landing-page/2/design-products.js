@@ -1,4 +1,4 @@
-// Manufacturer model identities, category classifications and image URLs are sourced from the linked official product pages/catalogues.
+// Model identities and design classifications are grounded in manufacturer catalogues/product pages. Image URLs are matched to the same model using manufacturer or established distributor product imagery.
 export const designProducts = [
   { brand:"BC Forged", model:"KX-V5", design:["Multi-Spoke","Split-Spoke"], style:"Performance", profile:"Concave", purpose:"Sport", image:"https://bcforged.com.tw/upload_image/product/product_32979.png", source:"https://bcforged.com.tw/product_detail1.php?id=13172&title=KX-V5", sourceLabel:"BC Forged official product page", sizes:"19–22 in" },
   { brand:"BC Forged", model:"TH06", design:["Multi-Spoke"], style:"Performance", profile:"Concave", purpose:"Sport", image:"https://bcforged.com.tw/upload_image/product/product_43884.png", source:"https://bcforged.com.tw/product_detail1.php?id=14618&title=TH06", sourceLabel:"BC Forged official product page", sizes:"17–22 in" },
