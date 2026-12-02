@@ -44,7 +44,7 @@ function card(p){
 function render(){
  const items=products.filter(p=>(!filters.design.value||p.design===filters.design.value)&&(!filters.style.value||p.series===filters.style.value)&&(!filters.profile.value||p.profile===filters.profile.value)&&(!filters.purpose.value||p.brand===filters.purpose.value));
  const size=Number(pageSize.value),pages=Math.max(1,Math.ceil(items.length/size));page=Math.min(page,pages);
- grid.innerHTML=items.slice((page-1)*size,page*size).map(card).join('')||'<div class="mono-empty">No designs match the selected filters. Adjust your selection and try again.</div>';
+ grid.innerHTML=items.slice((page-1)*size,page*size).map(card).join('')||'<div class="mono-empty">Official two-piece model references are being verified. No products are published until model identity, construction type and manufacturer source are confirmed.</div>';
  document.querySelector('#result-count').textContent=String(items.length).padStart(2,'0')+' DESIGNS';
  document.querySelector('#page-status').textContent='PAGE '+String(page).padStart(2,'0')+' / '+String(pages).padStart(2,'0');
  document.querySelector('#prev-page').disabled=page===1;document.querySelector('#next-page').disabled=page===pages;

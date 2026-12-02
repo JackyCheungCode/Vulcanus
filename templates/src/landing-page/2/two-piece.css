@@ -11,3 +11,5 @@
 .two-piece-card .mono-finish em{font-style:normal;font-size:var(--p-typescale-sm);margin-left:4px}
 .two-piece-card .subcategory-card__media img[data-missing="true"]{display:none}
 .two-piece-image-pending{display:grid;place-items:center;width:70%;height:70%;min-height:120px;border:1px solid var(--p-color-state-disabled);color:var(--p-color-contrast-medium);font-size:10px;letter-spacing:.12em;text-align:center}
+
+.two-piece-hero-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:260px;background:var(--p-color-background-surface);color:var(--p-color-contrast-medium);font-size:11px;letter-spacing:.14em;text-align:center;line-height:2}
