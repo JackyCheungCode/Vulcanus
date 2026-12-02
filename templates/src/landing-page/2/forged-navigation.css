@@ -4,6 +4,7 @@
    p-button-tile: each tile is one full-area navigation anchor. */
 
 #nav-drilldown {
+  --p-color-surface: #eeeff2;
   background-color: #eeeff2;
 }
 
