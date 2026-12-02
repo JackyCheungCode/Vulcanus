@@ -180,3 +180,6 @@ html,body.vw-configure-body{margin:0!important;padding-top:0!important}
   .vw-review-panel:not([hidden]){bottom:62px;max-height:68vh;padding:18px 16px 22px}
   #review-summary{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Text-arrow fallback guarantees the left PDS button remains visibly actionable. */
+.vw-panel-footer .vw-review-toggle{background:#f1f2f3!important;border:1px solid #d9dadd!important;border-radius:50%!important;font-size:22px!important;font-weight:500!important;line-height:1!important;text-align:center!important;color:#171717!important}
