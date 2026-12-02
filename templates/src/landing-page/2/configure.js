@@ -505,6 +505,8 @@ $('#fitment-options').addEventListener('change', event => {
   const item = fitmentRecords[Number(event.target.value)];
   if (!item) return;
   setWheelData(item.data);
+  state.fitmentRecord = item;
+  state.fitmentModified = false;
   state.fitmentSource = 'wheel-size';
   setApiStatus('Live Wheel Size specification applied. Dimensions remain editable.', 'success');
 });
@@ -514,6 +516,7 @@ fieldIds.forEach(id => {
   $('#' + id).addEventListener('input', () => {
     if (state.sameSetup && id.startsWith('front-')) copyFrontToRear();
     else syncFitmentState();
+    if (state.fitmentRecord) { state.fitmentModified = true; state.fitmentSource = 'wheel-size-modified'; }
     renderSummary();
   });
 });
