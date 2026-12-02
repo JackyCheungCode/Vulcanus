@@ -185,7 +185,7 @@ body {
 .subcategory-card__media {
   overflow: hidden;
   aspect-ratio: 1.6 / 1;
-  background: #f7f7f7;
+  background: #fff;
 }
 
 .subcategory-card__media img {
