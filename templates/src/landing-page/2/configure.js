@@ -346,36 +346,45 @@ function tireLabel(side) {
   if (typeof tire === 'string') return tire;
   return tire?.full ?? tire?.size ?? tire?.designation ?? side?.tire_full ?? side?.tire_size ?? '';
 }
+function parseRimLabel(value) {
+  if (typeof value !== 'string') return {};
+  const match = value.match(/(\d+(?:\.\d+)?)\s*J?\s*[x×]\s*(\d+(?:\.\d+)?)(?:\s*ET\s*(-?\d+(?:\.\d+)?))?/i);
+  return match ? { width: match[1], diameter: match[2], offset: match[3] ?? '' } : {};
+}
 function normalizeFitmentRecords(payload) {
   return catalogItems(payload).flatMap((record, recordIndex) => {
     const wheels = Array.isArray(record.wheels) ? record.wheels
       : record.wheel && typeof record.wheel === 'object' ? [record.wheel] : [];
-    const stockWheels = wheels.filter(wheel => wheel.is_stock === true);
-    const setups = stockWheels.length ? stockWheels : wheels;
+    const setups = wheels;
     const technical = record.technical ?? {};
     return setups.map((setup, setupIndex) => {
       const front = setup.front ?? setup.wheel?.front ?? {};
       const rear = setup.rear ?? setup.wheel?.rear ?? front;
+      const frontRim = parseRimLabel(front.rim);
+      const rearRim = parseRimLabel(rear.rim);
       const fasteners = technical.wheel_fasteners ?? setup.wheel_fasteners;
       const bolt = typeof fasteners === 'string'
         ? fasteners
         : fasteners?.thread_size ?? fasteners?.thread ?? fasteners?.bolt ?? '';
       const data = {
-        diameter: [front.rim_diameter ?? front.rim?.diameter ?? '', rear.rim_diameter ?? rear.rim?.diameter ?? front.rim_diameter ?? ''],
+        diameter: [
+          front.rim_diameter ?? front.rim?.diameter ?? frontRim.diameter ?? '',
+          rear.rim_diameter ?? rear.rim?.diameter ?? rearRim.diameter ?? front.rim_diameter ?? frontRim.diameter ?? ''
+        ],
         front: [
-          front.rim_width ?? front.rim?.width ?? '',
-          front.rim_offset ?? front.rim?.offset ?? '',
+          front.rim_width ?? front.rim?.width ?? frontRim.width ?? '',
+          front.rim_offset ?? front.rim?.offset ?? frontRim.offset ?? '',
           front.tire_full ?? tireLabel(front)
         ],
         rear: [
-          rear.rim_width ?? rear.rim?.width ?? front.rim_width ?? '',
-          rear.rim_offset ?? rear.rim?.offset ?? front.rim_offset ?? '',
+          rear.rim_width ?? rear.rim?.width ?? rearRim.width ?? front.rim_width ?? frontRim.width ?? '',
+          rear.rim_offset ?? rear.rim?.offset ?? rearRim.offset ?? front.rim_offset ?? frontRim.offset ?? '',
           rear.tire_full ?? tireLabel(rear)
         ],
         pcd: technical.bolt_pattern ?? technical.pcd ?? '',
         bore: technical.centre_bore ?? technical.center_bore ?? '',
         bolt,
-        load: ''
+        load: setup.load_index ?? setup.load ?? ''
       };
       const generation = record.generation?.name ?? '';
       const isOriginalEquipment = setup.is_stock === true;
@@ -387,7 +396,7 @@ function normalizeFitmentRecords(payload) {
         setups.length > 1 ? 'Option ' + (setupIndex + 1) : ''
       ].filter(Boolean).join(' · ') || 'Wheel Size record ' + (recordIndex + 1);
       return { title, data, source: 'wheel-size', fitmentType: isOriginalEquipment ? 'OE' : 'NON-OE' };
-    }).filter(item => item.data.front[0] || item.data.front[1] || item.data.pcd);
+    }).filter(item => item.data.front[0] || item.data.front[1] || item.data.diameter[0] || item.data.pcd);
   });
 }
 function renderFitmentOptions(records) {
@@ -484,6 +493,10 @@ function clearWheelSpecification() {
   renderSummary();
 }
 async function loadVehicleFitment() {
+  if (!state.vehicle.make || !state.vehicle.model) {
+    setApiStatus('Select a make and model before searching wheel specifications.', 'warning');
+    return;
+  }
   fitmentSearchController?.abort();
   const controller = new AbortController();
   fitmentSearchController = controller;
@@ -494,20 +507,37 @@ async function loadVehicleFitment() {
   $('#fitment-results').hidden = true;
   $('#wheel-dimensions-fieldset').hidden = true;
   setApiStatus('Searching the live Wheel Size database…');
+  const baseQuery = { make: state.vehicle.make, model: state.vehicle.model, limit: 100 };
+  const queries = [
+    { ...baseQuery, year: state.vehicle.year, modification: state.vehicle.trim },
+    { ...baseQuery, year: state.vehicle.year },
+    baseQuery
+  ].filter((query, index, list) =>
+    list.findIndex(candidate => JSON.stringify(candidate) === JSON.stringify(query)) === index
+  );
+  let lastError = new Error('No matching live wheel specifications were returned for this model.');
+  let matchedRecords = [];
   try {
-    const payload = await apiRequest('/api/wheel-size/search/by_model', {
-      make: state.vehicle.make,
-      model: state.vehicle.model,
-      year: state.vehicle.year,
-      modification: state.vehicle.trim,
-      limit: 100
-    }, { signal: controller.signal });
-    if (controller.signal.aborted || signature !== [state.vehicle.make, state.vehicle.model, state.vehicle.year, state.vehicle.trim].join('|')) return;
-    const records = normalizeFitmentRecords(payload);
-    if (!records.length) throw new Error('No matching live wheel specifications were returned.');
-    renderFitmentOptions(records);
+    for (const query of queries) {
+      try {
+        const payload = await apiRequest('/api/wheel-size/search/by_model', query, { signal: controller.signal });
+        if (controller.signal.aborted || signature !== [state.vehicle.make, state.vehicle.model, state.vehicle.year, state.vehicle.trim].join('|')) return;
+        const records = normalizeFitmentRecords(payload);
+        if (records.length) {
+          matchedRecords = records;
+          break;
+        }
+        lastError = new Error('No wheel records matched the selected vehicle filters.');
+      } catch (error) {
+        if (error.name === 'AbortError') throw error;
+        lastError = error;
+      }
+    }
+    if (controller.signal.aborted) return;
+    if (!matchedRecords.length) throw lastError;
+    renderFitmentOptions(matchedRecords);
     state.fitmentSource = 'manual';
-    setApiStatus(records.length + ' live Wheel Size specification(s) found. Select one to apply the dimensions.', 'live');
+    setApiStatus(matchedRecords.length + ' live Wheel Size specification(s) found. Select a specification to apply its dimensions.', 'success');
   } catch (error) {
     if (error.name === 'AbortError') return;
     state.fitmentSource = 'manual';
@@ -517,7 +547,7 @@ async function loadVehicleFitment() {
   } finally {
     if (fitmentSearchController === controller) {
       fitmentSearchController = null;
-      button.disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year && state.vehicle.trim);
+      button.disabled = !(state.vehicle.make && state.vehicle.model);
       button.textContent = 'SEARCH WHEEL SIZES';
     }
   }
@@ -560,7 +590,7 @@ async function handleMakeChange(event) {
     const requestedMake = state.vehicle.make;
     await loadCatalog('models', { make: requestedMake }, $('#vehicle-model'), 'Select Model');
     if (requestedMake !== state.vehicle.make) return;
-    setApiStatus('Select a model to continue.');
+    setApiStatus('Model loaded. Search wheel sizes now, or refine the results by year and version.');
   } catch (error) {
     if (error.name === 'AbortError' || !state.vehicle.make) return;
     fillSelect($('#vehicle-model'), [], 'Catalog unavailable');
@@ -614,7 +644,7 @@ $('#vehicle-trim').addEventListener('change', event => {
   fitmentSearchController?.abort();
   clearWheelSpecification();
   state.vehicle.trim = selectedValue(event, $('#vehicle-trim'));
-  $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year && state.vehicle.trim);
+  $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model);
   renderSummary();
 });
 $('#vehicle-search').addEventListener('click', loadVehicleFitment);
