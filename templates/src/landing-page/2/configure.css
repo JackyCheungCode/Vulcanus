@@ -65,3 +65,12 @@ p-fieldset{display:block;min-width:0;margin:0 0 22px}
 @media(max-width:1000px){.vw-configurator__workspace{grid-template-columns:minmax(0,1fr)}.vw-configurator__visual{position:relative;top:auto}.vw-wheel-stage{min-height:360px}}
 @media(max-width:640px){.vw-configure-body{padding-bottom:80px}.vw-configurator__topline{min-height:58px;padding:0 14px;gap:8px}.vw-configurator__brand{font-size:10px}.vw-configurator__brand span{font-size:8px;margin-left:4px}.vw-configurator__ref{font-size:7px}.vw-configurator__workspace{padding:14px 12px 0;gap:20px}.vw-accordion-intro{padding:14px 14px 0;font-size:var(--p-typescale-xs)}.vw-wheel-stage{min-height:280px}.vw-wheel-stage img{width:min(76%,300px);max-height:270px}.vw-config-accordion{--p-accordion-px:0px;--p-accordion-py:16px}.vw-select-grid,.vw-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vw-vehicle-search-row{align-items:flex-start;flex-direction:column;gap:10px}.vw-vehicle-search-row p-button{width:100%}.vw-results-heading{align-items:flex-start;flex-direction:column;gap:5px}.vw-panel-footer{padding:10px 12px;gap:10px}.vw-panel-footer p-button{min-width:132px}}
 @media(max-width:390px){.vw-configurator__ref{display:none}.vw-configurator__topline{grid-template-columns:1fr auto}.vw-select-grid,.vw-spec-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Native PDS custom option renderers: manufacturer and country marks. */
+.vw-select-selected{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.vw-select-selected img{display:block;width:28px;height:21px;object-fit:contain;flex:none}
+#vehicle-make p-select-option img{width:40px;height:30px;object-fit:contain;vertical-align:middle;margin-right:10px}
+#contact-country p-select-option p-flag{display:inline-flex;vertical-align:middle;margin-right:10px}
+#contact-country p-select-option img{width:24px;height:16px;object-fit:cover;vertical-align:middle;margin-right:10px}
+#contact-country-selected p-flag{display:inline-flex;flex:none}
+#contact-country-selected img{width:24px;height:16px;object-fit:cover;flex:none}
