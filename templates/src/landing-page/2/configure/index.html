@@ -9,13 +9,6 @@
 </head>
 <body class="vw-configure-body">
   <main class="vw-configurator" id="vw-configurator">
-    <div class="vw-configurator__topline">
-      <p-link-pure class="vw-configurator__back" href="/wheels/construction/monoblock/" icon="arrow-left">Wheel Collection</p-link-pure>
-      <div class="vw-configurator__brand">VULCANUS <span>CONFIGURATOR</span></div>
-      <div class="vw-configurator__ref" id="configuration-ref">CONFIGURATION / NEW</div>
-    </div>
-
-
     <section class="vw-configure-banner" aria-label="Vulcanus forged wheels">
       <video id="configure-banner-video" autoplay muted loop playsinline preload="metadata" poster="/assets/mood-porsche-gts.webp" aria-hidden="true">
         <source src="https://videos.pexels.com/video-files/8630303/8630303-hd_1920_1080_25fps.mp4" type="video/mp4">
@@ -158,11 +151,11 @@
           </p-accordion>
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">05 · Review & Submit</p-heading>
             
-            <section class="vw-review-card" aria-label="Configuration summary"><h3>Configuration Summary</h3><div id="review-summary"></div></section>
+            <section class="vw-review-card" aria-label="Configuration summary"><h3>Configuration Summary</h3><div id="review-summary"></div><p-button id="submit-configuration" type="button">SUBMIT CONFIGURATION</p-button></section>
           </p-accordion>
           <p-inline-notification id="submit-status" heading="Submission status" description="" state="info" dismiss-button="false" hidden></p-inline-notification>
         </div>
-        <div class="vw-panel-footer"><p-button class="vw-next-button" id="step-next" type="button">CONTINUE</p-button></div>
+        <div class="vw-panel-footer"><p-button class="vw-next-button" id="step-next" type="button" icon="arrow-up">FORGED WHEEL</p-button></div>
       </section>
     </div>
   </main>
