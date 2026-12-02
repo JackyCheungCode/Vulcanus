@@ -39,7 +39,7 @@
         <div class="vw-panel-scroll">
           <p-accordion class="vw-config-accordion" open><p-heading slot="summary" tag="h2" size="small" weight="bold">01 · Vehicle & Fitment</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">VEHICLE & FITMENT</p></div>
-            <p-fieldset label="01 · Select Your Vehicle">
+            <p-fieldset label="Select Your Vehicle">
               
               <div class="vw-select-grid">
                 <p-select label="Make" id="vehicle-make" filter><span slot="selected" id="vehicle-make-selected" class="vw-select-selected">Select Make</span><p-select-option value="" disabled>Loading Makes…</p-select-option></p-select>
@@ -54,10 +54,10 @@
                 <p-scroller class="vw-fitment-scroller" scrollbar><p-radio-group id="fitment-options" label="Available wheel specifications" direction="row" hide-label></p-radio-group></p-scroller>
               </div>
             </p-fieldset>
-            <p-fieldset label="02 · Wheel Dimensions">
+            <p-fieldset label="Wheel Dimensions">
               
               <div class="vw-axle-block">
-                <div class="vw-axle-title"><strong>FRONT AXLE</strong><span>01 / 02</span></div>
+                <div class="vw-axle-title"><strong>FRONT AXLE</strong></div>
                 <div class="vw-spec-grid">
                   <p-input-number id="front-diameter" label="Diameter (IN)" min="14" max="24" step="0.5" value=""></p-input-number>
                   <p-input-number id="front-width" label="Width (IN)" min="5" max="15" step="0.5" value=""></p-input-number>
@@ -66,7 +66,7 @@
                 </div>
               </div>
               <div class="vw-axle-block">
-                <div class="vw-axle-title"><strong>REAR AXLE</strong><span>02 / 02</span><div class="vw-switch"><p-checkbox id="same-setup" label="Same as front"></p-checkbox></div></div>
+                <div class="vw-axle-title"><strong>REAR AXLE</strong><div class="vw-switch"><p-checkbox id="same-setup" label="Same as front"></p-checkbox></div></div>
                 <div class="vw-spec-grid">
                   <p-input-number id="rear-diameter" label="Diameter (IN)" min="14" max="24" step="0.5" value=""></p-input-number>
                   <p-input-number id="rear-width" label="Width (IN)" min="5" max="15" step="0.5" value=""></p-input-number>
@@ -86,7 +86,7 @@
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">02 · Finish & Colour</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">FINISH & COLOUR</p></div>
-            <p-fieldset label="01 · Surface Treatment">
+            <p-fieldset label="Surface Treatment">
               
               <p-radio-group id="finish-process" class="vw-finish-options" label="Select a surface treatment" hide-label direction="row" value="Painted">
                 <p-radio-group-option class="vw-finish-option" value="Painted" label="Painted · Smooth colour coating"></p-radio-group-option>
@@ -97,7 +97,7 @@
               </p-radio-group>
               <div class="vw-custom-colour" id="custom-finish-field" hidden><p-input-text label="Custom Finish Reference" id="custom-finish" placeholder="Describe the requested surface treatment"></p-input-text></div>
             </p-fieldset>
-            <p-fieldset label="02 · Colour Selection">
+            <p-fieldset label="Colour Selection">
               
               <p-radio-group id="finish-colours" class="vw-colour-options" label="Select a wheel colour" hide-label direction="row" value="Satin Black">
                 <p-radio-group-option class="vw-colour-option" value="Satin Black" label="Satin Black"></p-radio-group-option>
@@ -115,12 +115,12 @@
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">03 · Order</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">ORDER</p></div>
-            <p-fieldset label="01 · Order Quantity">
+            <p-fieldset label="Order Quantity">
               
               <p-input-number id="quantity-value" label="Quantity (Wheels)" min="4" max="999" step="1" value="4" required></p-input-number>
               <p class="vw-field-note">Minimum order quantity is 4 wheels.</p>
             </p-fieldset>
-            <p-fieldset label="02 · Additional Requirements">
+            <p-fieldset label="Additional Requirements">
               
               <div class="vw-full-field"><p-textarea label="Special Instructions" id="order-notes" rows="4" placeholder="Tell us about your intended use, preferred delivery timing or any special requirements."></p-textarea></div>
             </p-fieldset>
@@ -129,7 +129,7 @@
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">04 · Your Details</p-heading>
             <div class="vw-panel-heading"><p class="vw-kicker">YOUR DETAILS</p></div>
-            <p-fieldset label="01 · Personal Information">
+            <p-fieldset label="Personal Information">
               
               <div class="vw-select-grid">
                 <p-input-text label="Full Name" id="contact-name"  autocomplete="name" placeholder="Your full name" required></p-input-text>
