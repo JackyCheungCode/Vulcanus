@@ -65,9 +65,3 @@ jobs:
             exit 0
           fi
           npm run cf:preview
-
-      - name: Deploy explicitly approved production release
-        if: startsWith(github.event.head_commit.message, 'release: deploy production')
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npm run cf:deploy
