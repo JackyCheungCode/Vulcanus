@@ -132,7 +132,20 @@ function installForgedWheelsNavigation() {
     section.items.forEach(item => root.append(makeModelNavigationTile(item)));
   });
 
-  drilldown.replaceChildren(root);
+  const about = document.createElement('p-drilldown-item');
+  about.setAttribute('identifier', 'about-vulcanus');
+  about.setAttribute('label', 'About');
+  const aboutLink = document.createElement('a');
+  aboutLink.className = 'vw-about-navigation-link';
+  aboutLink.href = '/forged-wheel-manufacturing-process';
+  aboutLink.setAttribute('aria-label', 'Vulcanus Manufacturing Process');
+  const logo = document.createElement('span');
+  logo.className = 'vw-about-navigation-link__logo';
+  logo.innerHTML = '<svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(14,14) scale(0.72) skewX(-10)" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M24,48 C28,48 40,100 48,120 C54,104 66,66 82,50"/><path d="M100,84 C98,106 104,122 120,120 C132,118 136,100 138,84 C138,106 140,122 154,120 C162,118 168,112 172,104 C176,90 186,50 188,40 C190,30 178,34 180,52 C182,86 184,118 198,121 C206,122 212,114 216,108"/><path d="M246,90 C236,80 222,86 222,102 C222,118 240,124 252,110 C257,112 262,112 266,106 C266,121 286,124 296,104 L296,86 C296,108 297,120 308,120 C314,120 318,114 322,108"/><path d="M326,84 C326,100 326,114 328,120 M328,102 C334,88 352,84 354,100 C355,110 354,118 358,121 C364,122 368,116 372,110 C376,100 380,90 382,84 C380,108 386,122 400,120 C412,118 416,100 418,84 C418,106 420,122 432,121 C440,121 444,116 448,110 C452,98 462,84 474,88 C478,90 474,94 466,98 C456,104 450,110 458,118 C466,124 478,120 482,112"/></g></svg>';
+  const label = document.createElement('span'); label.textContent = 'Manufacturing Process';
+  const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden','true');
+  aboutLink.append(logo, label, arrow); about.append(aboutLink);
+  drilldown.replaceChildren(root, about);
   drilldown.dataset.vulcanusNavigation = 'ready';
 }
 
