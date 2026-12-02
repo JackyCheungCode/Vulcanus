@@ -134,7 +134,7 @@ const products=[
     "profile": "To be confirmed",
     "application": "Competition / track",
     "image": null,
-    "source": "https://www.forgeline.com/products/gtd1"
+    "source": "https://www.forgeline.com/products/gtd1.html"
   },
   {
     "model": "GTD1 5-Lug Open",
