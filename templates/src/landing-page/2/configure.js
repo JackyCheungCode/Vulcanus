@@ -328,12 +328,47 @@ function renderFitmentOptions(records) {
   });
 }
 async function loadCatalog(path, query, select, placeholder) {
-  const payload = await apiRequest('/api/wheel-size/' + path, query);
-  const items = catalogItems(payload);
-  fillSelect(select, items, placeholder);
-  if (!items.length) throw new Error('The Wheel Size catalog returned no options for this selection.');
+  catalogControllers.get(path)?.abort();
+  const controller = new AbortController();
+  catalogControllers.set(path, controller);
+  try {
+    const payload = await apiRequest('/api/wheel-size/' + path, query, { signal: controller.signal });
+    if (controller.signal.aborted) return;
+    const items = catalogItems(payload);
+    fillSelect(select, items, placeholder);
+    if (!items.length) throw new Error('The Wheel Size catalog returned no options for this selection.');
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    throw error;
+  } finally {
+    if (catalogControllers.get(path) === controller) catalogControllers.delete(path);
+  }
+}
+function abortCatalogs(...paths) {
+  paths.forEach(path => {
+    catalogControllers.get(path)?.abort();
+    catalogControllers.delete(path);
+  });
+}
+function clearWheelSpecification() {
+  fieldIds.forEach(id => { $('#' + id).value = ''; });
+  $('#same-setup').checked = false;
+  state.sameSetup = false;
+  state.fitment = {};
+  state.fitmentRecord = null;
+  state.fitmentModified = false;
+  state.fitmentSource = 'manual';
+  fitmentRecords = [];
+  $('#fitment-options').replaceChildren();
+  $('#fitment-results').hidden = true;
+  syncFitmentState();
+  renderSummary();
 }
 async function loadVehicleFitment() {
+  fitmentSearchController?.abort();
+  const controller = new AbortController();
+  fitmentSearchController = controller;
+  const signature = [state.vehicle.make, state.vehicle.model, state.vehicle.year, state.vehicle.trim].join('|');
   const button = $('#vehicle-search');
   button.disabled = true;
   button.textContent = 'SEARCHING…';
@@ -345,24 +380,32 @@ async function loadVehicleFitment() {
       model: state.vehicle.model,
       year: state.vehicle.year,
       modification: state.vehicle.trim
-    });
+    }, { signal: controller.signal });
+    if (controller.signal.aborted || signature !== [state.vehicle.make, state.vehicle.model, state.vehicle.year, state.vehicle.trim].join('|')) return;
     const records = normalizeFitmentRecords(payload);
     if (!records.length) throw new Error('No matching live wheel specifications were returned.');
     renderFitmentOptions(records);
-    state.fitmentSource = 'wheel-size';
+    state.fitmentSource = 'manual';
     setApiStatus(records.length + ' live Wheel Size specification(s) found. Select one to apply the dimensions.', 'live');
   } catch (error) {
+    if (error.name === 'AbortError') return;
     state.fitmentSource = 'manual';
     $('#fitment-results').hidden = true;
     setApiStatus(error.message + ' No sample or substitute data will be shown.', 'error');
   } finally {
-    button.disabled = false;
-    button.textContent = 'SEARCH WHEEL SIZES';
+    if (fitmentSearchController === controller) {
+      fitmentSearchController = null;
+      button.disabled = false;
+      button.textContent = 'SEARCH WHEEL SIZES';
+    }
   }
 }
 async function loadMakes() {
   try {
-    await loadCatalog('makes', {}, $('#vehicle-make'), 'Select Make');
+    const payload = await apiRequest('/api/wheel-size/makes');
+    const items = catalogItems(payload);
+    if (!items.length) throw new Error('The Wheel Size catalog returned no manufacturers.');
+    fillMakeSelect(items);
     setApiStatus('Live vehicle catalog loaded. Select Make, Model, Year and Version.');
   } catch (error) {
     setApiStatus(error.message + ' You can still enter wheel dimensions manually.', 'error');
@@ -370,7 +413,9 @@ async function loadMakes() {
 }
 
 $('#vehicle-make').addEventListener('change', async event => {
-  state.fitmentSource = 'manual';
+  abortCatalogs('models', 'years', 'modifications');
+  fitmentSearchController?.abort();
+  clearWheelSpecification();
   state.vehicle.make = event.target.value;
   state.vehicle.model = state.vehicle.year = state.vehicle.trim = '';
   resetSelect($('#vehicle-model'), 'Loading Models…');
@@ -388,7 +433,9 @@ $('#vehicle-make').addEventListener('change', async event => {
   }
 });
 $('#vehicle-model').addEventListener('change', async event => {
-  state.fitmentSource = 'manual';
+  abortCatalogs('years', 'modifications');
+  fitmentSearchController?.abort();
+  clearWheelSpecification();
   state.vehicle.model = event.target.value;
   state.vehicle.year = state.vehicle.trim = '';
   resetSelect($('#vehicle-year'), 'Loading Years…');
@@ -404,7 +451,9 @@ $('#vehicle-model').addEventListener('change', async event => {
   }
 });
 $('#vehicle-year').addEventListener('change', async event => {
-  state.fitmentSource = 'manual';
+  abortCatalogs('modifications');
+  fitmentSearchController?.abort();
+  clearWheelSpecification();
   state.vehicle.year = event.target.value;
   state.vehicle.trim = '';
   resetSelect($('#vehicle-trim'), 'Loading Versions…');
@@ -419,7 +468,8 @@ $('#vehicle-year').addEventListener('change', async event => {
   }
 });
 $('#vehicle-trim').addEventListener('change', event => {
-  state.fitmentSource = 'manual';
+  fitmentSearchController?.abort();
+  clearWheelSpecification();
   state.vehicle.trim = event.target.value;
   $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year && state.vehicle.trim);
   renderSummary();
