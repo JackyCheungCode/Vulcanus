@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Configure your Vulcanus forged wheels.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#eeeff2">
   <title>Wheel Configurator | Vulcanus</title>
 </head>
 <body class="vw-configure-body">
@@ -16,13 +16,13 @@
     </div>
 
     <nav class="vw-configurator__steps" aria-label="Configuration steps">
-      <button class="vw-step is-active" type="button" data-step="0"><span>01</span><b>Vehicle & Fitment</b></button>
+      <p-button-pure class="vw-step is-active" type="button" data-step="0"><span>01</span><b>Vehicle & Fitment</b></p-button-pure>
       <i></i>
-      <button class="vw-step" type="button" data-step="1"><span>02</span><b>Finish & Colour</b></button>
+      <p-button-pure class="vw-step" type="button" data-step="1"><span>02</span><b>Finish & Colour</b></p-button-pure>
       <i></i>
-      <button class="vw-step" type="button" data-step="2"><span>03</span><b>Order</b></button>
+      <p-button-pure class="vw-step" type="button" data-step="2"><span>03</span><b>Order</b></p-button-pure>
       <i></i>
-      <button class="vw-step" type="button" data-step="3"><span>04</span><b>Your Details</b></button>
+      <p-button-pure class="vw-step" type="button" data-step="3"><span>04</span><b>Your Details</b></p-button-pure>
     </nav>
 
     <div class="vw-configurator__workspace">
@@ -51,10 +51,10 @@
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Select Your Vehicle</h3></div>
               <div class="vw-select-grid">
-                <label>Make<select id="vehicle-make"><option value="">Select Make</option><option value="porsche">Porsche</option><option value="bmw">BMW</option><option value="mercedes-benz">Mercedes-Benz</option><option value="audi">Audi</option><option value="land-rover">Land Rover</option><option value="ferrari">Ferrari</option></select></label>
-                <label>Model<select id="vehicle-model" disabled><option value="">Select Model</option></select></label>
-                <label>Year<select id="vehicle-year" disabled><option value="">Select Year</option></select></label>
-                <label>Generation / Trim<select id="vehicle-trim" disabled><option value="">Select Version</option></select></label>
+                <label>Make<p-select label="Make" id="vehicle-make"><p-select-option value="">Select Make</p-select-option><p-select-option value="porsche">Porsche</p-select-option><p-select-option value="bmw">BMW</p-select-option><p-select-option value="mercedes-benz">Mercedes-Benz</p-select-option><p-select-option value="audi">Audi</p-select-option><p-select-option value="land-rover">Land Rover</p-select-option><p-select-option value="ferrari">Ferrari</p-select-option></p-select></label>
+                <label>Model<p-select label="Model" id="vehicle-model" disabled><p-select-option value="">Select Model</p-select-option></p-select></label>
+                <label>Year<p-select label="Year" id="vehicle-year" disabled><p-select-option value="">Select Year</p-select-option></p-select></label>
+                <label>Generation / Trim<p-select label="Generation / Trim" id="vehicle-trim" disabled><p-select-option value="">Select Version</p-select-option></p-select></label>
               </div>
               <div class="vw-api-status" id="api-status" role="status"><span class="vw-status-dot"></span><span>Wheel Size vehicle data will load after vehicle selection.</span></div>
             </div>
@@ -63,26 +63,26 @@
               <div class="vw-axle-block">
                 <div class="vw-axle-title"><strong>FRONT AXLE</strong><span>01 / 02</span></div>
                 <div class="vw-spec-grid">
-                  <label>Diameter <span>IN</span><input id="front-diameter" type="number" min="14" max="24" step="0.5" value="20"></label>
-                  <label>Width <span>IN</span><input id="front-width" type="number" min="5" max="15" step="0.5" value="9"></label>
-                  <label>Offset (ET) <span>MM</span><input id="front-offset" type="number" min="-30" max="80" value="45"></label>
-                  <label>Tyre Size <span>MM</span><input id="front-tyre" type="text" value="245/35 R20"></label>
+                  <label>Diameter <span>IN</span><p-input-number id="front-diameter"  min="14" max="24" step="0.5" value="20"></p-input-number></label>
+                  <label>Width <span>IN</span><p-input-number id="front-width"  min="5" max="15" step="0.5" value="9"></p-input-number></label>
+                  <label>Offset (ET) <span>MM</span><p-input-number id="front-offset"  min="-30" max="80" value="45"></p-input-number></label>
+                  <label>Tyre Size <span>MM</span><p-input-text id="front-tyre"  value="245/35 R20"></p-input-text></label>
                 </div>
               </div>
               <div class="vw-axle-block">
-                <div class="vw-axle-title"><strong>REAR AXLE</strong><span>02 / 02</span><label class="vw-switch"><input type="checkbox" id="same-setup"><span></span> Same as front</label></div>
+                <div class="vw-axle-title"><strong>REAR AXLE</strong><span>02 / 02</span><label class="vw-switch"><p-checkbox id="same-setup" label="Same as front"></p-checkbox><span></span> Same as front</label></div>
                 <div class="vw-spec-grid">
-                  <label>Diameter <span>IN</span><input id="rear-diameter" type="number" min="14" max="24" step="0.5" value="21"></label>
-                  <label>Width <span>IN</span><input id="rear-width" type="number" min="5" max="15" step="0.5" value="11"></label>
-                  <label>Offset (ET) <span>MM</span><input id="rear-offset" type="number" min="-30" max="80" value="58"></label>
-                  <label>Tyre Size <span>MM</span><input id="rear-tyre" type="text" value="305/30 R21"></label>
+                  <label>Diameter <span>IN</span><p-input-number id="rear-diameter"  min="14" max="24" step="0.5" value="21"></p-input-number></label>
+                  <label>Width <span>IN</span><p-input-number id="rear-width"  min="5" max="15" step="0.5" value="11"></p-input-number></label>
+                  <label>Offset (ET) <span>MM</span><p-input-number id="rear-offset"  min="-30" max="80" value="58"></p-input-number></label>
+                  <label>Tyre Size <span>MM</span><p-input-text id="rear-tyre"  value="305/30 R21"></p-input-text></label>
                 </div>
               </div>
               <div class="vw-spec-grid vw-spec-grid--technical">
-                <label>PCD <span>MM</span><input id="pcd" type="text" value="5×130"></label>
-                <label>Centre Bore <span>MM</span><input id="centre-bore" type="number" step="0.1" value="71.6"></label>
-                <label>Bolt Specification<input id="bolt-spec" type="text" value="M14 × 1.5"></label>
-                <label>Load Rating <span>KG / WHEEL</span><input id="load-rating" type="number" value="700"></label>
+                <label>PCD <span>MM</span><p-input-text id="pcd"  value="5×130"></p-input-text></label>
+                <label>Centre Bore <span>MM</span><p-input-number id="centre-bore"  step="0.1" value="71.6"></p-input-number></label>
+                <label>Bolt Specification<p-input-text id="bolt-spec"  value="M14 × 1.5"></p-input-text></label>
+                <label>Load Rating <span>KG / WHEEL</span><p-input-number id="load-rating"  value="700"></p-input-number></label>
               </div>
             </div>
             <div class="vw-fitment-message" id="fitment-message"><span class="vw-fitment-icon">i</span><div><strong>Fitment Verification Required</strong><p>Wheel Size data is a starting reference. Final clearance, load rating and brake compatibility require confirmation.</p></div></div>
@@ -93,26 +93,26 @@
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Surface Treatment</h3></div>
               <div class="vw-option-list" id="finish-process">
-                <button class="vw-option-card is-selected" type="button" data-finish="Painted"><span class="vw-option-icon">P</span><span><strong>Painted</strong><small>Solid colour with refined coverage</small></span><span class="vw-option-check">✓</span></button>
-                <button class="vw-option-card" type="button" data-finish="Brushed"><span class="vw-option-icon">B</span><span><strong>Brushed</strong><small>Directional metallic surface texture</small></span><span class="vw-option-check">✓</span></button>
-                <button class="vw-option-card" type="button" data-finish="Machined"><span class="vw-option-icon">M</span><span><strong>Machined</strong><small>Precision-machined highlights</small></span><span class="vw-option-check">✓</span></button>
-                <button class="vw-option-card" type="button" data-finish="Polished"><span class="vw-option-icon">P</span><span><strong>Polished</strong><small>High-reflective polished appearance</small></span><span class="vw-option-check">✓</span></button>
-                <button class="vw-option-card" type="button" data-finish="Custom"><span class="vw-option-icon">C</span><span><strong>Custom Finish</strong><small>Specify a bespoke surface treatment</small></span><span class="vw-option-check">✓</span></button>
+                <p-button class="vw-option-card is-selected" type="button" data-finish="Painted"><span class="vw-option-icon">P</span><span><strong>Painted</strong><small>Solid colour with refined coverage</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" type="button" data-finish="Brushed"><span class="vw-option-icon">B</span><span><strong>Brushed</strong><small>Directional metallic surface texture</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" type="button" data-finish="Machined"><span class="vw-option-icon">M</span><span><strong>Machined</strong><small>Precision-machined highlights</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" type="button" data-finish="Polished"><span class="vw-option-icon">P</span><span><strong>Polished</strong><small>High-reflective polished appearance</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" type="button" data-finish="Custom"><span class="vw-option-icon">C</span><span><strong>Custom Finish</strong><small>Specify a bespoke surface treatment</small></span><span class="vw-option-check">✓</span></p-button>
               </div>
             </div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>02</span><h3>Colour Selection</h3><span class="vw-fieldset__hint">Choose one</span></div>
               <div class="vw-colour-grid" id="finish-colours">
-                <button class="vw-colour is-selected" type="button" data-colour="Satin Black" data-hex="#202124"><i style="--swatch:#202124"></i><span>Satin Black</span></button>
-                <button class="vw-colour" type="button" data-colour="Gloss Black" data-hex="#080808"><i style="--swatch:#080808"></i><span>Gloss Black</span></button>
-                <button class="vw-colour" type="button" data-colour="Titanium" data-hex="#858789"><i style="--swatch:#858789"></i><span>Titanium</span></button>
-                <button class="vw-colour" type="button" data-colour="Brushed Silver" data-hex="#b8b9b7"><i style="--swatch:#b8b9b7"></i><span>Brushed Silver</span></button>
-                <button class="vw-colour" type="button" data-colour="Champagne Gold" data-hex="#b39a70"><i style="--swatch:#b39a70"></i><span>Champagne Gold</span></button>
-                <button class="vw-colour" type="button" data-colour="Bronze" data-hex="#76563e"><i style="--swatch:#76563e"></i><span>Bronze</span></button>
-                <button class="vw-colour" type="button" data-colour="Arctic White" data-hex="#e8e8e5"><i style="--swatch:#e8e8e5"></i><span>Arctic White</span></button>
-                <button class="vw-colour" type="button" data-colour="Custom Colour" data-hex="#9b9b9b"><i style="--swatch:linear-gradient(135deg,#e34d4d,#e4c34e,#4a9a78,#5576c7,#9b6bb4)"></i><span>Custom Colour</span></button>
+                <p-button class="vw-colour is-selected" type="button" data-colour="Satin Black" data-hex="#202124"><i style="--swatch:#202124"></i><span>Satin Black</span></p-button>
+                <p-button class="vw-colour" type="button" data-colour="Gloss Black" data-hex="#080808"><i style="--swatch:#080808"></i><span>Gloss Black</span></p-button>
+                <p-button class="vw-colour" type="button" data-colour="Titanium" data-hex="#858789"><i style="--swatch:#858789"></i><span>Titanium</span></p-button>
+                <p-button class="vw-colour" type="button" data-colour="Brushed Silver" data-hex="#b8b9b7"><i style="--swatch:#b8b9b7"></i><span>Brushed Silver</span></p-button>
+                <p-button class="vw-colour" type="button" data-colour="Champagne Gold" data-hex="#b39a70"><i style="--swatch:#b39a70"></i><span>Champagne Gold</span></p-button>
+                <p-button class="vw-colour" type="button" data-colour="Bronze" data-hex="#76563e"><i style="--swatch:#76563e"></i><span>Bronze</span></p-button>
+                <p-button class="vw-colour" type="button" data-colour="Arctic White" data-hex="#e8e8e5"><i style="--swatch:#e8e8e5"></i><span>Arctic White</span></p-button>
+                <p-button class="vw-colour" type="button" data-colour="Custom Colour" data-hex="#9b9b9b"><i style="--swatch:linear-gradient(135deg,#e34d4d,#e4c34e,#4a9a78,#5576c7,#9b6bb4)"></i><span>Custom Colour</span></p-button>
               </div>
-              <label class="vw-custom-colour" id="custom-colour-field" hidden>Custom colour reference<input id="custom-colour" type="text" placeholder="e.g. RAL 9005 / Pantone / Reference code"></label>
+              <label class="vw-custom-colour" id="custom-colour-field" hidden>Custom colour reference<p-input-text id="custom-colour"  placeholder="e.g. RAL 9005 / Pantone / Reference code"></p-input-text></label>
             </div>
           </section>
 
@@ -120,12 +120,12 @@
             <div class="vw-panel-heading"><p class="vw-kicker">STEP 03 / ORDER</p><h2>Order Details</h2><p>Specify the quantity required for your wheel set.</p></div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Order Quantity</h3></div>
-              <div class="vw-quantity-control"><button type="button" id="quantity-minus" aria-label="Decrease quantity">−</button><output id="quantity-value">4</output><button type="button" id="quantity-plus" aria-label="Increase quantity">+</button><span>WHEELS</span></div>
+              <div class="vw-quantity-control"><p-button type="button" id="quantity-minus" aria-label="Decrease quantity">−</p-button><output id="quantity-value">4</output><p-button type="button" id="quantity-plus" aria-label="Increase quantity">+</p-button><span>WHEELS</span></div>
               <p class="vw-field-note">Minimum order quantity is 4 wheels.</p>
             </div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>02</span><h3>Additional Requirements</h3></div>
-              <label class="vw-full-field">Special instructions<textarea id="order-notes" rows="4" placeholder="Tell us about your intended use, preferred delivery timing or any special requirements."></textarea></label>
+              <label class="vw-full-field">Special instructions<p-textarea id="order-notes" rows="4" placeholder="Tell us about your intended use, preferred delivery timing or any special requirements."></p-textarea></label>
             </div>
             <div class="vw-quote-note"><span>QUOTE ONLY</span><p>No prices are displayed at this stage. Vulcanus will review your specification and contact you with a quotation.</p></div>
           </section>
@@ -135,21 +135,21 @@
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Personal Information</h3></div>
               <div class="vw-select-grid">
-                <label class="vw-field--wide">Full Name<input id="contact-name" type="text" autocomplete="name" placeholder="Your full name" required></label>
-                <label>Email Address<input id="contact-email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
-                <label>Phone Number <span>OPTIONAL</span><input id="contact-phone" type="tel" autocomplete="tel" placeholder="+886"></label>
-                <label>Country / Region<select id="contact-country"><option value="">Select Country / Region</option><option>Taiwan</option><option>Hong Kong</option><option>Japan</option><option>South Korea</option><option>Singapore</option><option>United States</option><option>United Kingdom</option><option>Germany</option><option>Other</option></select></label>
+                <label class="vw-field--wide">Full Name<p-input-text id="contact-name"  autocomplete="name" placeholder="Your full name" required></p-input-text></label>
+                <label>Email Address<p-input-email id="contact-email"  autocomplete="email" placeholder="name@example.com" required></p-input-email></label>
+                <label>Phone Number <span>OPTIONAL</span><p-input-tel id="contact-phone"  autocomplete="tel" placeholder="+886"></p-input-tel></label>
+                <label>Country / Region<p-select label="Country / Region" id="contact-country"><p-select-option value="">Select Country / Region</p-select-option><p-select-option>Taiwan</p-select-option><p-select-option>Hong Kong</p-select-option><p-select-option>Japan</p-select-option><p-select-option>South Korea</p-select-option><p-select-option>Singapore</p-select-option><p-select-option>United States</p-select-option><p-select-option>United Kingdom</p-select-option><p-select-option>Germany</p-select-option><p-select-option>Other</p-select-option></p-select></label>
               </div>
-              <label class="vw-consent"><input type="checkbox" id="contact-consent" required><span>I agree that Vulcanus may use my contact information to respond to this configuration request.</span></label>
+              <label class="vw-consent"><p-checkbox id="contact-consent" required></p-checkbox><span>I agree that Vulcanus may use my contact information to respond to this configuration request.</span></label>
             </div>
             <div class="vw-review-card" id="review-summary"></div>
             <div class="vw-submit-status" id="submit-status" role="status" aria-live="polite"></div>
           </section>
         </div>
         <div class="vw-panel-footer">
-          <button class="vw-back-button" id="step-back" type="button" disabled>BACK</button>
+          <p-button class="vw-back-button" id="step-back" type="button" disabled>BACK</p-button>
           <span id="step-counter">STEP 01 / 04</span>
-          <button class="vw-next-button" id="step-next" type="button">CONTINUE <span>→</span></button>
+          <p-button class="vw-next-button" id="step-next" type="button">CONTINUE <span>→</span></p-button>
         </div>
       </section>
     </div>
