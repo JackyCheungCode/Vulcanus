@@ -22,7 +22,7 @@ const transformIndexHtmlPlugin = () => ({
       .replace(/<body\b[^>]*>/i, match => match + header)
       .replace(/<\/body>/i, sharedFooter + '</body>');
     const headPartials = [
-      getComponentChunkLinks({ components: ['accordion', 'heading', 'text', 'carousel', 'scroller', 'radio-group', 'inline-notification', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'button-tile', 'checkbox', 'drilldown', 'input-email', 'input-number', 'input-tel', 'input-text', 'select', 'textarea', 'flag', 'wordmark', 'crest'] }),
+      getComponentChunkLinks({ components: ['accordion', 'heading', 'text', 'carousel', 'scroller', 'radio-group', 'inline-notification', 'fieldset', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'button-tile', 'checkbox', 'drilldown', 'input-email', 'input-number', 'input-tel', 'input-text', 'select', 'textarea', 'flag', 'wordmark', 'crest'] }),
       getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
     ].join('');
     return normalizedHtml.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + '$&');
