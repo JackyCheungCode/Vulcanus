@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vulcanus.xg-y-52f.workers.dev/sitemap.xml
