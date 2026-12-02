@@ -104,6 +104,7 @@ function fillMakeSelect(items) {
     seen.add(value);
     const option = document.createElement('p-select-option');
     option.value = value;
+    option.setAttribute('value', String(value));
     const rawLogo = item.logo ?? item.logo_url ?? item.image ?? item.image_url ?? item.icon ?? '';
     const logo = safeImageUrl(typeof rawLogo === 'object' ? rawLogo.url ?? rawLogo.src : rawLogo);
     if (logo) {
@@ -252,6 +253,7 @@ function selectedValue(event, select) {
 function makeSelectOption(label, value = '') {
   const option = document.createElement('p-select-option');
   option.value = value;
+  option.setAttribute('value', String(value));
   option.textContent = label;
   return option;
 }
@@ -550,7 +552,7 @@ async function handleMakeChange(event) {
 }
 $('#vehicle-make').addEventListener('change', handleMakeChange);
 $('#vehicle-make').addEventListener('update', handleMakeChange);
-$('#vehicle-model').addEventListener('change', async event => {
+async function handleModelChange(event) {
   abortCatalogs('years', 'modifications');
   fitmentSearchController?.abort();
   clearWheelSpecification();
@@ -570,7 +572,9 @@ $('#vehicle-model').addEventListener('change', async event => {
     resetSelect($('#vehicle-year'), 'Catalog unavailable');
     setApiStatus(error.message, 'error');
   }
-});
+}
+$('#vehicle-model').addEventListener('change', handleModelChange);
+$('#vehicle-model').addEventListener('update', handleModelChange);
 $('#vehicle-year').addEventListener('change', async event => {
   abortCatalogs('modifications');
   fitmentSearchController?.abort();
