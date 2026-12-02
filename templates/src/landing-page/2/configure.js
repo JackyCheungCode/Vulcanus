@@ -150,10 +150,10 @@ document.querySelectorAll('[data-colour]').forEach(button => button.addEventList
   // A gentle tint cue only; this is not a material-accurate 3D render.
   $('#wheel-preview').style.filter = state.colour === 'Satin Black' || state.colour === 'Gloss Black' ? 'brightness(.72) contrast(1.12)' : state.colour === 'Champagne Gold' || state.colour === 'Bronze' ? 'sepia(.42) saturate(.85)' : state.colour === 'Arctic White' ? 'brightness(1.12)' : 'none';
 }));
-$('#quantity-minus').addEventListener('click', () => setQuantity(Math.max(4, state.quantity - 2)));
-$('#quantity-plus').addEventListener('click', () => setQuantity(state.quantity + 2));
+$('#quantity-minus').addEventListener('click', () => setQuantity(Math.max(4, state.quantity - 1)));
+$('#quantity-plus').addEventListener('click', () => setQuantity(state.quantity + 1));
 function setQuantity(value) {
-  state.quantity = Math.max(4, Math.round(value / 2) * 2);
+  state.quantity = Math.max(4, Math.floor(Number(value) || 4));
   $('#quantity-value').textContent = state.quantity;
   $('#preview-quantity').textContent = String(state.quantity).padStart(2, '0') + ' WHEELS';
 }
