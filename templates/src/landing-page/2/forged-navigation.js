@@ -22,10 +22,11 @@ const sections = [
   ]},
 ];
 
-const makeCard = ([title, description, href, image]) => {
+const makeCard = ([title, description, href, image], modifier = '') => {
   const link = document.createElement('a');
-  link.className = 'vw-menu-card';
+  link.className = `vw-menu-card${modifier ? ` ${modifier}` : ''}`;
   link.href = href;
+  link.setAttribute('aria-label', `${title}: ${description}`);
 
   const copy = document.createElement('span');
   copy.className = 'vw-menu-card__copy';
@@ -55,24 +56,24 @@ const installForgedWheelsItems = () => {
   const drilldown = document.getElementById('nav-drilldown');
   if (!drilldown || drilldown.dataset.vulcanusNavigation === 'ready') return;
 
-  // Preserve the existing Porsche Design System menu trigger and drilldown.
-  // Replace only the placeholder menu content with the Vulcanus hierarchy.
+  // Keep the original Porsche Design System trigger and drilldown component.
+  // Only replace the placeholder content inside the existing drilldown.
   drilldown.replaceChildren();
+
   const root = document.createElement('p-drilldown-item');
   root.setAttribute('identifier', 'forged-wheels');
   root.setAttribute('label', 'FORGED WHEELS');
 
-  const allLink = document.createElement('p-drilldown-link');
-  allLink.className = 'vw-menu-entry vw-menu-entry--all';
-  const allAnchor = document.createElement('a');
-  allAnchor.href = '/';
-  allAnchor.className = 'vw-menu-card vw-menu-card--all';
-  allAnchor.textContent = 'ALL FORGED WHEELS';
-  allLink.append(allAnchor);
-  root.append(allLink);
+  const allEntry = document.createElement('p-drilldown-link');
+  allEntry.className = 'vw-menu-entry vw-menu-entry--all';
+  allEntry.append(makeCard(
+    ['ALL FORGED WHEELS', 'Explore the complete forged wheel collection', '/', 'product_38252.png'],
+    'vw-menu-card--all'
+  ));
+  root.append(allEntry);
 
   sections.forEach(section => {
-    const group = document.createElement('p-text');
+    const group = document.createElement('div');
     group.className = 'vw-menu-group-title';
     group.textContent = section.title;
     root.append(group);
