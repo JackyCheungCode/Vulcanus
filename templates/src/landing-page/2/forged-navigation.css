@@ -4,12 +4,12 @@
    p-button-tile: each tile is one full-area navigation anchor. */
 
 #nav-drilldown {
-  background-color: #f0f0f0;
+  background-color: #eeeff2;
 }
 
 #nav-drilldown .vw-model-navigation-grid {
   --p-drilldown-grid-template: auto / minmax(0, 1fr);
-  --p-drilldown-gap: 0px;
+  --p-drilldown-gap: 16px;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -20,16 +20,16 @@
   display: flex;
   box-sizing: border-box;
   min-width: 0;
-  min-height: 132px;
+  min-height: 144px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   overflow: hidden;
   padding: 16px 12px 16px 20px;
-  border-radius: 8px;
+  border-radius: var(--p-radius-3xl, 24px);
   color: var(--p-color-text-primary, #17191b);
   background: #fff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 7%);
+  box-shadow: none;
   text-decoration: none;
   transition: box-shadow 180ms ease;
   -webkit-tap-highlight-color: transparent;
@@ -37,7 +37,7 @@
 
 #nav-drilldown .vw-model-navigation-tile:hover {
   background: #fff;
-  box-shadow: 0 3px 12px rgb(0 0 0 / 11%);
+  box-shadow: var(--p-shadow-sm, 0 3px 8px rgb(0 0 0 / 16%));
 }
 
 #nav-drilldown .vw-model-navigation-tile:focus-visible {
@@ -87,8 +87,8 @@
 
 #nav-drilldown .vw-model-navigation-tile--featured {
   grid-column: 1 / -1;
-  min-height: 148px;
-  margin-bottom: 12px;
+  min-height: 160px;
+  margin-bottom: 16px;
   padding-left: 24px;
 }
 
@@ -103,7 +103,7 @@
 #nav-drilldown .vw-model-navigation-section {
   grid-column: 1 / -1;
   box-sizing: border-box;
-  margin: 18px 0 6px;
+  margin: 24px 0 8px;
   padding: 0 12px;
   color: var(--p-color-text-secondary, #777b80);
   font-size: 11px;
@@ -115,7 +115,7 @@
 
 @media (max-width: 760px) {
   #nav-drilldown .vw-model-navigation-tile {
-    min-height: 112px;
+    min-height: 128px;
     padding: 12px 14px 12px 18px;
   }
 
