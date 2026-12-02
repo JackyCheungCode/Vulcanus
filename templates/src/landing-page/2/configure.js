@@ -532,7 +532,11 @@ fieldIds.forEach(id => {
 $('#same-setup').addEventListener('change', event => {
   state.sameSetup = Boolean(event.target.checked);
   setRearFieldsLinked(state.sameSetup);
-  if (state.sameSetup) copyFrontToRear();
+  if (state.sameSetup) {
+    copyFrontToRear();
+    if (state.fitmentRecord) { state.fitmentModified = true; state.fitmentSource = 'wheel-size-modified'; }
+  }
+  renderSummary();
 });
 $('#finish-process').addEventListener('change', event => {
   state.finish = event.target.value;
