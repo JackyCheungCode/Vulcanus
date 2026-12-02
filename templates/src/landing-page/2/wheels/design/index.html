@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="scheme-light bg-canvas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the Vulcanus DESIGN forged wheel collection.">
+  <meta name="theme-color" content="#eeeff2">
+  <title>DESIGN | Vulcanus</title>
+</head>
+<body data-design-category="">
+  <header class="z-1 grid-template relative inset-x-0">
+    <div class="col-wide grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-fluid-md items-center min-h-[80px]">
+      <div class="flex flex-wrap gap-static-md items-center justify-start">
+        <nav aria-label="Main">
+          <p-button-pure id="nav-button" class="scheme-dark p-static-xs -m-static-xs" type="button" icon="menu-lines" hide-label="{base: true, s: false}" aria="{'aria-haspopup': 'dialog'}">Menu</p-button-pure>
+          <p-drilldown id="nav-drilldown">
+            <p-drilldown-item identifier="id-1" label="Wheels">
+              <p-drilldown-item identifier="id-1-1" label="Construction">
+                <p-drilldown-link><a href="/wheels/construction/monoblock/">Monoblock</a></p-drilldown-link>
+                <p-drilldown-link><a href="/#construction">2-Piece</a></p-drilldown-link>
+                <p-drilldown-link><a href="/wheels/construction/three-piece/">3-Piece</a></p-drilldown-link>
+                <p-drilldown-link><a href="/wheels/construction/two-piece/">2-Piece</a></p-drilldown-link>
+              </p-drilldown-item>
+              <p-drilldown-link><a href="/#wheel-categories">Explore wheels</a></p-drilldown-link>
+            </p-drilldown-item>
+            <p-drilldown-item identifier="id-2" label="Collections">
+              <p-drilldown-link><a href="/#performance">Performance</a></p-drilldown-link>
+              <p-drilldown-link><a href="/#design">Design</a></p-drilldown-link>
+            </p-drilldown-item>
+            <p-drilldown-item identifier="id-3" label="Support">
+              <p-drilldown-link><a href="/#fitment">Custom fitment</a></p-drilldown-link>
+            </p-drilldown-item>
+          </p-drilldown>
+        </nav>
+      </div>
+      <p-crest class="scheme-dark sm:hidden" href="/"></p-crest>
+      <p-wordmark class="scheme-dark max-sm:hidden" href="/"></p-wordmark>
+      <div class="scheme-dark flex flex-wrap gap-static-md items-center justify-end">
+        <p-button-pure class="p-static-xs -m-static-xs" title="Search" type="button" icon="search" hide-label="true">Search</p-button-pure>
+        <p-button-pure class="p-static-xs -m-static-xs" title="User" type="button" icon="user" hide-label="true">User</p-button-pure>
+      </div>
+    </div>
+  </header>
+
+  <main class="mono-page grid-template gap-y-fluid-lg pb-fluid-xl">
+    <section class="mono-hero col-wide">
+      <div class="mono-hero__copy">
+        <p class="eyebrow">VULCANUS / FORGED COLLECTION</p>
+        <h1>DESIGN<br><span>COLLECTION.</span></h1>
+        <p class="mono-hero__lead">Distinctive spoke architectures. Individual expression.</p>
+        <p class="mono-hero__note">Explore verified forged wheel designs across multiple construction styles.</p>
+      </div>
+      <div class="mono-hero__visual">
+        <img src="https://bcforged.com.tw/upload_image/product/product_38252.png" alt="Monoblock forged wheel design reference">
+        <span class="mono-hero__visual-label">ONE-PIECE FORGED / 01</span>
+      </div>
+      <div class="mono-hero__index"><span>01</span><span>MONOBLOCK COLLECTION</span></div>
+    </section>
+
+    <section class="mono-intro col-wide">
+      <div><p class="eyebrow">THE COLLECTION</p><h2>EXPLORE THE<br>DESIGN LANGUAGE.</h2></div>
+      <p>Browse verified wheel designs and refine the selection by spoke architecture, style and profile.</p>
+    </section>
+
+    <section class="mono-catalog col-wide" aria-label="Monoblock product catalogue">
+      <aside class="mono-filters" id="filters">
+        <div class="mono-filters__top"><p class="eyebrow">REFINE SELECTION</p><button id="clear-filters" class="text-button" type="button">CLEAR ALL ↗</button></div>
+        <div class="filter-group"><label for="filter-design"><p-icon name="grid" size="xs" aria-hidden="true"></p-icon> DESIGN</label><select id="filter-design"><option value="">All designs</option><option>5-Spoke</option><option>Y-Spoke</option><option>Multi-Spoke</option><option>Split-Spoke</option><option>Mesh</option><option>Directional</option></select></div>
+        <div class="filter-group"><label for="filter-style"><p-icon name="configurate" size="xs" aria-hidden="true"></p-icon> STYLE</label><select id="filter-style"><option value="">All styles</option><option>Performance</option><option>Motorsport</option><option>Luxury</option><option>Modern</option><option>Classic</option></select></div>
+        <div class="filter-group"><label for="filter-profile"><p-icon name="tire" size="xs" aria-hidden="true"></p-icon> WHEEL PROFILE</label><select id="filter-profile"><option value="">All profiles</option><option>Concave</option><option>Deep Concave</option><option>Flat Face</option><option>Deep Dish</option><option>Standard Face</option></select></div>
+        <div class="filter-group"><label for="filter-purpose"><p-icon name="steering-wheel" size="xs" aria-hidden="true"></p-icon> PURPOSE</label><select id="filter-purpose"><option value="">All purposes</option><option>Street</option><option>Sport</option><option>Track</option><option>Motorsport</option></select></div>
+        <div class="filter-custom">
+          <p class="filter-custom__title">CUSTOM SPECIFICATION</p>
+          <div><span><p-icon name="adjust" size="xs" aria-hidden="true"></p-icon> SIZE</span><strong>Fully custom</strong><small>Diameter · Width · PCD · ET · Centre bore</small></div>
+          <div><span><p-icon name="configurate" size="xs" aria-hidden="true"></p-icon> FINISH</span><strong>Custom finish options</strong><small>Colour and surface treatment made to order</small></div>
+          <div><span><p-icon name="tire" size="xs" aria-hidden="true"></p-icon> FITMENT</span><strong>All vehicles</strong><small>Individually configured to your vehicle</small></div>
+        </div>
+        <p class="filter-disclaimer">Filter attributes shown in this front-end preview are illustrative and will be verified against the product catalogue.</p>
+      </aside>
+
+      <div class="mono-results">
+        <div class="mono-results__bar">
+          <div><p class="eyebrow">DESIGN COLLECTION / PRODUCT EXPLORER</p><h2>DESIGN INDEX</h2></div>
+          <div class="mono-results__meta"><span id="result-count">00 DESIGNS</span><label for="page-size">SHOW <select id="page-size"><option value="8">08</option><option value="12">12</option></select></label></div>
+        </div>
+        <div id="product-grid" class="mono-grid" aria-live="polite"></div>
+        <div class="mono-pagination"><span id="page-status">PAGE 01 / 02</span><div><button id="prev-page" type="button" aria-label="Previous page" disabled>←</button><div id="page-numbers"></div><button id="next-page" type="button" aria-label="Next page">→</button></div></div>
+      </div>
+    </section>
+    <section class="fitment-cta col-wide">
+      <div class="fitment-cta__copy"><p class="category-index">CUSTOM FITMENT</p><p-heading tag="h2" size="xl">MADE FOR YOUR MACHINE.</p-heading><p-text>Every design can be configured to your vehicle, dimensions and specification.</p-text></div>
+      <p-button class="fitment-cta__link" icon="arrow-right"><a href="mailto:contact@vulcanus.com">Start your configuration</a></p-button>
+    </section>
+  </main>
+
+  <footer class="grid-template py-fluid-lg bg-surface">
+    <p-heading class="sr-only" tag="h2">Vulcanus footer</p-heading>
+    <div class="col-extended grid xs:grid-cols-2 md:grid-cols-3 gap-fluid-md">
+      <div class="flex flex-col gap-fluid-sm"><p-heading tag="h3" size="2xs" color="contrast-medium">Explore</p-heading><ul class="grid gap-fluid-sm"><li><p-link-pure icon="none"><a href="/">All wheel categories</a></p-link-pure></li><li><p-link-pure icon="none"><a href="/wheels/construction/monoblock/">Monoblock Series</a></p-link-pure></li><li><p-link-pure icon="none"><a href="/#performance">Performance</a></p-link-pure></li><li><p-link-pure icon="none"><a href="/#design">Design</a></p-link-pure></li></ul></div>
+      <div class="flex flex-col gap-fluid-sm"><p-heading tag="h3" size="2xs" color="contrast-medium">Customisation</p-heading><ul class="grid gap-fluid-sm"><li><p-link-pure icon="none"><a href="/#fitment">Custom fitment</a></p-link-pure></li><li><p-link-pure icon="none"><a href="mailto:contact@vulcanus.com">Contact Vulcanus</a></p-link-pure></li></ul></div>
+      <div class="flex flex-col gap-fluid-sm"><p-heading tag="h3" size="2xs" color="contrast-medium">Vulcanus</p-heading><p-text>Forged wheels. Individual specification.</p-text><p-text>© 2026 VULCANUS</p-text></div>
+    </div>
+  </footer>
+  <script type="module" src="/design-catalog.js"></script>
+</body>
+</html>
