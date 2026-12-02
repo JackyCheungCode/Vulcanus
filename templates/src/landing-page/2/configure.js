@@ -58,23 +58,23 @@ function safeImageUrl(value) {
     return url.protocol === 'https:' || url.origin === location.origin ? url.href : '';
   } catch { return ''; }
 }
-function appendFlag(parent, code, label) {
-  if (pdsFlagCodes.has(code)) {
+function appendFlag(parent, code, label, optionContent = false) {
+  if (!optionContent && pdsFlagCodes.has(code)) {
     const flag = document.createElement('p-flag');
     flag.name = code;
     flag.size = 'medium';
     flag.setAttribute('size', 'medium');
     flag.setAttribute('aria-label', label + ' flag');
     parent.append(flag);
-  } else {
-    const image = document.createElement('img');
-    image.src = 'https://flagcdn.com/w40/' + code + '.png';
-    image.alt = label + ' flag';
-    image.loading = 'lazy';
-    image.width = 24;
-    image.height = 16;
-    parent.append(image);
+    return;
   }
+  const image = document.createElement('img');
+  image.src = 'https://flagcdn.com/w40/' + code + '.png';
+  image.alt = label + ' flag';
+  image.loading = 'lazy';
+  image.width = 24;
+  image.height = 16;
+  parent.append(image);
 }
 function syncMakeSelectedLabel(value) {
   const selected = $('#vehicle-make-selected');
@@ -135,14 +135,18 @@ function renderCountryOptions() {
   countryGroups.forEach(group => {
     const optgroup = document.createElement('p-optgroup');
     optgroup.label = group.continent;
+    // Connect the group to p-select before its options are connected, so PDS can
+    // resolve the parent select context during each option's lifecycle callbacks.
+    select.append(optgroup);
     group.countries.forEach(([code, label]) => {
       const option = document.createElement('p-select-option');
       option.value = label;
-      appendFlag(option, code, label);
+      // PDS select options support text and img children; p-flag is used in the
+      // selected renderer below, outside the option's restricted content slot.
+      appendFlag(option, code, label, true);
       option.append(document.createTextNode(label));
       optgroup.append(option);
     });
-    select.append(optgroup);
   });
   select.addEventListener('change', () => {
     const code = select.value === 'China (Mainland)' ? 'cn'
@@ -184,6 +188,8 @@ const accordions = [...document.querySelectorAll('.vw-config-accordion')];
 let currentStep = 0;
 let isSubmitting = false;
 const apiStatus = $('#api-status');
+const catalogControllers = new Map();
+let fitmentSearchController = null;
 let fitmentRecords = [];
 
 function setApiStatus(message, mode = 'info') {
