@@ -133,7 +133,7 @@ const products=[
     "design": "5-Spoke",
     "profile": "To be confirmed",
     "application": "Competition / track",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GTD1-Graphite-Web-PNG-large-70-1-v1.png?v=1781240918&width=800",
     "source": "https://www.forgeline.com/products/gtd1.html"
   },
   {
@@ -144,7 +144,7 @@ const products=[
     "design": "5-Spoke",
     "profile": "To be confirmed",
     "application": "Competition / track",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GTD5TIntGold-large-98--v.webp?v=1781269687&width=800",
     "source": "https://www.forgeline.com/products/gtd1-5-lug-open"
   },
   {
@@ -188,7 +188,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Competition / track",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/221205fgln25monoblockpersppearlgray1024noshad-large-2457-v2.png?v=1773958240&width=800",
     "source": "https://www.forgeline.com/products/nw105"
   },
   {
@@ -221,7 +221,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Competition / track",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/ta3rhypersilver-large-2296-v1.png?v=1781219868&width=800",
     "source": "https://www.forgeline.com/products/ta3r"
   }
 ];
