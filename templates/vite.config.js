@@ -28,6 +28,12 @@ export default defineConfig({
   build: {
     outDir: resolve(__dirname, 'dist'),
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'src/landing-page/2/index.html'),
+        monoblock: resolve(__dirname, 'src/landing-page/2/wheels/construction/monoblock/index.html'),
+      },
+    },
   },
   css: { transformer: 'lightningcss', lightningcss: { exclude: Features.LightDark } },
   plugins: [transformIndexHtmlPlugin(), tailwindcss()],
