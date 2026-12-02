@@ -116,6 +116,10 @@ body {
   margin-top: var(--p-spacing-fluid-xs);
   color: var(--p-color-canvas);
 }
+.category-hero .category-index,
+.category-hero p-heading {
+  color: var(--p-color-canvas);
+}
 .subcategory-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -222,6 +226,11 @@ body {
   border-radius: var(--p-radius-3xl);
 }
 .fitment-cta__copy { max-width: 38rem; }
+.fitment-cta__copy .category-index,
+.fitment-cta__copy p-heading,
+.fitment-cta__copy p-text {
+  color: var(--p-color-canvas);
+}
 .fitment-cta__copy p-text {
   display: block;
   margin-top: var(--p-spacing-fluid-sm);
