@@ -187,11 +187,14 @@ $('#product-details').textContent = [
   product.profile,
   product.sizes
 ].filter(Boolean).join(' · ');
-if (/^https?:\\/\\//i.test(product.source)) {
-  const sourceLink = $('#product-source');
-  sourceLink.href = product.source;
-  sourceLink.hidden = false;
-}
+try {
+  const sourceUrl = new URL(product.source, location.origin);
+  if (['http:', 'https:'].includes(sourceUrl.protocol) && /^https?:$/.test(sourceUrl.protocol)) {
+    const sourceLink = $('#product-source');
+    sourceLink.href = sourceUrl.href;
+    sourceLink.hidden = false;
+  }
+} catch { /* No manufacturer URL was supplied for this product. */ }
 
 const state = {
   quantity: 4,
