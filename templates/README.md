@@ -10,7 +10,8 @@ Standalone Vite project containing the Porsche Design System v4 Landing Page sou
 - The user confirms authorization for production use of the supplied Porsche media.
 
 ## Requirements
-Node.js >= 22.23.4 and npm.
+- Node.js 24.15.0 (pinned in `.nvmrc`; minimum supported version is 22.23.4)
+- npm 11.12.1 (pinned in `package.json`)
 
 ## Run locally
 ```sh
