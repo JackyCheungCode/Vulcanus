@@ -183,3 +183,110 @@ html,body.vw-configure-body{margin:0!important;padding-top:0!important}
 
 /* Text-arrow fallback guarantees the left PDS button remains visibly actionable. */
 .vw-panel-footer .vw-review-toggle{background:#f1f2f3!important;border:1px solid #d9dadd!important;border-radius:50%!important;font-size:22px!important;font-weight:500!important;line-height:1!important;text-align:center!important;color:#171717!important}
+
+
+/* Footer controls: keep the circular review action, model label and continue action separated. */
+.vw-panel-footer {
+  grid-template-columns: 44px minmax(0, 1fr) minmax(150px, 220px);
+  column-gap: 26px;
+}
+.vw-panel-footer .vw-review-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  flex: 0 0 44px;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+.vw-panel-footer .vw-review-toggle::part(button) {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+.vw-footer-product {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+.vw-panel-footer .vw-next-button {
+  min-width: 0;
+  width: 100%;
+}
+.vw-select-grid {
+  align-items: stretch;
+}
+.vw-select-grid > p-select {
+  display: block !important;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  margin: 0;
+  vertical-align: middle;
+}
+.vw-select-grid > p-select::part(button) {
+  display: flex;
+  align-items: center;
+}
+.vw-select-selected {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 40px;
+  line-height: 1.4;
+}
+#vehicle-make-selected {
+  box-sizing: border-box;
+  align-self: center;
+}
+@media (max-width: 640px) {
+  .vw-panel-footer {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(116px, 150px);
+    column-gap: 16px;
+    padding-inline: 16px;
+  }
+  .vw-panel-footer .vw-review-toggle {
+    flex-basis: 44px;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px;
+    min-height: 44px;
+  }
+  .vw-panel-footer .vw-review-toggle::part(button) {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .vw-footer-product {
+    font-size: 10px;
+    letter-spacing: .06em;
+  }
+}
+@media (max-width: 360px) {
+  .vw-panel-footer {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(104px, 120px);
+    column-gap: 10px;
+    padding-inline: 12px;
+  }
+  .vw-panel-footer .vw-review-toggle,
+  .vw-panel-footer .vw-review-toggle::part(button) {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px;
+    min-height: 40px;
+  }
+}
