@@ -136,7 +136,7 @@ function nestedNumber(object, keys) {
 function tireLabel(side) {
   const tire = side?.tire;
   if (typeof tire === 'string') return tire;
-  return tire?.full ?? tire?.size ?? side?.tire_full ?? side?.tire_size ?? '';
+  return tire?.full ?? tire?.size ?? tire?.designation ?? side?.tire_full ?? side?.tire_size ?? '';
 }
 function normalizeFitmentRecords(payload) {
   return catalogItems(payload).flatMap((record, recordIndex) => {
@@ -249,6 +249,7 @@ async function loadMakes() {
 }
 
 $('#vehicle-make').addEventListener('change', async event => {
+  state.fitmentSource = 'manual';
   state.vehicle.make = event.target.value;
   state.vehicle.model = state.vehicle.year = state.vehicle.trim = '';
   resetSelect($('#vehicle-model'), 'Loading Models…');
@@ -266,6 +267,7 @@ $('#vehicle-make').addEventListener('change', async event => {
   }
 });
 $('#vehicle-model').addEventListener('change', async event => {
+  state.fitmentSource = 'manual';
   state.vehicle.model = event.target.value;
   state.vehicle.year = state.vehicle.trim = '';
   resetSelect($('#vehicle-year'), 'Loading Years…');
@@ -281,6 +283,7 @@ $('#vehicle-model').addEventListener('change', async event => {
   }
 });
 $('#vehicle-year').addEventListener('change', async event => {
+  state.fitmentSource = 'manual';
   state.vehicle.year = event.target.value;
   state.vehicle.trim = '';
   resetSelect($('#vehicle-trim'), 'Loading Versions…');
@@ -295,6 +298,7 @@ $('#vehicle-year').addEventListener('change', async event => {
   }
 });
 $('#vehicle-trim').addEventListener('change', event => {
+  state.fitmentSource = 'manual';
   state.vehicle.trim = event.target.value;
   $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year && state.vehicle.trim);
   renderSummary();
