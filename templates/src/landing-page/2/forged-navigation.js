@@ -63,8 +63,10 @@ const installForgedWheelsItems = () => {
   root.setAttribute('label', 'FORGED WHEELS');
 
   const allLink = document.createElement('p-drilldown-link');
+  allLink.className = 'vw-menu-entry vw-menu-entry--all';
   const allAnchor = document.createElement('a');
   allAnchor.href = '/';
+  allAnchor.className = 'vw-menu-card vw-menu-card--all';
   allAnchor.textContent = 'ALL FORGED WHEELS';
   allLink.append(allAnchor);
   root.append(allLink);
