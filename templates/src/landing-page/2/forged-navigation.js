@@ -1,46 +1,56 @@
 import './forged-navigation.css';
 
 const wheelBase = 'https://bcforged.com.tw/upload_image/product/';
+
 const sections = [
-  { title: 'BY CONSTRUCTION', items: [
-    ['MONOBLOCK', 'Single-piece forged construction', '/wheels/construction/monoblock/', 'product_38252.png'],
-    ['TWO-PIECE', 'Two-piece forged architecture', '/wheels/construction/two-piece/', 'product_42859.png'],
-    ['THREE-PIECE', 'Three-piece forged architecture', '/wheels/construction/three-piece/', 'product_33331.png'],
-  ]},
-  { title: 'BY DESIGN', items: [
-    ['DESIGN DIRECTORY', 'Explore every wheel design', '/wheels/design/', 'product_33330.png'],
-    ['Y-SPOKE', 'Directional Y-shaped spoke geometry', '/wheels/design/y-spoke/', 'product_33330.png'],
-    ['MULTI-SPOKE', 'Fine, multi-spoke wheel architecture', '/wheels/design/multi-spoke/', 'product_24131.png'],
-    ['MESH', 'Intersecting mesh spoke pattern', '/wheels/design/mesh/', 'product_32626.png'],
-    ['DEEP DISH', 'Deep-lip wheel profile', '/wheels/design/deep-dish/', 'product_24130.png'],
-    ['SPLIT-SPOKE', 'Branching split-spoke geometry', '/wheels/design/split-spoke/', 'product_38251.png'],
-  ]},
-  { title: 'BY PERFORMANCE', items: [
-    ['STREET', 'Road-focused forged wheel collection', '/wheels/purpose/street/', 'product_31665.png'],
-    ['SPORT', 'Performance-focused wheel collection', '/wheels/performance/sport/', 'product_32625.png'],
-    ['MOTORSPORT', 'Competition-inspired wheel collection', '/wheels/performance/motorsport/', 'product_42860.png'],
-  ]},
+  {
+    title: 'BY CONSTRUCTION',
+    items: [
+      ['MONOBLOCK', '/wheels/construction/monoblock/', 'product_38252.png'],
+      ['TWO-PIECE', '/wheels/construction/two-piece/', 'product_42859.png'],
+      ['THREE-PIECE', '/wheels/construction/three-piece/', 'product_33331.png'],
+    ],
+  },
+  {
+    title: 'BY DESIGN',
+    items: [
+      ['DESIGN DIRECTORY', '/wheels/design/', 'product_33330.png'],
+      ['Y-SPOKE', '/wheels/design/y-spoke/', 'product_33330.png'],
+      ['MULTI-SPOKE', '/wheels/design/multi-spoke/', 'product_24131.png'],
+      ['MESH', '/wheels/design/mesh/', 'product_32626.png'],
+      ['DEEP DISH', '/wheels/design/deep-dish/', 'product_24130.png'],
+      ['SPLIT-SPOKE', '/wheels/design/split-spoke/', 'product_38251.png'],
+    ],
+  },
+  {
+    title: 'BY PERFORMANCE',
+    items: [
+      ['STREET', '/wheels/purpose/street/', 'product_31665.png'],
+      ['SPORT', '/wheels/performance/sport/', 'product_32625.png'],
+      ['MOTORSPORT', '/wheels/performance/motorsport/', 'product_42860.png'],
+    ],
+  },
 ];
 
-function makeCardContent([title, description, , image], modifier = '') {
-  const card = document.createElement('span');
-  card.className = `vw-menu-card${modifier ? ` ${modifier}` : ''}`;
-
-  const copy = document.createElement('span');
-  copy.className = 'vw-menu-card__copy';
+/**
+ * Porsche Design System's Model Navigation is a documented HTML/CSS pattern,
+ * not a standalone tile web component. Its defining behaviour is a full-tile
+ * anchor, transparent resting surface, and a cut-out vehicle image that shifts
+ * toward the inline end on hover. This implementation applies that pattern to
+ * the forged-wheel imagery inside the native PDS Drilldown.
+ */
+function makeModelNavigationTile([title, href, image], modifier = '') {
+  const tile = document.createElement('a');
+  tile.className = `vw-model-navigation-tile${modifier ? ` ${modifier}` : ''}`;
+  tile.href = href;
+  tile.setAttribute('aria-label', title);
 
   const heading = document.createElement('span');
-  heading.className = 'vw-menu-card__title';
+  heading.className = 'vw-model-navigation-tile__title';
   heading.textContent = title;
 
-  const detail = document.createElement('span');
-  detail.className = 'vw-menu-card__description';
-  detail.textContent = description;
-
-  copy.append(heading, detail);
-
   const visual = document.createElement('span');
-  visual.className = 'vw-menu-card__visual';
+  visual.className = 'vw-model-navigation-tile__visual';
   visual.setAttribute('aria-hidden', 'true');
 
   const img = document.createElement('img');
@@ -51,47 +61,40 @@ function makeCardContent([title, description, , image], modifier = '') {
   img.referrerPolicy = 'no-referrer';
   visual.append(img);
 
-  card.append(copy, visual);
-  return card;
+  tile.append(heading, visual);
+  return tile;
 }
 
-function makeMenuLink(item, modifier = '') {
-  // Use Porsche Design System's Drilldown Link as the actual navigation control.
-  // Its own anchor handles pointer, keyboard, focus and navigation behavior.
-  // The slotted content follows Porsche's Model Navigation tile pattern.
-  const link = document.createElement('p-drilldown-link');
-  link.className = `vw-menu-entry${modifier ? ` ${modifier}` : ''}`;
-  link.setAttribute('href', item[2]);
-  link.append(makeCardContent(item, modifier === 'vw-menu-entry--all' ? 'vw-menu-card--all' : ''));
-  return link;
+function makeSectionHeading(title) {
+  const heading = document.createElement('h3');
+  heading.className = 'vw-model-navigation-section';
+  heading.textContent = title;
+  return heading;
 }
 
-function installForgedWheelsItems() {
+function installForgedWheelsNavigation() {
   const drilldown = document.getElementById('nav-drilldown');
   if (!drilldown || drilldown.dataset.vulcanusNavigation === 'ready') return;
 
-  // Preserve the original Porsche Drilldown and its external menu trigger.
   drilldown.replaceChildren();
 
   const root = document.createElement('p-drilldown-item');
-  root.className = 'vw-forged-root';
+  root.className = 'vw-model-navigation-grid';
   root.setAttribute('identifier', 'forged-wheels');
   root.setAttribute('label', 'FORGED WHEELS');
-  root.style.setProperty('--p-drilldown-grid-template', 'auto / minmax(0, 1fr)');
-  root.style.setProperty('--p-drilldown-gap', '0px');
+  root.style.setProperty('--p-drilldown-grid-template', 'auto / repeat(2, minmax(0, 1fr))');
+  root.style.setProperty('--p-drilldown-gap', '0px 16px');
 
-  root.append(makeMenuLink(
-    ['ALL FORGED WHEELS', 'Explore the complete forged wheel collection', '/', 'product_38252.png'],
-    'vw-menu-entry--all'
-  ));
+  root.append(
+    makeModelNavigationTile(
+      ['ALL FORGED WHEELS', '/', 'product_38252.png'],
+      'vw-model-navigation-tile--featured'
+    )
+  );
 
   sections.forEach(section => {
-    const groupTitle = document.createElement('div');
-    groupTitle.className = 'vw-menu-group-title';
-    groupTitle.textContent = section.title;
-    root.append(groupTitle);
-
-    section.items.forEach(item => root.append(makeMenuLink(item)));
+    root.append(makeSectionHeading(section.title));
+    section.items.forEach(item => root.append(makeModelNavigationTile(item)));
   });
 
   drilldown.append(root);
@@ -99,7 +102,7 @@ function installForgedWheelsItems() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', installForgedWheelsItems, { once: true });
+  document.addEventListener('DOMContentLoaded', installForgedWheelsNavigation, { once: true });
 } else {
-  installForgedWheelsItems();
+  installForgedWheelsNavigation();
 }
