@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the Vulcanus Monoblock forged wheel collection.">
+  <meta name="theme-color" content="#eeeff2">
+  <title>Monoblock Series | Vulcanus</title>
+</head>
+<body>
+  <header class="mono-header">
+    <a class="mono-wordmark" href="/">VULCANUS</a>
+    <nav aria-label="Breadcrumb"><a href="/">Wheels</a><span>/</span><a href="/">Construction</a><span>/</span><strong>Monoblock</strong></nav>
+    <a class="mono-header-link" href="#filters">FILTERS <span aria-hidden="true">↘</span></a>
+  </header>
+  <main class="mono-page">
+    <section class="mono-hero">
+      <div class="mono-hero__copy">
+        <p class="eyebrow">VULCANUS / FORGED COLLECTION</p>
+        <h1>MONOBLOCK<br><span>SERIES.</span></h1>
+        <p class="mono-hero__lead">One-piece forged architecture. Individual expression.</p>
+        <p class="mono-hero__note">A curated collection of wheel design references, configured around your vehicle and specification.</p>
+      </div>
+      <div class="mono-hero__visual">
+        <img src="https://bcforged.com.tw/upload_image/product/product_38252.png" alt="Monoblock forged wheel design reference">
+        <span class="mono-hero__visual-label">ONE-PIECE FORGED / 01</span>
+      </div>
+      <div class="mono-hero__index"><span>01</span><span>MONOBLOCK COLLECTION</span></div>
+    </section>
+
+    <section class="mono-intro">
+      <div><p class="eyebrow">THE COLLECTION</p><h2>FIND YOUR<br>CONFIGURATION.</h2></div>
+      <p>Explore design directions and choose a starting point. Every Vulcanus Monoblock configuration supports custom dimensions and finish selection.</p>
+    </section>
+
+    <section class="mono-catalog" aria-label="Monoblock product catalogue">
+      <aside class="mono-filters" id="filters">
+        <div class="mono-filters__top"><p class="eyebrow">REFINE SELECTION</p><button id="clear-filters" class="text-button" type="button">CLEAR ALL ↗</button></div>
+        <div class="filter-group">
+          <label for="filter-design">DESIGN</label>
+          <select id="filter-design"><option value="">All designs</option><option>5-Spoke</option><option>Y-Spoke</option><option>Multi-Spoke</option><option>Split-Spoke</option><option>Mesh</option><option>Directional</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-style">STYLE</label>
+          <select id="filter-style"><option value="">All styles</option><option>Performance</option><option>Motorsport</option><option>Luxury</option><option>Modern</option><option>Classic</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-profile">WHEEL PROFILE</label>
+          <select id="filter-profile"><option value="">All profiles</option><option>Concave</option><option>Deep Concave</option><option>Flat Face</option><option>Deep Dish</option><option>Standard Face</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-fitment">VEHICLE FITMENT</label>
+          <select id="filter-fitment"><option value="">All vehicles</option><option>Porsche</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Ferrari</option><option>Lamborghini</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-purpose">PURPOSE</label>
+          <select id="filter-purpose"><option value="">All purposes</option><option>Street</option><option>Sport</option><option>Track</option><option>Motorsport</option></select>
+        </div>
+        <div class="filter-custom">
+          <p class="filter-custom__title">CUSTOM SPECIFICATION</p>
+          <div><span>SIZE</span><strong>Fully custom</strong><small>Diameter · Width · PCD · ET · Centre bore</small></div>
+          <div><span>FINISH</span><strong>Custom finish options</strong><small>Colour and surface treatment made to order</small></div>
+        </div>
+        <p class="filter-disclaimer">Filter attributes shown in this front-end preview are illustrative and will be verified against the product catalogue.</p>
+      </aside>
+
+      <div class="mono-results">
+        <div class="mono-results__bar">
+          <div><p class="eyebrow">MONOBLOCK / PRODUCT EXPLORER</p><h2>DESIGN INDEX</h2></div>
+          <div class="mono-results__meta"><span id="result-count">08 DESIGNS</span><label for="page-size">SHOW <select id="page-size"><option value="8">08</option><option value="12">12</option></select></label></div>
+        </div>
+        <div id="product-grid" class="mono-grid" aria-live="polite"></div>
+        <div class="mono-pagination">
+          <span id="page-status">PAGE 01 / 01</span>
+          <div><button id="prev-page" type="button" aria-label="Previous page" disabled>←</button><div id="page-numbers"></div><button id="next-page" type="button" aria-label="Next page">→</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="mono-bottom">
+      <div><p class="eyebrow">YOUR SPECIFICATION. YOUR FITMENT.</p><h2>BUILT AROUND<br>YOUR MACHINE.</h2></div>
+      <a href="mailto:contact@vulcanus.com" class="mono-cta">START YOUR CONFIGURATION <span>↗</span></a>
+    </section>
+  </main>
+  <footer class="mono-footer"><span>VULCANUS</span><span>MONOBLOCK SERIES</span><span>© 2026 VULCANUS</span></footer>
+  <script type="module" src="../../../monoblock.js"></script>
+</body>
+</html>
