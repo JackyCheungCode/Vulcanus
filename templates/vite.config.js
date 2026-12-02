@@ -32,6 +32,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'src/landing-page/2/index.html'),
         monoblock: resolve(__dirname, 'src/landing-page/2/wheels/construction/monoblock/index.html'),
+        threePiece: resolve(__dirname, 'src/landing-page/2/wheels/construction/three-piece/index.html'),
       },
     },
   },
