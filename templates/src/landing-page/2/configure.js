@@ -77,6 +77,19 @@ function fillMakeSelect(items) {
   select.replaceChildren(...options);
   select.value = '';
   selected.replaceChildren();
+  select.addEventListener('change', () => {
+    const option = [...select.querySelectorAll('p-select-option')].find(node => node.value === select.value);
+    selected.replaceChildren();
+    if (!option) return;
+    const image = option.querySelector('img');
+    if (image) {
+      const preview = image.cloneNode();
+      preview.width = 28;
+      preview.height = 21;
+      selected.append(preview);
+    }
+    selected.append(document.createTextNode(option.textContent.trim()));
+  });
 }
 function makeSelectOption(label, value) {
   const option = document.createElement('p-select-option');
