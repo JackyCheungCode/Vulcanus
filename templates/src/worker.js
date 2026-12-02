@@ -109,6 +109,9 @@ async function saveConfiguration(request, env) {
   if (!cleanString(input.finish, 80) || !cleanString(input.colour, 80)) {
     return json({ error: 'Finish and colour selections are required.' }, 400);
   }
+  if (String(input.finish).startsWith('Custom:') && !cleanString(String(input.finish).slice(7), 120)) {
+    return json({ error: 'A custom surface treatment reference is required.' }, 400);
+  }
   if (input.colour === 'Custom Colour' && !cleanString(input.custom_colour, 120)) {
     return json({ error: 'A custom colour reference is required.' }, 400);
   }
