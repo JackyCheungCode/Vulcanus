@@ -205,3 +205,10 @@ body > footer a:focus-visible {
   outline: 2px solid var(--p-color-focus);
   outline-offset: 3px;
 }
+
+#nav-drilldown .vw-about-navigation-link{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:112px;margin:12px;padding:20px 22px;border:1px solid #c9cdd0;border-radius:16px;background:#fff;color:#17191b;text-decoration:none}
+#nav-drilldown .vw-about-navigation-link__logo{display:block;width:112px;flex:0 0 112px;color:#17191b}
+#nav-drilldown .vw-about-navigation-link__logo svg{display:block;width:100%;height:auto}
+#nav-drilldown .vw-about-navigation-link>span:nth-child(2){margin-right:auto;font-size:14px}
+#nav-drilldown .vw-about-navigation-link:focus-visible{outline:2px solid #e85b38;outline-offset:3px}
+@media(max-width:760px){#nav-drilldown .vw-about-navigation-link{min-height:90px;padding:16px}#nav-drilldown .vw-about-navigation-link__logo{width:88px;flex-basis:88px}}
