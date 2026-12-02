@@ -18,7 +18,8 @@ const transformIndexHtmlPlugin = () => ({
   transformIndexHtml(html) {
     const isHomePage = /class=["'][^"']*forged-hero/.test(html);
     const isConfigurePage = /class=["'][^"']*vw-configure-body/.test(html);
-    const header = sharedHeader.replace('vw-site-header', 'vw-site-header' + (isHomePage || isConfigurePage ? ' vw-site-header--overlay' : ''));
+    const isManufacturingPage = html.includes('forged-wheel-manufacturing-process');
+    const header = sharedHeader.replace('vw-site-header', 'vw-site-header' + (isHomePage || isConfigurePage || isManufacturingPage ? ' vw-site-header--overlay' : ''));
     const adaptiveThemeScript = '<script type="module" src="/adaptive-button-theme.js"></script>';
     const brandIcon = '<link rel="icon" type="image/svg+xml" href="/favicon.svg">';
     const normalizedHtml = html
@@ -51,6 +52,7 @@ export default defineConfig({
         motorsport: resolve(__dirname, 'src/landing-page/2/wheels/performance/motorsport/index.html'),
         design: resolve(__dirname, 'src/landing-page/2/wheels/design/index.html'),
         configure: resolve(__dirname, 'src/landing-page/2/configure/index.html'),
+        manufacturingProcess: resolve(__dirname, 'src/landing-page/2/forged-wheel-manufacturing-process/index.html'),
         ySpoke: resolve(__dirname, 'src/landing-page/2/wheels/design/y-spoke/index.html'),
         multiSpoke: resolve(__dirname, 'src/landing-page/2/wheels/design/multi-spoke/index.html'),
         mesh: resolve(__dirname, 'src/landing-page/2/wheels/design/mesh/index.html'),
