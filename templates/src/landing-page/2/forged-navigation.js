@@ -101,7 +101,17 @@ function makeSectionHeading(title) {
 
 function installForgedWheelsNavigation() {
   const drilldown = document.getElementById('nav-drilldown');
-  if (!drilldown || drilldown.dataset.vulcanusNavigation === 'ready') return;
+  if (!drilldown) return;
+
+  const navButton = document.getElementById('nav-button');
+  if (navButton && navButton.dataset.vulcanusBound !== 'true') {
+    navButton.addEventListener('click', () => { drilldown.open = true; });
+    drilldown.addEventListener('dismiss', event => { event.target.open = false; });
+    drilldown.addEventListener('update', event => { event.target.activeIdentifier = event.detail.activeIdentifier; });
+    navButton.dataset.vulcanusBound = 'true';
+  }
+
+  if (drilldown.dataset.vulcanusNavigation === 'ready') return;
 
   const root = document.createElement('p-drilldown-item');
   root.className = 'vw-model-navigation-grid';
