@@ -13,6 +13,11 @@
 }
 
 /* Shared site chrome: one header and footer geometry across page templates. */
+.vw-site-header--overlay {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
 body > header {
   z-index: 20;
   width: 100%;
