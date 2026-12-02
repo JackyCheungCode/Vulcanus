@@ -6,7 +6,7 @@
 .vw-configurator__brand{font-size:13px;letter-spacing:.18em;font-weight:600}
 .vw-configurator__brand span{margin-left:8px;font-size:10px;font-weight:400;letter-spacing:.12em;color:var(--p-color-contrast-medium)}
 .vw-configurator__ref{justify-self:end;font-size:10px;letter-spacing:.1em;color:var(--p-color-contrast-medium)}
-.vw-accordion-intro{max-width:1472px;margin:0 auto;padding:16px clamp(20px,4vw,64px) 0;color:var(--p-color-contrast-medium)}
+
 .vw-configurator__workspace{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);align-items:start;gap:clamp(24px,3vw,48px);padding:24px clamp(20px,4vw,64px) 0}
 .vw-configurator__visual{position:sticky;top:24px;min-width:0}
 .vw-configurator__visual-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:8px 0 18px}
