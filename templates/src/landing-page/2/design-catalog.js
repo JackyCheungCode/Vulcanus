@@ -1,6 +1,7 @@
 import './style.css';
 import './monoblock.css';
 import { designProducts } from './design-products.js';
+import './forged-navigation.js';
 
 const navDrilldown=document.getElementById('nav-drilldown');
 const navButton=document.getElementById('nav-button');
