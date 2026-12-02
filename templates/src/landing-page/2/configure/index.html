@@ -15,6 +15,10 @@
       </video>
       <img id="configure-banner-fallback" src="/assets/mood-porsche-gts.webp" alt="" hidden>
       <div class="vw-configure-banner__overlay"></div>
+      <header class="vw-configure-header" aria-label="Vulcanus site header">
+        <a class="vw-configure-header__brand" href="/" aria-label="Vulcanus home">VULCANUS<span>®</span></a>
+        <a class="vw-configure-header__menu" href="/#wheel-categories" aria-label="Explore forged wheels">MENU <span aria-hidden="true">＋</span></a>
+      </header>
       <div class="vw-configure-banner__content">
         <p class="vw-kicker">VULCANUS / FORGED WHEELS</p>
         <h1>Configure Your Wheels</h1>
@@ -149,13 +153,16 @@
             </p-fieldset>
             
           </p-accordion>
-          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">05 · Review & Submit</p-heading>
-            
+          <section class="vw-review-panel" id="review-panel" aria-label="Review and submit" hidden>
             <section class="vw-review-card" aria-label="Configuration summary"><h3>Configuration Summary</h3><div id="review-summary"></div><p-button id="submit-configuration" type="button">SUBMIT CONFIGURATION</p-button></section>
-          </p-accordion>
+          </section>
           <p-inline-notification id="submit-status" heading="Submission status" description="" state="info" dismiss-button="false" hidden></p-inline-notification>
         </div>
-        <div class="vw-panel-footer"><p-button class="vw-next-button" id="step-next" type="button" icon="arrow-up">FORGED WHEEL</p-button></div>
+        <div class="vw-panel-footer">
+          <p-button class="vw-review-toggle" id="review-toggle" type="button" icon="arrow-up" variant="tertiary" aria-label="Show configuration review"></p-button>
+          <p-text class="vw-footer-product" id="footer-product-name">FORGED WHEEL</p-text>
+          <p-button class="vw-next-button" id="step-next" type="button">CONTINUE</p-button>
+        </div>
       </section>
     </div>
   </main>
