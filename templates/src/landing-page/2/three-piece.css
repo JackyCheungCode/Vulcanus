@@ -1,5 +1,4 @@
 /* 3-Piece page inherits the MONOBLOCK reference design system without visual divergence. */
-@import './monoblock.css';
 .three-piece-card .subcategory-card__media{aspect-ratio:1.45/1;padding-block:8%}
 .three-piece-card .subcategory-card__media img{width:70%;height:auto;max-height:100%;object-fit:contain;object-position:center;mix-blend-mode:multiply}
 .three-piece-card .subcategory-card__body{gap:var(--p-spacing-fluid-sm)}
