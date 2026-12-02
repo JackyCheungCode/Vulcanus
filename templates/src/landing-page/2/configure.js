@@ -166,13 +166,32 @@ const product = {
   title: params.get('product') || 'Forged Wheel',
   category: params.get('category') || 'monoblock',
   brand: params.get('brand') || 'Vulcanus',
-  image: params.get('image') || 'https://bcforged.com.tw/upload_image/product/product_38252.png'
+  image: params.get('image') || 'https://bcforged.com.tw/upload_image/product/product_38252.png',
+  design: params.get('design') || '',
+  series: params.get('series') || '',
+  construction: params.get('construction') || '',
+  application: params.get('application') || '',
+  profile: params.get('profile') || '',
+  sizes: params.get('sizes') || '',
+  source: params.get('source') || ''
 };
 
 $('#product-title').textContent = product.title.replaceAll('-', ' ');
-$('#product-subtitle').textContent = product.brand + ' · Custom Forged Series';
-$('#product-construction').textContent = product.category.replaceAll('-', ' ').toUpperCase();
+$('#product-subtitle').textContent = [product.brand, product.series || 'Custom Forged Series'].filter(Boolean).join(' · ');
+$('#product-construction').textContent = (product.construction || product.category).replaceAll('-', ' ').toUpperCase();
 $('#wheel-preview').src = product.image;
+$('#wheel-preview').alt = [product.brand, product.title, 'forged wheel product preview'].filter(Boolean).join(' ');
+$('#product-details').textContent = [
+  product.design,
+  product.application,
+  product.profile,
+  product.sizes
+].filter(Boolean).join(' · ');
+if (/^https?:\\/\\//i.test(product.source)) {
+  const sourceLink = $('#product-source');
+  sourceLink.href = product.source;
+  sourceLink.hidden = false;
+}
 
 const state = {
   quantity: 4,
