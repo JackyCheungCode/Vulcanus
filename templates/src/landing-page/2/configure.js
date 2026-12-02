@@ -16,11 +16,12 @@ $('#product-construction').textContent = product.category.replaceAll('-', ' ').t
 $('#wheel-preview').src = product.image;
 
 const state = {
-  step: 0, quantity: 4, finish: 'Painted', colour: 'Satin Black', colourHex: '#202124',
+  quantity: 4, finish: 'Painted', colour: 'Satin Black', colourHex: '#202124',
   vehicle: { make: '', model: '', year: '', trim: '' }, fitmentSource: 'manual',
   fitment: {}, contact: {}
 };
-const panels = [...document.querySelectorAll('.vw-config-step')];
+const accordions = [...document.querySelectorAll('.vw-config-accordion')];
+let fitmentRecords = [];
 const apiStatus = $('#api-status');
 const makeModels = {
   porsche: ['911', '718 Cayman', '718 Boxster', 'Taycan', 'Panamera', 'Cayenne', 'Macan'],
@@ -38,9 +39,9 @@ const demoFitments = {
   'mercedes-benz|AMG GT': { diameter: [19, 20], front: [9, 25, '265/35 R19'], rear: [11, 57, '295/30 R20'], pcd: '5×112', bore: 66.6, bolt: 'M14 × 1.5', load: 700 }
 };
 
-function setApiStatus(message, mode = '') {
-  apiStatus.className = 'vw-api-status' + (mode ? ' is-' + mode : '');
-  apiStatus.lastElementChild.textContent = message;
+function setApiStatus(message, mode = 'info') {
+  apiStatus.state = mode === 'live' ? 'success' : mode === 'error' ? 'warning' : mode;
+  apiStatus.description = message;
 }
 function fillSelect(select, values, placeholder) {
   const placeholderOption = document.createElement('p-select-option');
@@ -105,70 +106,40 @@ function normalizeFitmentRecords(payload) {
 }
 function renderFitmentCards(records) {
   const container = $('#fitment-results');
-  const track = $('#fitment-track');
-  track.replaceChildren();
+  const group = $('#fitment-options');
+  fitmentRecords = records;
+  group.replaceChildren();
+  group.value = '';
   container.hidden = false;
   if (!records.length) {
-    const empty = document.createElement('p');
-    empty.className = 'vw-fitment-empty';
-    empty.textContent = 'No wheel specifications found. Please enter dimensions manually.';
-    track.append(empty);
+    setApiStatus('No wheel specifications found. Please enter dimensions manually.', 'warning');
     return;
   }
   records.forEach((item, index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'vw-fitment-card';
-    card.setAttribute('aria-pressed', 'false');
-
-    const top = document.createElement('span');
-    top.className = 'vw-fitment-card__top';
-    const title = document.createElement('strong');
-    title.textContent = item.title || ('Specification ' + (index + 1));
-    const badge = document.createElement('span');
-    badge.textContent = item.source === 'demo' ? 'DEMO DATA' : 'OPTION ' + String(index + 1).padStart(2,'0');
-    top.append(title, badge);
-
-    const axles = document.createElement('span');
-    axles.className = 'vw-fitment-card__axles';
-    const axleRows = [
-      ['FRONT', (item.data.diameter?.[0] || '—') + '" × ' + (item.data.front?.[0] || '—') + 'J', 'ET ' + (item.data.front?.[1] ?? '—'), item.data.front?.[2] || 'Tyre size —'],
-      ['REAR', (item.data.diameter?.[1] || item.data.diameter?.[0] || '—') + '" × ' + (item.data.rear?.[0] || '—') + 'J', 'ET ' + (item.data.rear?.[1] ?? '—'), item.data.rear?.[2] || 'Tyre size —']
-    ];
-    axleRows.forEach(([label, size, offset, tyre]) => {
-      const cell = document.createElement('span');
-      const small = document.createElement('small');
-      small.textContent = label;
-      const strong = document.createElement('b');
-      strong.textContent = size;
-      const em = document.createElement('em');
-      em.textContent = offset + ' · ' + tyre;
-      cell.append(small, strong, em);
-      axles.append(cell);
-    });
-
-    const foot = document.createElement('span');
-    foot.className = 'vw-fitment-card__foot';
-    foot.textContent = 'PCD ' + (item.data.pcd || '—') + ' · Centre Bore ' + (item.data.bore || '—') + ' mm';
-    const action = document.createElement('i');
-    action.textContent = 'SELECT SETUP →';
-    foot.append(action);
-
-    card.append(top, axles, foot);
-    card.addEventListener('click', () => {
-      track.querySelectorAll('.vw-fitment-card').forEach(el => {
-        const selected = el === card;
-        el.classList.toggle('is-selected', selected);
-        el.setAttribute('aria-pressed', String(selected));
-      });
-      setWheelData(item.data);
-      state.fitmentSource = item.source || 'wheel-size';
-      setApiStatus('Selected wheel size applied to Wheel Dimensions. All fields remain editable.', 'live');
-      syncFitmentState();
-    });
-    track.append(card);
+    const front = item.data.front || [];
+    const rear = item.data.rear || [];
+    const label = [
+      item.title || ('Specification ' + (index + 1)),
+      'Front ' + (item.data.diameter?.[0] || '—') + ' × ' + (front[0] || '—') + 'J / ET' + (front[1] ?? '—'),
+      'Rear ' + (item.data.diameter?.[1] || item.data.diameter?.[0] || '—') + ' × ' + (rear[0] || '—') + 'J / ET' + (rear[1] ?? '—'),
+      'PCD ' + (item.data.pcd || '—') + ' · Centre Bore ' + (item.data.bore || '—') + ' mm',
+      item.source === 'demo' ? 'Illustrative demo data — verify before ordering' : 'Wheel Size database result'
+    ].join(' · ');
+    const option = document.createElement('p-radio-group-option');
+    option.value = String(index);
+    option.label = label;
+    group.append(option);
   });
 }
+$('#fitment-options').addEventListener('change', event => {
+  const index = Number(event.target.value);
+  const item = fitmentRecords[index];
+  if (!item) return;
+  setWheelData(item.data);
+  state.fitmentSource = item.source || 'wheel-size';
+  setApiStatus('Selected wheel size applied to Wheel Dimensions. All fields remain editable.', 'success');
+  syncFitmentState();
+});
 async function loadVehicleFitment() {
   const key = state.vehicle.make + '|' + state.vehicle.model;
   const button = $('#vehicle-search');
@@ -199,7 +170,7 @@ async function loadVehicleFitment() {
     }
   } finally {
     button.disabled = false;
-    button.innerHTML = 'SEARCH WHEEL SIZES <span>→</span>';
+    button.textContent = 'SEARCH WHEEL SIZES';
   }
 }
 $('#vehicle-make').addEventListener('change', event => {
@@ -240,36 +211,41 @@ $('#same-setup').addEventListener('change', event => {
   ['diameter','width','offset','tyre'].forEach(part => $('#rear-' + part).value = $('#front-' + part).value);
   syncFitmentState();
 });
-document.querySelectorAll('[data-finish]').forEach(button => button.addEventListener('click', () => {
-  document.querySelectorAll('[data-finish]').forEach(item => item.classList.toggle('is-selected', item === button));
-  state.finish = button.dataset.finish;
+$('#finish-process').addEventListener('change', event => {
+  state.finish = event.target.value;
   $('#preview-finish').textContent = state.finish.toUpperCase();
-  $('#review-summary').innerHTML = reviewHtml();
-  $('#footer-summary').textContent = state.quantity + ' WHEELS · ' + state.colour.toUpperCase() + ' · QUOTE REQUEST';
-}));
-document.querySelectorAll('[data-colour]').forEach(button => button.addEventListener('click', () => {
-  document.querySelectorAll('[data-colour]').forEach(item => item.classList.toggle('is-selected', item === button));
-  state.colour = button.dataset.colour;
-  state.colourHex = button.dataset.hex;
-  $('#review-summary').innerHTML = reviewHtml();
+  renderSummary();
+  updateFooterSummary();
+});
+$('#finish-colours').addEventListener('change', event => {
+  state.colour = event.target.value;
+  const colourHex = {
+    'Satin Black':'#202124','Gloss Black':'#080808','Titanium':'#858789',
+    'Brushed Silver':'#b8b9b7','Champagne Gold':'#b39a70','Bronze':'#76563e',
+    'Arctic White':'#e8e8e5','Custom Colour':'#9b9b9b'
+  };
+  state.colourHex = colourHex[state.colour] || '#9b9b9b';
   $('#preview-finish').textContent = state.colour.toUpperCase();
-  $('#footer-summary').textContent = state.quantity + ' WHEELS · ' + state.colour.toUpperCase() + ' · QUOTE REQUEST';
   $('#custom-colour-field').hidden = state.colour !== 'Custom Colour';
-  // A gentle tint cue only; this is not a material-accurate 3D render.
   $('#wheel-preview').style.filter = state.colour === 'Satin Black' || state.colour === 'Gloss Black' ? 'brightness(.72) contrast(1.12)' : state.colour === 'Champagne Gold' || state.colour === 'Bronze' ? 'sepia(.42) saturate(.85)' : state.colour === 'Arctic White' ? 'brightness(1.12)' : 'none';
-}));
-$('#quantity-minus').addEventListener('click', () => setQuantity(Math.max(4, state.quantity - 1)));
-$('#quantity-plus').addEventListener('click', () => setQuantity(state.quantity + 1));
+  renderSummary();
+  updateFooterSummary();
+});
+$('#quantity-value').addEventListener('input', event => setQuantity(event.target.value));
 function setQuantity(value) {
   state.quantity = Math.max(4, Math.floor(Number(value) || 4));
-  $('#quantity-value').textContent = state.quantity;
+  $('#quantity-value').value = String(state.quantity);
   $('#preview-quantity').textContent = String(state.quantity).padStart(2, '0') + ' WHEELS';
-  $('#review-summary').innerHTML = reviewHtml();
+  renderSummary();
+  updateFooterSummary();
+}
+function updateFooterSummary() {
+  $('#footer-summary').textContent = state.quantity + ' WHEELS · ' + state.colour.toUpperCase() + ' · QUOTE REQUEST';
 }
 function collectContact() {
   return { name: $('#contact-name').value.trim(), email: $('#contact-email').value.trim(), phone: $('#contact-phone').value.trim(), country: $('#contact-country').value };
 }
-function reviewHtml() {
+function renderSummary() {
   const vehicle = [state.vehicle.year, state.vehicle.make, state.vehicle.model, state.vehicle.trim].filter(Boolean).join(' / ') || 'Manual specification';
   const values = [
     ['Product', product.brand + ' · ' + product.title],
@@ -280,37 +256,21 @@ function reviewHtml() {
     ['Finish', state.finish + ' · ' + state.colour],
     ['Quantity', state.quantity + ' wheels']
   ];
-  return '<h3>CONFIGURATION SUMMARY</h3>' + values.map(([k,v]) => '<div class="vw-review-row"><span>' + k + '</span><strong>' + v + '</strong></div>').join('');
+  const summary = $('#review-summary');
+  summary.replaceChildren();
+  values.forEach(([label, value]) => {
+    const line = document.createElement('p-text');
+    line.textContent = label + ': ' + value;
+    summary.append(line);
+  });
 }
-function initializeAccordion() {
-  panels.forEach((panel, index) => {
-    const heading = panel.querySelector('.vw-panel-heading');
-    if (!heading) return;
-    const content = document.createElement('div');
-    content.className = 'vw-accordion-content';
-    while (heading.nextSibling) content.append(heading.nextSibling);
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'vw-accordion-trigger';
-    toggle.setAttribute('aria-expanded', index === 0 ? 'true' : 'false');
-    toggle.innerHTML = '<span class="vw-accordion-index">' + String(index + 1).padStart(2,'0') + '</span><span class="vw-accordion-heading"></span><span class="vw-accordion-chevron">' + (index === 0 ? '−' : '+') + '</span>';
-    toggle.querySelector('.vw-accordion-heading').append(...heading.childNodes);
-    heading.replaceWith(toggle);
-    panel.append(content);
-    panel.classList.toggle('is-open', index === 0);
-    content.hidden = index !== 0;
-    toggle.addEventListener('click', () => {
-      const opening = content.hidden;
-      panels.forEach(otherPanel => {
-        const otherContent = otherPanel.querySelector('.vw-accordion-content');
-        const otherToggle = otherPanel.querySelector('.vw-accordion-trigger');
-        if (!otherContent || !otherToggle) return;
-        const shouldOpen = otherPanel === panel && opening;
-        otherContent.hidden = !shouldOpen;
-        otherPanel.classList.toggle('is-open', shouldOpen);
-        otherToggle.setAttribute('aria-expanded', String(shouldOpen));
-        const chevron = otherToggle.querySelector('.vw-accordion-chevron');
-        if (chevron) chevron.textContent = shouldOpen ? '−' : '+';
+function initializeAccordions() {
+  accordions.forEach((accordion, index) => {
+    accordion.open = index === 0;
+    accordion.addEventListener('update', event => {
+      if (!event.detail?.open) return;
+      accordions.forEach(other => {
+        if (other !== accordion) other.open = false;
       });
     });
   });
@@ -318,16 +278,18 @@ function initializeAccordion() {
 $('#step-next').addEventListener('click', async () => {
   syncFitmentState();
   const required = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
-  if (required.some(id => !String($('#' + id).value ?? '').trim())) { setApiStatus('Complete the required wheel dimensions before submitting.', 'error'); document.querySelector('[data-panel="0"] .vw-accordion-trigger').click(); return; }
+  if (required.some(id => !String($('#' + id).value ?? '').trim())) { setApiStatus('Complete the required wheel dimensions before submitting.', 'error'); accordions[0].open = true; return; }
   const contact = collectContact();
   if (!contact.name || !contact.email || !$('#contact-country').value || !$('#contact-consent').checked) {
-    $('#submit-status').className = 'vw-submit-status is-error';
-    $('#submit-status').textContent = 'Please complete your name, email, country / region and consent.';
+    $('#submit-status').hidden = false;
+    $('#submit-status').state = 'error';
+    $('#submit-status').description = 'Please complete your name, email, country / region and consent.';
     return;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
-    $('#submit-status').className = 'vw-submit-status is-error';
-    $('#submit-status').textContent = 'Enter a valid email address.';
+    $('#submit-status').hidden = false;
+    $('#submit-status').state = 'error';
+    $('#submit-status').description = 'Enter a valid email address.';
     return;
   }
   const request = {
@@ -338,21 +300,23 @@ $('#step-next').addEventListener('click', async () => {
     pricing_mode: 'quote'
   };
   $('#step-next').disabled = true;
-  $('#submit-status').className = 'vw-submit-status';
-  $('#submit-status').textContent = 'Submitting your configuration…';
+  $('#submit-status').hidden = false;
+  $('#submit-status').state = 'info';
+  $('#submit-status').description = 'Submitting your configuration…';
   try {
     const response = await fetch('/api/configurations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
     if (!response.ok) throw new Error('Submission service is not connected (' + response.status + ').');
     const result = await response.json();
     $('#configuration-ref').textContent = 'CONFIGURATION / ' + (result.configuration_number || result.id || 'SUBMITTED');
-    $('#submit-status').className = 'vw-submit-status is-success';
-    $('#submit-status').textContent = 'Your configuration has been submitted. Reference: ' + (result.configuration_number || result.id) + '. Vulcanus will review your specification and contact you with a quotation.';
+    $('#submit-status').state = 'success';
+    $('#submit-status').description = 'Your configuration has been submitted. Reference: ' + (result.configuration_number || result.id) + '. Vulcanus will review your specification and contact you with a quotation.';
     $('#step-next').textContent = 'SUBMITTED';
   } catch (error) {
-    $('#submit-status').className = 'vw-submit-status is-error';
-    $('#submit-status').textContent = error.message + ' Your details remain on this page. Please try again later.';
+    $('#submit-status').state = 'error';
+    $('#submit-status').description = error.message + ' Your details remain on this page. Please try again later.';
     $('#step-next').disabled = false;
   }
 });
-initializeAccordion();
-$('#review-summary').innerHTML = reviewHtml();
+initializeAccordions();
+renderSummary();
+updateFooterSummary();
