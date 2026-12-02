@@ -83,7 +83,7 @@ function installForgedWheelsNavigation() {
   root.setAttribute('identifier', 'forged-wheels');
   root.setAttribute('label', 'FORGED WHEELS');
   root.style.setProperty('--p-drilldown-grid-template', 'auto / minmax(0, 1fr)');
-  root.style.setProperty('--p-drilldown-gap', '0px');
+  root.style.setProperty('--p-drilldown-gap', '16px');
 
   root.append(
     makeModelNavigationTile(
