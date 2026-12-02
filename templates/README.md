@@ -48,5 +48,8 @@ The two original hero video files are intentionally skipped for now:
 
 Place those two files in `public/assets/` with the exact filenames above to restore hero video playback. Until then, the existing WebP poster remains the visual fallback.
 
+## Upstream demo content
+The original page source is intentionally unmodified. Before treating this template as a finished customer-facing Vulcanus page, review its upstream demo content: placeholder headings and copy, `href="#"` links, sample region selector, and the demonstration-only warning in `main.js`. Those items are not silently rewritten as part of this source-preservation task.
+
 ## Build configuration
 `vite.config.js` is a standalone single-page adaptation of the upstream template workspace configuration. It injects the Porsche Design System component chunks, fonts, icons and loader, and uses Tailwind CSS 4 with Lightning CSS.
