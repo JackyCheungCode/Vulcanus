@@ -15,15 +15,7 @@
       <div class="vw-configurator__ref" id="configuration-ref">CONFIGURATION / NEW</div>
     </div>
 
-    <nav class="vw-configurator__steps" aria-label="Configuration steps">
-      <p-button-pure class="vw-step is-active" type="button" data-step="0"><span>01</span><b>Vehicle & Fitment</b></p-button-pure>
-      <i></i>
-      <p-button-pure class="vw-step" type="button" data-step="1"><span>02</span><b>Finish & Colour</b></p-button-pure>
-      <i></i>
-      <p-button-pure class="vw-step" type="button" data-step="2"><span>03</span><b>Order</b></p-button-pure>
-      <i></i>
-      <p-button-pure class="vw-step" type="button" data-step="3"><span>04</span><b>Your Details</b></p-button-pure>
-    </nav>
+    <div class="vw-accordion-intro">Configure each section below. Open any section to review or change your selections.</div>
 
     <div class="vw-configurator__workspace">
       <section class="vw-configurator__visual" aria-label="Wheel preview">
@@ -56,7 +48,9 @@
                 <p-select label="Year" id="vehicle-year" disabled><p-select-option value="">Select Year</p-select-option></p-select>
                 <p-select label="Generation / Trim" id="vehicle-trim" disabled><p-select-option value="">Select Version</p-select-option></p-select>
               </div>
-              <div class="vw-api-status" id="api-status" role="status"><span class="vw-status-dot"></span><span>Wheel Size vehicle data will load after vehicle selection.</span></div>
+              <div class="vw-vehicle-search-row"><p-button id="vehicle-search" type="button" disabled>SEARCH WHEEL SIZE <span>→</span></p-button><span class="vw-search-hint">Select Make, Model, Year and Version first.</span></div>
+              <div class="vw-api-status" id="api-status" role="status"><span class="vw-status-dot"></span><span>Choose your vehicle, then search available wheel specifications.</span></div>
+              <div class="vw-fitment-results" id="fitment-results" aria-label="Available wheel specifications" hidden></div>
             </div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>02</span><h3>Wheel Dimensions</h3><span class="vw-fieldset__hint">Factory data · Editable</span></div>
@@ -92,12 +86,12 @@
             <div class="vw-panel-heading"><p class="vw-kicker">STEP 02 / FINISH & COLOUR</p><h2>Make It Yours</h2><p>Choose the surface treatment and colour for your forged wheels.</p></div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Surface Treatment</h3></div>
-              <div class="vw-option-list" id="finish-process">
-                <p-button class="vw-option-card is-selected" variant="secondary" type="button" data-finish="Painted"><span class="vw-option-icon">P</span><span><strong>Painted</strong><small>Solid colour with refined coverage</small></span><span class="vw-option-check">✓</span></p-button>
-                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Brushed"><span class="vw-option-icon">B</span><span><strong>Brushed</strong><small>Directional metallic surface texture</small></span><span class="vw-option-check">✓</span></p-button>
-                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Machined"><span class="vw-option-icon">M</span><span><strong>Machined</strong><small>Precision-machined highlights</small></span><span class="vw-option-check">✓</span></p-button>
-                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Polished"><span class="vw-option-icon">P</span><span><strong>Polished</strong><small>High-reflective polished appearance</small></span><span class="vw-option-check">✓</span></p-button>
-                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Custom"><span class="vw-option-icon">C</span><span><strong>Custom Finish</strong><small>Specify a bespoke surface treatment</small></span><span class="vw-option-check">✓</span></p-button>
+              <div class="vw-finish-grid" id="finish-process">
+                <p-button class="vw-option-card is-selected" variant="secondary" type="button" data-finish="Painted"><i class="vw-finish-swatch" style="--finish-swatch:#343638"></i><span class="vw-finish-copy"><strong>Painted</strong><small>Solid colour coating</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Brushed"><i class="vw-finish-swatch" style="--finish-swatch:linear-gradient(135deg,#777b7e 0%,#d4d6d5 28%,#777b7e 52%,#e5e6e4 75%,#777b7e 100%)"></i><span class="vw-finish-copy"><strong>Brushed</strong><small>Directional brushed texture</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Machined"><i class="vw-finish-swatch" style="--finish-swatch:linear-gradient(135deg,#a4a7a8 0%,#e8e9e8 45%,#7c8082 100%)"></i><span class="vw-finish-copy"><strong>Machined</strong><small>Precision-machined highlights</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Polished"><i class="vw-finish-swatch" style="--finish-swatch:linear-gradient(135deg,#f7f7f5 0%,#8e9295 25%,#fff 48%,#8b8e90 72%,#f4f4f2 100%)"></i><span class="vw-finish-copy"><strong>Polished</strong><small>High-reflective polished surface</small></span><span class="vw-option-check">✓</span></p-button>
+                <p-button class="vw-option-card" variant="secondary" type="button" data-finish="Custom"><i class="vw-finish-swatch" style="--finish-swatch:linear-gradient(135deg,#202124,#a8a8a8,#c1a36b)"></i><span class="vw-finish-copy"><strong>Custom Finish</strong><small>Bespoke surface treatment</small></span><span class="vw-option-check">✓</span></p-button>
               </div>
             </div>
             <div class="vw-fieldset">
@@ -146,11 +140,7 @@
             <div class="vw-submit-status" id="submit-status" role="status" aria-live="polite"></div>
           </section>
         </div>
-        <div class="vw-panel-footer">
-          <p-button class="vw-back-button" variant="secondary" id="step-back" type="button" disabled>BACK</p-button>
-          <span id="step-counter">STEP 01 / 04</span>
-          <p-button class="vw-next-button" id="step-next" type="button">CONTINUE <span>→</span></p-button>
-        </div>
+        <div class="vw-panel-footer"><span>VULCANUS / CUSTOM FORGED</span><p-button class="vw-next-button" id="step-next" type="button">SUBMIT CONFIGURATION <span>→</span></p-button></div>
       </section>
     </div>
   </main>
