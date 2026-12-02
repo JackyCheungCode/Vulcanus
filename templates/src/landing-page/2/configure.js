@@ -493,8 +493,8 @@ function clearWheelSpecification() {
   renderSummary();
 }
 async function loadVehicleFitment() {
-  if (!state.vehicle.make || !state.vehicle.model) {
-    setApiStatus('Select a make and model before searching wheel specifications.', 'warning');
+  if (!state.vehicle.make || !state.vehicle.model || !state.vehicle.year) {
+    setApiStatus('Select a make, model and year before searching wheel specifications. Version is optional.', 'warning');
     return;
   }
   fitmentSearchController?.abort();
@@ -509,12 +509,9 @@ async function loadVehicleFitment() {
   setApiStatus('Searching the live Wheel Size database…');
   const baseQuery = { make: state.vehicle.make, model: state.vehicle.model, limit: 100 };
   const queries = [
-    { ...baseQuery, year: state.vehicle.year, modification: state.vehicle.trim },
-    { ...baseQuery, year: state.vehicle.year },
-    baseQuery
-  ].filter((query, index, list) =>
-    list.findIndex(candidate => JSON.stringify(candidate) === JSON.stringify(query)) === index
-  );
+    ...(state.vehicle.trim ? [{ ...baseQuery, year: state.vehicle.year, modification: state.vehicle.trim }] : []),
+    { ...baseQuery, year: state.vehicle.year }
+  ];
   let lastError = new Error('No matching live wheel specifications were returned for this model.');
   let matchedRecords = [];
   try {
@@ -547,7 +544,7 @@ async function loadVehicleFitment() {
   } finally {
     if (fitmentSearchController === controller) {
       fitmentSearchController = null;
-      button.disabled = !(state.vehicle.make && state.vehicle.model);
+      button.disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year);
       button.textContent = 'SEARCH WHEEL SIZES';
     }
   }
@@ -590,7 +587,7 @@ async function handleMakeChange(event) {
     const requestedMake = state.vehicle.make;
     await loadCatalog('models', { make: requestedMake }, $('#vehicle-model'), 'Select Model');
     if (requestedMake !== state.vehicle.make) return;
-    setApiStatus('Model loaded. Search wheel sizes now, or refine the results by year and version.');
+    setApiStatus('Model loaded. Select a year to search wheel specifications; version selection is optional.');
   } catch (error) {
     if (error.name === 'AbortError' || !state.vehicle.make) return;
     fillSelect($('#vehicle-model'), [], 'Catalog unavailable');
@@ -644,7 +641,7 @@ $('#vehicle-trim').addEventListener('change', event => {
   fitmentSearchController?.abort();
   clearWheelSpecification();
   state.vehicle.trim = selectedValue(event, $('#vehicle-trim'));
-  $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model);
+  $('#vehicle-search').disabled = !(state.vehicle.make && state.vehicle.model && state.vehicle.year);
   renderSummary();
 });
 $('#vehicle-search').addEventListener('click', loadVehicleFitment);
