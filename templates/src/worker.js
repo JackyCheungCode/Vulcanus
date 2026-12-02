@@ -30,6 +30,17 @@ async function wheelSizeProxy(url, env) {
   ]);
   if (!allowed.has(resource)) return json({ error: 'Wheel Size endpoint is not allowed.' }, 404);
 
+  const required = resource === 'models' ? ['make']
+    : resource === 'years' ? ['make', 'model']
+    : resource === 'modifications' ? ['make', 'model']
+    : resource === 'search/by_model' ? ['make', 'model'] : [];
+  const missing = required.filter(key => !url.searchParams.get(key));
+  if (resource === 'search/by_model' &&
+      !['year', 'generation', 'modification'].some(key => url.searchParams.get(key))) {
+    missing.push('year, generation or modification');
+  }
+  if (missing.length) return json({ error: 'Missing required Wheel Size parameter(s): ' + missing.join(', ') + '.' }, 400);
+
   const upstreamUrl = new URL('https://api.wheel-size.com/v2/' + resource + '/');
   for (const key of ['make', 'model', 'year', 'generation', 'modification', 'region', 'offset', 'limit']) {
     const value = url.searchParams.get(key);
@@ -42,6 +53,16 @@ async function wheelSizeProxy(url, env) {
       headers: { accept: 'application/json' }
     });
     const body = await upstream.text();
+    if (!upstream.ok) {
+      let details = {};
+      try { details = body ? JSON.parse(body) : {}; } catch { details = { message: body.slice(0, 500) }; }
+      const detail = details.detail ?? details.message ?? details.error ?? 'Wheel Size upstream request failed.';
+      return json({
+        error: typeof detail === 'string' ? detail : 'Wheel Size upstream request failed.',
+        code: details.code ?? null,
+        upstream_status: upstream.status
+      }, upstream.status);
+    }
     return new Response(body, {
       status: upstream.status,
       headers: {
