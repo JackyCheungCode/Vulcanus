@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { getComponentChunkLinks, getFontLinks, getIconLinks, getLoaderScript, getMetaTagsAndIconLinks } from '@porsche-design-system/components-js/partials';
 import tailwindcss from '@tailwindcss/vite';
 import { Features } from 'lightningcss';
@@ -9,14 +10,22 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REGEX_HEAD = /<\/head>/;
 const REGEX_BODY = /<\/body>/;
 
+const sharedHeader = readFileSync(resolve(__dirname, 'src/landing-page/2/shared/header.html'), 'utf8');
+const sharedFooter = readFileSync(resolve(__dirname, 'src/landing-page/2/shared/footer.html'), 'utf8');
+
 const transformIndexHtmlPlugin = () => ({
   name: 'html-transform',
   transformIndexHtml(html) {
+    const isHomePage = /class=[\"'][^\"']*forged-hero/.test(html);
+    const header = sharedHeader.replace('vw-site-header', 'vw-site-header' + (isHomePage ? ' vw-site-header--overlay' : ''));
+    const normalizedHtml = html
+      .replace(/<header\\b[\\s\\S]*?<\\/header>/i, header)
+      .replace(/<footer\\b[\\s\\S]*?<\\/footer>/i, sharedFooter);
     const headPartials = [
       getComponentChunkLinks({ components: ['heading', 'text', 'carousel', 'link-tile', 'link-pure', 'link', 'button', 'button-pure', 'drilldown', 'select', 'flag', 'wordmark', 'crest'] }),
       getFontLinks(), getIconLinks(), getMetaTagsAndIconLinks({ appTitle: 'Vulcanus' }),
     ].join('');
-    return html.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + `<script type="module" src="/forged-navigation.js"></script>` + '$&');
+    return normalizedHtml.replace(REGEX_HEAD, headPartials + 'return html.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + `<script type="module" src="/forged-navigation.js"></script>` + '$&');').replace(REGEX_BODY, getLoaderScript() + `<script type="module" src="/forged-navigation.js"></script>` + 'return html.replace(REGEX_HEAD, headPartials + '$&').replace(REGEX_BODY, getLoaderScript() + `<script type="module" src="/forged-navigation.js"></script>` + '$&');');
   },
 });
 
