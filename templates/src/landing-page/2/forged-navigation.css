@@ -19,9 +19,10 @@
   box-sizing: border-box;
   min-width: 0;
   min-height: 168px;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
   overflow: hidden;
   padding: 18px 20px;
   border-radius: var(--p-radius-3xl, 24px);
@@ -60,15 +61,50 @@
   min-width: 0;
   color: #fff;
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .015em;
+  font-weight: 400;
+  letter-spacing: .01em;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
+#nav-drilldown .vw-model-navigation-tile__details {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-end;
+}
+
+#nav-drilldown .vw-model-navigation-tile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+
+#nav-drilldown .vw-model-navigation-tile__tag {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 9px;
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 999px;
+  background: rgb(20 22 24 / 42%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .015em;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+  backdrop-filter: blur(5px);
+}
+
 #nav-drilldown .vw-model-navigation-tile__visual {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   display: block;
   width: 100%;
@@ -114,10 +150,10 @@
   padding: 0 12px;
   color: var(--p-color-text-secondary, #777b80);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .12em;
+  font-weight: 400;
+  letter-spacing: .02em;
   line-height: 1.4;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 @media (max-width: 760px) {
