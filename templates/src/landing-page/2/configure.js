@@ -191,7 +191,8 @@ async function apiRequest(path, query = {}, options = {}) {
   const response = await fetch(url, {
     method: options.method || 'GET',
     headers: { Accept: 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
-    body: options.body ? JSON.stringify(options.body) : undefined
+    body: options.body ? JSON.stringify(options.body) : undefined,
+    signal: options.signal
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error || payload.message || 'Request failed (' + response.status + ').');
@@ -316,14 +317,15 @@ function normalizeFitmentRecords(payload) {
         load: ''
       };
       const generation = record.generation?.name ?? '';
+      const isOriginalEquipment = setup.is_stock === true;
       const title = [
         record.name ?? record.trim ?? 'Vehicle fitment',
         record.trim && record.trim !== record.name ? record.trim : '',
         generation,
-        setup.is_stock ? 'Original Equipment' : 'Additional Fitment',
+        isOriginalEquipment ? 'Original Equipment (OE)' : 'Additional / Non-OE Fitment',
         setups.length > 1 ? 'Option ' + (setupIndex + 1) : ''
       ].filter(Boolean).join(' · ') || 'Wheel Size record ' + (recordIndex + 1);
-      return { title, data, source: 'wheel-size' };
+      return { title, data, source: 'wheel-size', fitmentType: isOriginalEquipment ? 'OE' : 'NON-OE' };
     }).filter(item => item.data.front[0] || item.data.front[1] || item.data.pcd);
   });
 }
@@ -342,11 +344,13 @@ function renderFitmentOptions(records) {
     const front = item.data.front;
     const rear = item.data.rear;
     const label = [
+      '[' + item.fitmentType + ']',
       item.title,
-      'Front ' + (item.data.diameter[0] || '—') + ' × ' + (front[0] || '—') + 'J / ET' + (front[1] || '—'),
-      'Rear ' + (item.data.diameter[1] || '—') + ' × ' + (rear[0] || '—') + 'J / ET' + (rear[1] || '—'),
-      'PCD ' + (item.data.pcd || '—') + ' · Centre Bore ' + (item.data.bore || '—') + ' mm'
-    ].join(' · ');
+      'FRONT ' + (item.data.diameter[0] || '—') + ' × ' + (front[0] || '—') + 'J / ET' + (front[1] || '—') + (front[2] ? ' · TYRE ' + front[2] : ''),
+      'REAR ' + (item.data.diameter[1] || '—') + ' × ' + (rear[0] || '—') + 'J / ET' + (rear[1] || '—') + (rear[2] ? ' · TYRE ' + rear[2] : ''),
+      'PCD ' + (item.data.pcd || '—') + ' · CB ' + (item.data.bore || '—') + ' mm',
+      'BOLT ' + (item.data.bolt || '—')
+    ].join('   |   ');
     const option = document.createElement('p-radio-group-option');
     option.value = String(index);
     option.label = label;
@@ -585,7 +589,9 @@ function renderSummary() {
     ['PCD / Centre Bore', fieldValue('pcd') + ' / ' + fieldValue('centre-bore') + ' mm'],
     ['Bolt / Load', fieldValue('bolt-spec') + ' / ' + (fieldValue('load-rating') ? fieldValue('load-rating') + ' kg' : '')],
     ['Finish', state.finish + ' · ' + state.colour + (state.colour === 'Custom Colour' && fieldValue('custom-colour') ? ' (' + fieldValue('custom-colour') + ')' : '')],
-    ['Fitment source', state.fitmentSource === 'wheel-size' ? 'Wheel Size database' : state.fitmentSource === 'wheel-size-modified' ? 'Wheel Size database · Modified' : 'Manual specification'],
+    ['Fitment record', state.fitmentRecord ? state.fitmentRecord.title + ' · ' + state.fitmentRecord.fitmentType : 'No database record selected'],
+    ['Fitment source', state.fitmentSource === 'wheel-size' ? 'Wheel Size database · Unmodified' : state.fitmentSource === 'wheel-size-modified' ? 'Wheel Size database · User modified' : 'Manual specification'],
+    ['Original database specification', state.fitmentRecord ? 'Front ' + state.fitmentRecord.data.diameter[0] + ' × ' + state.fitmentRecord.data.front[0] + 'J / ET' + state.fitmentRecord.data.front[1] + ' · Rear ' + state.fitmentRecord.data.diameter[1] + ' × ' + state.fitmentRecord.data.rear[0] + 'J / ET' + state.fitmentRecord.data.rear[1] : '—'],
     ['Quantity', state.quantity + ' wheels'],
     ['Notes', fieldValue('order-notes') || '—'],
     ['Contact', [fieldValue('contact-name'), fieldValue('contact-email'), fieldValue('contact-country')].filter(Boolean).join(' · ') || '—']
