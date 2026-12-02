@@ -12,7 +12,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/6943161708_d682363855_o-PNG-large-32-1-v1.png?v=1781251888",
     "source": "https://www.forgeline.com/products/ds3"
   },
   {
@@ -100,7 +100,7 @@ const products=[
     "design": "Mesh",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/GX3R-Open-Lug-Pearl-Gray-large-113-7-v1.png?v=1781253364",
     "source": "https://www.forgeline.com/products/gx3-open-lug"
   },
   {
@@ -122,7 +122,7 @@ const products=[
     "design": "Split-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/SO3MatteBl-PNG-large-26-3-v1.png?v=1781219976",
     "source": "https://www.forgeline.com/products/so3"
   },
   {
@@ -155,7 +155,7 @@ const products=[
     "design": "Y-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/ZX3TIT-PNG-large-18-2-v1.png?v=1781219957&width=800",
     "source": "https://www.forgeline.com/products/zx3"
   },
   {
@@ -177,7 +177,7 @@ const products=[
     "design": "Multi-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/hs02c-large-5693-v1.webp?v=1773959515&width=800",
     "source": "https://www.forgeline.com/products/hs02c"
   },
   {
@@ -188,7 +188,7 @@ const products=[
     "design": "Split-Spoke",
     "profile": "To be confirmed",
     "application": "Road / high-performance",
-    "image": null,
+    "image": "https://www.forgeline.com/cdn/shop/files/hs03c-large-5694-v1.webp?v=1773959542",
     "source": "https://www.forgeline.com/products/hs03c"
   },
   {
