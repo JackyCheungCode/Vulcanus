@@ -42,7 +42,7 @@
             <p-fieldset label="01 · Select Your Vehicle">
               
               <div class="vw-select-grid">
-                <p-select label="Make" id="vehicle-make" filter><span slot="selected" id="vehicle-make-selected" class="vw-select-selected"></span><p-select-option value="" disabled>Loading Makes…</p-select-option></p-select>
+                <p-select label="Make" id="vehicle-make" filter><span slot="selected" id="vehicle-make-selected" class="vw-select-selected">Select Make</span><p-select-option value="" disabled>Loading Makes…</p-select-option></p-select>
                 <p-select label="Model" id="vehicle-model" disabled><p-select-option value="">Select Model</p-select-option></p-select>
                 <p-select label="Year" id="vehicle-year" disabled><p-select-option value="">Select Year</p-select-option></p-select>
                 <p-select label="Generation / Trim" id="vehicle-trim" disabled><p-select-option value="">Select Version</p-select-option></p-select>
@@ -134,7 +134,7 @@
                 <p-input-text label="Full Name" id="contact-name"  autocomplete="name" placeholder="Your full name" required></p-input-text>
                 <p-input-email label="Email Address" id="contact-email"  autocomplete="email" placeholder="name@example.com" required></p-input-email>
                 <p-input-tel label="Phone Number (Optional)" id="contact-phone" autocomplete="tel" placeholder="+886"></p-input-tel>
-                <p-select label="Country / Region" id="contact-country" filter required><span slot="selected" id="contact-country-selected" class="vw-select-selected"></span><p-select-option value="" disabled>Select Country / Region</p-select-option></p-select>
+                <p-select label="Country / Region" id="contact-country" filter required><span slot="selected" id="contact-country-selected" class="vw-select-selected">Select Country / Region</span><p-select-option value="" disabled>Select Country / Region</p-select-option></p-select>
               </div>
               <div class="vw-consent"><p-checkbox id="contact-consent" label="I agree that Vulcanus may use my contact information to respond to this configuration request." required></p-checkbox></div>
             </p-fieldset>
