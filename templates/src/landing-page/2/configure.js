@@ -195,8 +195,17 @@ async function apiRequest(path, query = {}, options = {}) {
     body: options.body ? JSON.stringify(options.body) : undefined,
     signal: options.signal
   });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || payload.message || 'Request failed (' + response.status + ').');
+  const raw = await response.text();
+  let payload;
+  try { payload = raw ? JSON.parse(raw) : {}; }
+  catch {
+    throw new Error('Wheel Size returned a non-JSON response (' + response.status + '). Check the API proxy and upstream service.');
+  }
+  if (!response.ok) {
+    const detail = payload.error?.message ?? payload.error?.detail ?? payload.error ?? payload.message ?? payload.detail;
+    const code = payload.code ? ' [' + payload.code + ']' : '';
+    throw new Error((typeof detail === 'string' ? detail : 'Wheel Size request failed') + code + ' (HTTP ' + response.status + ').');
+  }
   return payload;
 }
 function catalogItems(payload) {
@@ -289,14 +298,15 @@ function tireLabel(side) {
 }
 function normalizeFitmentRecords(payload) {
   return catalogItems(payload).flatMap((record, recordIndex) => {
-    const wheels = Array.isArray(record.wheels) ? record.wheels : [];
+    const wheels = Array.isArray(record.wheels) ? record.wheels
+      : record.wheel && typeof record.wheel === 'object' ? [record.wheel] : [];
     const stockWheels = wheels.filter(wheel => wheel.is_stock === true);
     const setups = stockWheels.length ? stockWheels : wheels;
     const technical = record.technical ?? {};
     return setups.map((setup, setupIndex) => {
-      const front = setup.front ?? {};
-      const rear = setup.rear ?? front;
-      const fasteners = technical.wheel_fasteners;
+      const front = setup.front ?? setup.wheel?.front ?? {};
+      const rear = setup.rear ?? setup.wheel?.rear ?? front;
+      const fasteners = technical.wheel_fasteners ?? setup.wheel_fasteners;
       const bolt = typeof fasteners === 'string'
         ? fasteners
         : fasteners?.thread_size ?? fasteners?.thread ?? fasteners?.bolt ?? '';
@@ -411,7 +421,8 @@ async function loadVehicleFitment() {
       make: state.vehicle.make,
       model: state.vehicle.model,
       year: state.vehicle.year,
-      modification: state.vehicle.trim
+      modification: state.vehicle.trim,
+      limit: 100
     }, { signal: controller.signal });
     if (controller.signal.aborted || signature !== [state.vehicle.make, state.vehicle.model, state.vehicle.year, state.vehicle.trim].join('|')) return;
     const records = normalizeFitmentRecords(payload);
