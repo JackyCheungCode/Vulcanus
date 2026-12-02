@@ -219,3 +219,38 @@ html{scroll-behavior:smooth}
  .vw-colour i{width:32px;height:32px;flex-basis:32px}
  .vw-colour span{font-size:9px}
 }
+
+/* Unified Porsche-inspired configuration shell and rounded interaction surfaces */
+.vw-configurator__panel{
+  margin-top:26px;
+  padding:0;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #d9dce0;
+  border-radius:12px;
+  box-shadow:0 8px 28px rgba(20,26,32,.045);
+}
+.vw-configurator__panel .vw-config-step{
+  margin:0;
+  padding:0;
+  border:0;
+  border-bottom:1px solid #e2e5e8;
+  border-radius:0;
+  background:#fff;
+}
+.vw-configurator__panel .vw-config-step:last-of-type{border-bottom:0}
+.vw-configurator__panel .vw-accordion-trigger{background:#fff}
+.vw-configurator__panel .vw-accordion-content{background:#fff}
+.vw-configurator__panel .vw-fieldset{border-radius:8px}
+.vw-configurator__panel .vw-finish-grid .vw-option-card,
+.vw-configurator__panel .vw-colour{border-radius:8px}
+.vw-configurator__panel .vw-finish-grid .vw-option-card.is-selected,
+.vw-configurator__panel .vw-colour.is-selected{border-radius:8px}
+.vw-configurator__panel .vw-panel-footer{
+  border-top:1px solid #e2e5e8;
+  background:rgba(255,255,255,.97);
+}
+@media(max-width:600px){
+  .vw-configurator__panel{border-radius:10px}
+  .vw-configurator__panel .vw-accordion-content{padding:14px 12px 20px}
+}
