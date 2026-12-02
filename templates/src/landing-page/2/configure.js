@@ -393,10 +393,13 @@ function initializeAccordions() {
   accordions.forEach((accordion, index) => {
     accordion.open = index === 0;
     accordion.addEventListener('update', event => {
-      if (!event.detail?.open) return;
-      accordions.forEach((other, otherIndex) => {
-        if (otherIndex !== index) other.open = false;
-      });
+      const isOpen = Boolean(event.detail?.open);
+      accordion.open = isOpen;
+      if (isOpen) {
+        accordions.forEach((other, otherIndex) => {
+          if (otherIndex !== index) other.open = false;
+        });
+      }
     });
   });
 }
