@@ -1,6 +1,7 @@
 name: Porsche template build
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - chore/porsche-pds-foundation
@@ -52,6 +53,8 @@ jobs:
         run: |
           test -s dist/index.html
           test -s dist/assets/mood-porsche-gts.webp
+          test -s dist/wheels/performance/sport/index.html
+          test -s dist/wheels/performance/motorsport/index.html
 
       - name: Validate Workers configuration without deploying
         run: npx cf deploy ./dist --dry-run
