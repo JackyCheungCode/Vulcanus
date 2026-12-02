@@ -30,6 +30,9 @@ This project targets **Cloudflare Workers with Static Assets**. It is not a Page
 - `cf:preview` builds the site and uploads a Worker Preview without switching production traffic.
 - `cf:deploy` builds and publishes the static asset bundle to the production Worker.
 - The static asset directory is the Vite build output, `dist/`.
+- The account ID is pinned in `cloudflare.config.ts`; the preview workflow reads `CLOUDFLARE_API_TOKEN` from GitHub Actions secrets.
+
+To enable automatic preview uploads from CI, add a repository Actions secret named `CLOUDFLARE_API_TOKEN` with Workers deployment permissions. Without that secret, CI still installs dependencies, builds, and validates the Workers configuration, but skips uploading the preview.
 
 Preview:
 ```sh
