@@ -189,26 +189,32 @@ function reviewHtml() {
   ];
   return '<h3>CONFIGURATION SUMMARY</h3>' + values.map(([k,v]) => '<div class="vw-review-row"><span>' + k + '</span><strong>' + v + '</strong></div>').join('');
 }
-function showStep(index) {
+function showStep(index, shouldScroll = true) {
   state.step = Math.max(0, Math.min(3, index));
-  panels.forEach((panel, i) => { panel.hidden = i !== state.step; panel.classList.toggle('is-active', i === state.step); });
-  stepButtons.forEach((button, i) => { button.classList.toggle('is-active', i === state.step); button.classList.toggle('is-complete', i < state.step); });
-  $('#step-counter').textContent = 'STEP ' + String(state.step + 1).padStart(2, '0') + ' / 04';
+  panels.forEach((panel, i) => {
+    panel.hidden = false;
+    panel.classList.toggle('is-active', i === state.step);
+  });
+  stepButtons.forEach((button, i) => {
+    button.classList.toggle('is-active', i === state.step);
+    button.classList.toggle('is-complete', i < state.step);
+    button.setAttribute('aria-current', i === state.step ? 'step' : 'false');
+  });
+  $('#step-counter').textContent = 'SECTION ' + String(state.step + 1).padStart(2, '0') + ' / 04';
   $('#step-back').disabled = state.step === 0;
-  $('#step-next').innerHTML = state.step === 3 ? 'SUBMIT REQUEST <span>→</span>' : 'CONTINUE <span>→</span>';
+  $('#step-next').innerHTML = state.step === 3 ? 'SUBMIT REQUEST <span>→</span>' : 'NEXT SECTION <span>→</span>';
   if (state.step === 3) $('#review-summary').innerHTML = reviewHtml();
-  $('.vw-panel-scroll').scrollTop = 0;
+  if (shouldScroll) panels[state.step].scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 stepButtons.forEach(button => button.addEventListener('click', () => {
-  const target = Number(button.dataset.step);
-  if (target <= state.step) showStep(target);
+  showStep(Number(button.dataset.step));
 }));
 $('#step-back').addEventListener('click', () => showStep(state.step - 1));
 $('#step-next').addEventListener('click', async () => {
   if (state.step === 0) {
     syncFitmentState();
     const required = ['front-diameter','front-width','front-offset','rear-diameter','rear-width','rear-offset','pcd','centre-bore'];
-    if (required.some(id => !$('#' + id).value.trim())) { setApiStatus('Complete the required wheel dimensions before continuing.', 'error'); return; }
+    if (required.some(id => !String($('#' + id).value ?? '').trim())) { setApiStatus('Complete the required wheel dimensions before continuing.', 'error'); return; }
   }
   if (state.step < 3) { showStep(state.step + 1); return; }
   const contact = collectContact();
@@ -246,4 +252,4 @@ $('#step-next').addEventListener('click', async () => {
     $('#step-next').disabled = false;
   }
 });
-showStep(0);
+showStep(0, false);
