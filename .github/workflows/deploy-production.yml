@@ -1,0 +1,59 @@
+name: Deploy Vulcanus production
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "templates/**"
+      - ".github/workflows/deploy-production.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vulcanus-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: templates
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: templates/.nvmrc
+          cache: npm
+          cache-dependency-path: templates/package-lock.json
+
+      - name: Pin npm
+        run: npm install --global npm@11.12.1
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build production assets
+        run: npm run build
+
+      - name: Verify production documents
+        run: |
+          test -s dist/index.html
+          test -s dist/wheels/performance/sport/index.html
+          test -s dist/wheels/performance/motorsport/index.html
+
+      - name: Deploy Cloudflare Worker and assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN repository secret is required for production deployment."
+            exit 1
+          fi
+          npm run cf:deploy
