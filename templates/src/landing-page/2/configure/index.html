@@ -138,11 +138,15 @@
               </div>
               <div class="vw-consent"><p-checkbox id="contact-consent" label="I agree that Vulcanus may use my contact information to respond to this configuration request." required></p-checkbox></div>
             </p-fieldset>
+            
+          </p-accordion>
+          <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">05 · Review & Submit</p-heading>
+            <div class="vw-panel-heading"><p class="vw-kicker">REVIEW & SUBMIT</p></div>
             <section class="vw-review-card" aria-label="Configuration summary"><h3>Configuration Summary</h3><div id="review-summary"></div></section>
           </p-accordion>
           <p-inline-notification id="submit-status" heading="Submission status" description="" state="info" dismiss-button="false" hidden></p-inline-notification>
         </div>
-        <div class="vw-panel-footer"><p-button class="vw-next-button" id="step-next" type="button">SUBMIT</p-button></div>
+        <div class="vw-panel-footer"><p-button class="vw-next-button" id="step-next" type="button">CONTINUE</p-button></div>
       </section>
     </div>
   </main>
