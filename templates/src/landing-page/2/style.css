@@ -159,6 +159,37 @@ body {
   display: block;
   color: var(--p-color-contrast-medium);
 }
+.subcategory-card__facts {
+  display: grid;
+  width: 100%;
+  gap: var(--p-spacing-fluid-sm);
+  margin-top: var(--p-spacing-static-xs);
+}
+.subcategory-card__fact {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--p-spacing-static-sm);
+  min-width: 0;
+}
+.subcategory-card__fact p-icon {
+  flex: 0 0 auto;
+  margin-top: var(--p-spacing-static-2xs);
+}
+.subcategory-card__fact-copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--p-spacing-static-2xs);
+}
+.subcategory-card__fact-label {
+  color: var(--p-color-contrast-medium);
+  font-size: var(--p-typescale-2xs);
+  font-weight: var(--p-font-weight-semibold);
+  text-transform: uppercase;
+}
+.subcategory-card__fact-value {
+  color: var(--p-color-primary);
+  font-size: var(--p-typescale-sm);
+}
 .subcategory-card__actions {
   display: flex;
   flex-wrap: wrap;
