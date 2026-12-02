@@ -1,0 +1,265 @@
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+:not(:defined) {
+  visibility: hidden;
+}
+
+:root {
+  color-scheme: light;
+  --forged-ink: #101010;
+  --forged-muted: #747474;
+  --forged-paper: #f4f4f2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--forged-paper);
+  color: var(--forged-ink);
+}
+
+.forged-page {
+  overflow: clip;
+}
+
+.forged-hero {
+  position: relative;
+  display: grid;
+  min-height: clamp(580px, 88svh, 980px);
+  align-items: end;
+  color: #fff;
+  background: #171717;
+}
+
+.forged-hero::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(0deg, rgb(0 0 0 / 62%), transparent);
+  pointer-events: none;
+}
+
+.forged-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.forged-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(48px, 8vw, 112px);
+}
+
+.forged-eyebrow,
+.category-index {
+  margin: 0 0 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.forged-hero__lead {
+  margin-top: 12px;
+  color: rgb(255 255 255 / 82%);
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.forged-hero__link,
+.fitment-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 32px;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: gap 180ms ease;
+}
+
+.forged-hero__link:hover,
+.fitment-cta__link:hover {
+  gap: 28px;
+}
+
+.category-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: clamp(48px, 7vw, 96px);
+}
+
+.category-intro .category-index {
+  color: var(--forged-muted);
+}
+
+.category-intro__copy {
+  max-width: 280px;
+  color: var(--forged-muted);
+}
+
+.category-section {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+  padding-top: clamp(64px, 9vw, 128px);
+}
+
+.category-hero {
+  position: relative;
+  display: grid;
+  min-height: clamp(360px, 48vw, 660px);
+  align-items: end;
+  overflow: hidden;
+  background: #1b1b1b;
+  color: #fff;
+}
+
+.category-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(.2,.65,.3,1);
+}
+
+.category-hero:hover .category-hero__image {
+  transform: scale(1.025);
+}
+
+.category-hero::after {
+  content: "";
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(0deg, rgb(0 0 0 / 68%), transparent);
+}
+
+.category-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.category-hero__description {
+  display: block;
+  max-width: 420px;
+  margin-top: 12px;
+  color: rgb(255 255 255 / 78%);
+}
+
+.subcategory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.subcategory-grid--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.subcategory-card {
+  min-width: 0;
+  --p-link-tile-border-radius: 0;
+}
+
+.subcategory-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(.2,.65,.3,1);
+}
+
+.subcategory-card:hover img {
+  transform: scale(1.035);
+}
+
+.fitment-cta {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: clamp(80px, 12vw, 160px);
+  padding-block: clamp(48px, 7vw, 88px);
+  background: #171717;
+  color: #fff;
+}
+
+.fitment-cta__copy {
+  max-width: 620px;
+  padding-left: clamp(24px, 5vw, 72px);
+}
+
+.fitment-cta__copy p-text {
+  display: block;
+  margin-top: 14px;
+  color: rgb(255 255 255 / 72%);
+}
+
+.fitment-cta__link {
+  flex-shrink: 0;
+  margin: 0 clamp(24px, 5vw, 72px) 8px 0;
+}
+
+@media (max-width: 767px) {
+  .forged-hero {
+    min-height: min(78svh, 760px);
+  }
+
+  .category-intro {
+    display: block;
+  }
+
+  .category-intro__copy {
+    margin-top: 14px;
+  }
+
+  .category-section {
+    padding-top: 64px;
+  }
+
+  .category-hero {
+    min-height: 420px;
+  }
+
+  .subcategory-grid,
+  .subcategory-grid--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fitment-cta {
+    display: block;
+  }
+
+  .fitment-cta__copy {
+    padding-inline: 24px;
+  }
+
+  .fitment-cta__link {
+    margin: 28px 24px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .category-hero__image,
+  .subcategory-card img {
+    transition: none;
+  }
+}
