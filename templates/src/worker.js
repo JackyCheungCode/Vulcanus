@@ -121,7 +121,8 @@ async function saveManufacturingInquiry(request, env) {
           to: [env.ENQUIRY_NOTIFICATION_EMAIL],
           subject: 'New Vulcanus manufacturing enquiry',
           text: ['Name: ' + name, 'Email: ' + email, 'Company: ' + company, 'Quantity: ' + quantity,
-            'Specification: ' + specification, 'Message: ' + message, 'Source: ' + sourcePage, 'ID: ' + id].join('\\n')
+            'Specification: ' + specification, 'Message: ' + message, 'Source: ' + sourcePage, 'ID: ' + id].join('\
+')
         })
       });
       emailSent = mail.ok;
@@ -247,7 +248,12 @@ export default {
       return wheelSizeProxy(url, env);
     }
 
-    if (url.pathname === '/api/inquiries') {\n      if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);\n      return saveManufacturingInquiry(request, env);\n    }\n\n    if (url.pathname === '/api/configurations') {
+    if (url.pathname === '/api/inquiries') {
+      if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
+      return saveManufacturingInquiry(request, env);
+    }
+
+    if (url.pathname === '/api/configurations') {
       if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
       return saveConfiguration(request, env);
     }
