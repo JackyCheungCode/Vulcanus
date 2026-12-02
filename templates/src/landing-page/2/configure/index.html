@@ -51,10 +51,10 @@
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Select Your Vehicle</h3></div>
               <div class="vw-select-grid">
-                <label>Make<p-select label="Make" id="vehicle-make"><p-select-option value="">Select Make</p-select-option><p-select-option value="porsche">Porsche</p-select-option><p-select-option value="bmw">BMW</p-select-option><p-select-option value="mercedes-benz">Mercedes-Benz</p-select-option><p-select-option value="audi">Audi</p-select-option><p-select-option value="land-rover">Land Rover</p-select-option><p-select-option value="ferrari">Ferrari</p-select-option></p-select></label>
-                <label>Model<p-select label="Model" id="vehicle-model" disabled><p-select-option value="">Select Model</p-select-option></p-select></label>
-                <label>Year<p-select label="Year" id="vehicle-year" disabled><p-select-option value="">Select Year</p-select-option></p-select></label>
-                <label>Generation / Trim<p-select label="Generation / Trim" id="vehicle-trim" disabled><p-select-option value="">Select Version</p-select-option></p-select></label>
+                <p-select label="Make" id="vehicle-make"><p-select-option value="">Select Make</p-select-option><p-select-option value="porsche">Porsche</p-select-option><p-select-option value="bmw">BMW</p-select-option><p-select-option value="mercedes-benz">Mercedes-Benz</p-select-option><p-select-option value="audi">Audi</p-select-option><p-select-option value="land-rover">Land Rover</p-select-option><p-select-option value="ferrari">Ferrari</p-select-option></p-select>
+                <p-select label="Model" id="vehicle-model" disabled><p-select-option value="">Select Model</p-select-option></p-select>
+                <p-select label="Year" id="vehicle-year" disabled><p-select-option value="">Select Year</p-select-option></p-select>
+                <p-select label="Generation / Trim" id="vehicle-trim" disabled><p-select-option value="">Select Version</p-select-option></p-select>
               </div>
               <div class="vw-api-status" id="api-status" role="status"><span class="vw-status-dot"></span><span>Wheel Size vehicle data will load after vehicle selection.</span></div>
             </div>
@@ -70,7 +70,7 @@
                 </div>
               </div>
               <div class="vw-axle-block">
-                <div class="vw-axle-title"><strong>REAR AXLE</strong><span>02 / 02</span><label class="vw-switch"><p-checkbox id="same-setup" label="Same as front"></p-checkbox><span></span> Same as front</label></div>
+                <div class="vw-axle-title"><strong>REAR AXLE</strong><span>02 / 02</span><label class="vw-switch"><p-checkbox id="same-setup" label="Same as front"></p-checkbox></label></div>
                 <div class="vw-spec-grid">
                   <label>Diameter <span>IN</span><p-input-number id="rear-diameter"  min="14" max="24" step="0.5" value="21"></p-input-number></label>
                   <label>Width <span>IN</span><p-input-number id="rear-width"  min="5" max="15" step="0.5" value="11"></p-input-number></label>
@@ -81,7 +81,7 @@
               <div class="vw-spec-grid vw-spec-grid--technical">
                 <label>PCD <span>MM</span><p-input-text id="pcd"  value="5×130"></p-input-text></label>
                 <label>Centre Bore <span>MM</span><p-input-number id="centre-bore"  step="0.1" value="71.6"></p-input-number></label>
-                <label>Bolt Specification<p-input-text id="bolt-spec"  value="M14 × 1.5"></p-input-text></label>
+                <p-input-text label="Bolt Specification" id="bolt-spec"  value="M14 × 1.5"></p-input-text>
                 <label>Load Rating <span>KG / WHEEL</span><p-input-number id="load-rating"  value="700"></p-input-number></label>
               </div>
             </div>
@@ -125,7 +125,7 @@
             </div>
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>02</span><h3>Additional Requirements</h3></div>
-              <label class="vw-full-field">Special instructions<p-textarea id="order-notes" rows="4" placeholder="Tell us about your intended use, preferred delivery timing or any special requirements."></p-textarea></label>
+              <div class="vw-full-field"><p-textarea label="Special Instructions" id="order-notes" rows="4" placeholder="Tell us about your intended use, preferred delivery timing or any special requirements."></p-textarea></div>
             </div>
             <div class="vw-quote-note"><span>QUOTE ONLY</span><p>No prices are displayed at this stage. Vulcanus will review your specification and contact you with a quotation.</p></div>
           </section>
@@ -135,12 +135,12 @@
             <div class="vw-fieldset">
               <div class="vw-fieldset__title"><span>01</span><h3>Personal Information</h3></div>
               <div class="vw-select-grid">
-                <label class="vw-field--wide">Full Name<p-input-text id="contact-name"  autocomplete="name" placeholder="Your full name" required></p-input-text></label>
-                <label>Email Address<p-input-email id="contact-email"  autocomplete="email" placeholder="name@example.com" required></p-input-email></label>
+                <p-input-text label="Full Name" id="contact-name"  autocomplete="name" placeholder="Your full name" required></p-input-text>
+                <p-input-email label="Email Address" id="contact-email"  autocomplete="email" placeholder="name@example.com" required></p-input-email>
                 <label>Phone Number <span>OPTIONAL</span><p-input-tel id="contact-phone"  autocomplete="tel" placeholder="+886"></p-input-tel></label>
-                <label>Country / Region<p-select label="Country / Region" id="contact-country"><p-select-option value="">Select Country / Region</p-select-option><p-select-option>Taiwan</p-select-option><p-select-option>Hong Kong</p-select-option><p-select-option>Japan</p-select-option><p-select-option>South Korea</p-select-option><p-select-option>Singapore</p-select-option><p-select-option>United States</p-select-option><p-select-option>United Kingdom</p-select-option><p-select-option>Germany</p-select-option><p-select-option>Other</p-select-option></p-select></label>
+                <p-select label="Country / Region" id="contact-country"><p-select-option value="">Select Country / Region</p-select-option><p-select-option>Taiwan</p-select-option><p-select-option>Hong Kong</p-select-option><p-select-option>Japan</p-select-option><p-select-option>South Korea</p-select-option><p-select-option>Singapore</p-select-option><p-select-option>United States</p-select-option><p-select-option>United Kingdom</p-select-option><p-select-option>Germany</p-select-option><p-select-option>Other</p-select-option></p-select>
               </div>
-              <label class="vw-consent"><p-checkbox id="contact-consent" required></p-checkbox><span>I agree that Vulcanus may use my contact information to respond to this configuration request.</span></label>
+              <label class="vw-consent"><p-checkbox id="contact-consent" label="I agree that Vulcanus may use my contact information to respond to this configuration request." required></p-checkbox></label>
             </div>
             <div class="vw-review-card" id="review-summary"></div>
             <div class="vw-submit-status" id="submit-status" role="status" aria-live="polite"></div>
