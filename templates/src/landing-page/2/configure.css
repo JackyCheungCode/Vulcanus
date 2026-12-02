@@ -31,14 +31,9 @@
 .vw-panel-heading{padding:0 0 20px}
 .vw-panel-heading h2{margin:0;font-size:clamp(20px,2vw,26px);font-weight:400;letter-spacing:-.025em}
 .vw-panel-heading>p:last-child{margin:9px 0 0;color:var(--p-color-contrast-medium);font-size:var(--p-typescale-sm);line-height:1.6}
-.vw-fieldset{min-width:0;margin:0 0 22px;padding:20px;border:1px solid var(--p-color-contrast-lower);border-radius:var(--p-radius-lg)}
-.vw-fieldset:last-child{margin-bottom:0}
-.vw-fieldset__title{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid var(--p-color-contrast-lower)}
-.vw-fieldset__title>span:first-child{color:var(--p-color-contrast-medium);font-size:var(--p-typescale-2xs);letter-spacing:.1em}
-.vw-fieldset__title h3{margin:0;font-size:var(--p-typescale-md);font-weight:500}
-.vw-fieldset__hint{margin-left:auto;color:var(--p-color-contrast-medium);font-size:var(--p-typescale-2xs)}
+p-fieldset{display:block;min-width:0;margin:0 0 22px}
 .vw-select-grid,.vw-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.vw-select-grid p-select,.vw-select-grid p-input-text,.vw-select-grid p-input-email,.vw-select-grid p-input-tel,.vw-spec-grid p-input-number,.vw-spec-grid p-input-text,.vw-custom-colour p-input-text,.vw-full-field p-textarea,.vw-fieldset p-input-number{display:block;width:100%;min-width:0}
+.vw-select-grid p-select,.vw-select-grid p-input-text,.vw-select-grid p-input-email,.vw-select-grid p-input-tel,.vw-spec-grid p-input-number,.vw-spec-grid p-input-text,.vw-custom-colour p-input-text,.vw-full-field p-textarea,.vw-configurator__panel p-input-number{display:block;width:100%;min-width:0}
 .vw-vehicle-search-row{display:flex;align-items:center;gap:16px;margin-top:18px}
 .vw-search-hint,.vw-field-note{color:var(--p-color-contrast-medium);font-size:var(--p-typescale-xs)}
 .vw-fitment-results{margin-top:20px;padding:16px;background:var(--p-color-canvas);border:1px solid var(--p-color-contrast-lower);border-radius:var(--p-radius-lg)}
@@ -69,5 +64,5 @@
 .vw-panel-footer>span{color:var(--p-color-contrast-medium);font-size:var(--p-typescale-2xs);letter-spacing:.1em}
 .vw-panel-footer p-button{min-width:190px}
 @media(max-width:1000px){.vw-configurator__workspace{grid-template-columns:minmax(0,1fr)}.vw-configurator__visual{position:relative;top:auto}.vw-wheel-stage{min-height:360px}}
-@media(max-width:640px){.vw-configure-body{padding-bottom:88px}.vw-configurator__topline{min-height:58px;padding:0 14px;gap:8px}.vw-configurator__brand{font-size:10px}.vw-configurator__brand span{font-size:8px;margin-left:4px}.vw-configurator__ref{font-size:7px}.vw-configurator__workspace{padding:14px 12px 0;gap:20px}.vw-accordion-intro{padding:14px 14px 0;font-size:var(--p-typescale-xs)}.vw-wheel-stage{min-height:280px}.vw-wheel-stage img{width:min(76%,300px);max-height:270px}.vw-config-accordion{--p-accordion-px:14px;--p-accordion-py:16px}.vw-config-accordion [slot="summary"]{font-size:var(--p-typescale-md)}.vw-fieldset{padding:14px;margin-bottom:14px}.vw-select-grid,.vw-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vw-vehicle-search-row{align-items:flex-start;flex-direction:column;gap:10px}.vw-vehicle-search-row p-button{width:100%}.vw-results-heading{align-items:flex-start;flex-direction:column;gap:5px}.vw-panel-footer{padding:10px 12px;gap:10px}.vw-panel-footer>span{font-size:8px}.vw-panel-footer p-button{min-width:150px}}
+@media(max-width:640px){.vw-configure-body{padding-bottom:88px}.vw-configurator__topline{min-height:58px;padding:0 14px;gap:8px}.vw-configurator__brand{font-size:10px}.vw-configurator__brand span{font-size:8px;margin-left:4px}.vw-configurator__ref{font-size:7px}.vw-configurator__workspace{padding:14px 12px 0;gap:20px}.vw-accordion-intro{padding:14px 14px 0;font-size:var(--p-typescale-xs)}.vw-wheel-stage{min-height:280px}.vw-wheel-stage img{width:min(76%,300px);max-height:270px}.vw-config-accordion{--p-accordion-px:14px;--p-accordion-py:16px}.vw-config-accordion [slot="summary"]{font-size:var(--p-typescale-md)}.vw-select-grid,.vw-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vw-vehicle-search-row{align-items:flex-start;flex-direction:column;gap:10px}.vw-vehicle-search-row p-button{width:100%}.vw-results-heading{align-items:flex-start;flex-direction:column;gap:5px}.vw-panel-footer{padding:10px 12px;gap:10px}.vw-panel-footer>span{font-size:8px}.vw-panel-footer p-button{min-width:150px}}
 @media(max-width:390px){.vw-configurator__ref{display:none}.vw-configurator__topline{grid-template-columns:1fr auto}.vw-select-grid,.vw-spec-grid{grid-template-columns:minmax(0,1fr)}.vw-panel-footer p-button{min-width:132px}}
