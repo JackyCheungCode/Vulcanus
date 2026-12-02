@@ -91,8 +91,6 @@ function installForgedWheelsNavigation() {
   const drilldown = document.getElementById('nav-drilldown');
   if (!drilldown || drilldown.dataset.vulcanusNavigation === 'ready') return;
 
-  drilldown.replaceChildren();
-
   const root = document.createElement('p-drilldown-item');
   root.className = 'vw-model-navigation-grid';
   root.setAttribute('identifier', 'forged-wheels');
@@ -102,7 +100,7 @@ function installForgedWheelsNavigation() {
 
   root.append(
     makeModelNavigationTile(
-      ['ALL FORGED WHEELS', '/', vehiclePhotos.hero],
+      ['ALL FORGED WHEELS', '/', navigationPhotos.all],
       'vw-model-navigation-tile--featured'
     )
   );
@@ -112,7 +110,7 @@ function installForgedWheelsNavigation() {
     section.items.forEach(item => root.append(makeModelNavigationTile(item)));
   });
 
-  drilldown.append(root);
+  drilldown.replaceChildren(root);
   drilldown.dataset.vulcanusNavigation = 'ready';
 }
 
