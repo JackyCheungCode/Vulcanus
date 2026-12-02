@@ -16,6 +16,18 @@
     </div>
 
 
+    <section class="vw-configure-banner" aria-label="Vulcanus forged wheels">
+      <video id="configure-banner-video" autoplay muted loop playsinline preload="metadata" poster="/assets/mood-porsche-gts.webp" aria-hidden="true">
+        <source src="https://videos.pexels.com/video-files/8630303/8630303-hd_1920_1080_25fps.mp4" type="video/mp4">
+      </video>
+      <img id="configure-banner-fallback" src="/assets/mood-porsche-gts.webp" alt="" hidden>
+      <div class="vw-configure-banner__overlay"></div>
+      <div class="vw-configure-banner__content">
+        <p class="vw-kicker">VULCANUS / FORGED WHEELS</p>
+        <h1>Configure Your Wheels</h1>
+        <p>Precision in every detail.</p>
+      </div>
+    </section>
     <div class="vw-configurator__workspace">
       <section class="vw-configurator__visual" aria-label="Wheel preview">
         <div class="vw-configurator__visual-head">
@@ -40,7 +52,7 @@
       <section class="vw-configurator__panel">
         <div class="vw-panel-scroll">
           <p-accordion class="vw-config-accordion" open><p-heading slot="summary" tag="h2" size="small" weight="bold">01 · Vehicle & Fitment</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">VEHICLE & FITMENT</p></div>
+            
             <p-fieldset label="Select Your Vehicle">
               
               <div class="vw-select-grid">
@@ -52,11 +64,12 @@
               <div class="vw-vehicle-search-row"><p-button id="vehicle-search" type="button" disabled>SEARCH WHEEL SIZES <span>→</span></p-button></div>
               <p-inline-notification id="api-status" heading="Vehicle fitment" description="Choose your vehicle, then search available wheel specifications." state="info" dismiss-button="false"></p-inline-notification>
               <div class="vw-fitment-results" id="fitment-results" aria-label="Available wheel specifications" hidden>
-                <div class="vw-results-heading"><strong>AVAILABLE WHEEL SIZES</strong></div>
-                <p-scroller class="vw-fitment-scroller" scrollbar><p-radio-group id="fitment-options" label="Available wheel specifications" direction="row" hide-label></p-radio-group></p-scroller>
+                <div class="vw-results-heading"><strong>AVAILABLE WHEEL SIZES</strong><span>Swipe horizontally to compare</span></div>
+                <div class="vw-fitment-track" id="fitment-options" role="listbox" aria-label="Available wheel specifications"></div>
+                <p-button id="manual-fitment" type="button" variant="secondary" hidden>ENTER DIMENSIONS MANUALLY</p-button>
               </div>
             </p-fieldset>
-            <p-fieldset label="Wheel Dimensions">
+            <p-fieldset id="wheel-dimensions-fieldset" label="Wheel Dimensions" hidden>
               
               <div class="vw-axle-block">
                 <div class="vw-axle-title"><strong>FRONT AXLE</strong></div>
@@ -87,7 +100,7 @@
           </p-accordion>
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">02 · Finish & Colour</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">FINISH & COLOUR</p></div>
+            
             <p-fieldset label="Surface Treatment">
               
               <p-radio-group id="finish-process" class="vw-finish-options" label="Select a surface treatment" hide-label direction="row" value="Painted">
@@ -116,7 +129,7 @@
           </p-accordion>
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">03 · Order</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">ORDER</p></div>
+            
             <p-fieldset label="Order Quantity">
               
               <p-input-number id="quantity-value" label="Quantity (Wheels)" min="4" max="999" step="1" value="4" required></p-input-number>
@@ -130,7 +143,7 @@
           </p-accordion>
 
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">04 · Your Details</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">YOUR DETAILS</p></div>
+            
             <p-fieldset label="Personal Information">
               
               <div class="vw-select-grid">
@@ -144,7 +157,7 @@
             
           </p-accordion>
           <p-accordion class="vw-config-accordion"><p-heading slot="summary" tag="h2" size="small" weight="bold">05 · Review & Submit</p-heading>
-            <div class="vw-panel-heading"><p class="vw-kicker">REVIEW & SUBMIT</p></div>
+            
             <section class="vw-review-card" aria-label="Configuration summary"><h3>Configuration Summary</h3><div id="review-summary"></div></section>
           </p-accordion>
           <p-inline-notification id="submit-status" heading="Submission status" description="" state="info" dismiss-button="false" hidden></p-inline-notification>
