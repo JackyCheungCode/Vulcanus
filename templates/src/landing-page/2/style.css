@@ -33,6 +33,14 @@ body {
   background: linear-gradient(0deg, rgb(0 0 0 / 62%), transparent);
   pointer-events: none;
 }
+.forged-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .forged-hero__image {
   position: absolute;
   inset: 0;
