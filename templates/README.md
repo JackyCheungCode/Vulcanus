@@ -12,22 +12,41 @@ Standalone Vite project containing the Porsche Design System v4 Landing Page sou
 ## Requirements
 Node.js >= 22.23.4 and npm.
 
-## Run
+## Run locally
 ```sh
 npm install
 npm run dev
 npm run build
 npm run preview
 ```
-Build output: `dist/`.
+
+Build output: `dist/`. The Vite entry is emitted as `dist/index.html` so the landing page is served from the Worker root URL.
+
+## Cloudflare Workers
+This project targets **Cloudflare Workers with Static Assets**. It is not a Pages project.
+
+- `cloudflare.config.ts` names the existing Worker `vulcanus`.
+- `cf:preview` builds the site and uploads a preview without switching production traffic.
+- `cf:deploy` builds and publishes the static asset bundle to the production Worker. Run this only after reviewing the preview.
+- The static asset directory is the Vite build output, `dist/`.
+
+Commands:
+```sh
+npm install
+npm run cf:preview
+# After preview verification and explicit production release approval:
+npm run cf:deploy
+```
+
+The deployment uses the Cloudflare CLI (`cf`), not Wrangler or Cloudflare Pages. The `cf` CLI is pinned as a project dev dependency.
 
 ## Media status
 The poster and all eight referenced WebP images are included in `public/assets/`.
-The two original hero video files are not yet in this repository because the GitHub binary transfer for the multi-megabyte video files failed:
+The two original hero video files are intentionally skipped for now:
 - MP4: https://raw.githubusercontent.com/porsche-design-system/examples/v4/templates/public/assets/mood-porsche-gts.mp4
 - WebM: https://raw.githubusercontent.com/porsche-design-system/examples/v4/templates/public/assets/mood-porsche-gts.webm
 
-Place those two files in `public/assets/` with the exact filenames above to restore the hero video. The poster fallback is already included.
+Place those two files in `public/assets/` with the exact filenames above to restore hero video playback. Until then, the existing WebP poster remains the visual fallback.
 
 ## Build configuration
 `vite.config.js` is a standalone single-page adaptation of the upstream template workspace configuration. It injects the Porsche Design System component chunks, fonts, icons and loader, and uses Tailwind CSS 4 with Lightning CSS.
