@@ -15,31 +15,36 @@ Standalone Vite project containing the Porsche Design System v4 Landing Page sou
 
 ## Run locally
 ```sh
-npm install
+npm ci
 npm run dev
 npm run build
 npm run preview
 ```
 
-Build output: `dist/`. The Vite entry is emitted as `dist/index.html` so the landing page is served from the Worker root URL.
+Build output: `dist/`. The Vite root is the original landing-page directory, so the generated entry is `dist/index.html` and is served from the Worker root URL. The CI workflow generates and commits `package-lock.json` after a successful build.
 
 ## Cloudflare Workers
 This project targets **Cloudflare Workers with Static Assets**. It is not a Pages project.
 
 - `cloudflare.config.ts` names the existing Worker `vulcanus`.
-- `cf:preview` builds the site and uploads a preview without switching production traffic.
-- `cf:deploy` builds and publishes the static asset bundle to the production Worker. Run this only after reviewing the preview.
+- `cf:preview` builds the site and uploads a Worker Preview without switching production traffic.
+- `cf:deploy` builds and publishes the static asset bundle to the production Worker.
 - The static asset directory is the Vite build output, `dist/`.
 
-Commands:
+Preview:
 ```sh
-npm install
+npm ci
 npm run cf:preview
-# After preview verification and explicit production release approval:
+```
+
+Production (only after preview verification and explicit release approval):
+```sh
 npm run cf:deploy
 ```
 
-The deployment uses the Cloudflare CLI (`cf`), not Wrangler or Cloudflare Pages. The `cf` CLI is pinned as a project dev dependency.
+The production command uses `cf deploy ./dist --force` because the currently deployed `vulcanus` bootstrap Worker was originally uploaded through the Cloudflare API. `--force` allows the intended transition to the assets-only Worker and may overwrite conflicting remote Worker configuration. Review the target and preview before running it.
+
+The deployment uses the Cloudflare CLI (`cf`), not Wrangler or Cloudflare Pages.
 
 ## Media status
 The poster and all eight referenced WebP images are included in `public/assets/`.
