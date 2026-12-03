@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "cf:preview": "npm run build && cf previews deploy ./dist --preview-name porsche-pds-preview",
+    "cf:preview": "cf previews deploy --preview-name porsche-pds-preview",
     "cf:deploy": "npm run build && npx --yes wrangler@4 deploy --config wrangler.jsonc"
   },
   "dependencies": {
