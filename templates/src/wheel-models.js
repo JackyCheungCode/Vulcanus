@@ -43,9 +43,7 @@ async function readModelEntries(bucket) {
         design: String(metadata.design || '').slice(0, 80),
         specs: metadata.specs && typeof metadata.specs === 'object' ? metadata.specs : {},
         previewUrl: '/api/wheel-models/' + encodeURIComponent(folder) + '/preview',
-        modelUrl: '/api/wheel-models/' + encodeURIComponent(folder) + '/model',
-        modelKey: PREFIX + folder + '/' + modelFile,
-        previewKey: PREFIX + folder + '/' + previewFile
+        modelUrl: '/api/wheel-models/' + encodeURIComponent(folder) + '/model'
       });
     } catch {
       // Ignore malformed metadata and keep the rest of the catalogue available.
