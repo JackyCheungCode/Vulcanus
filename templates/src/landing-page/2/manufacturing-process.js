@@ -3,11 +3,8 @@ import './forged-navigation.js';
 import './manufacturing-process.css';
 import { manufacturingSteps, processFaq } from './manufacturing-process-data.js';
 
-const track = document.querySelector('#mp-timeline');
-const overview = document.querySelector('#mp-overview');
-const progress = document.querySelector('#mp-progress-fill');
-const progressBar = document.querySelector('.mp-progress');
-const stepCount = document.querySelector('#mp-step-count');
+const tabs = document.querySelector('#mp-tabs');
+const panel = document.querySelector('#mp-stage-panel');
 let active = 0;
 const viewedAt = new Map();
 const emit = (name, detail = {}) => {
@@ -15,101 +12,87 @@ const emit = (name, detail = {}) => {
   window.dataLayer.push({ event: name, ...detail });
 };
 
-function render() {
-  track.innerHTML = manufacturingSteps.map((s, i) =>
-    '<article class="mp-step-card" data-step="' + i + '" id="step-' + s.id + '" aria-label="Step ' + s.no + ': ' + s.title + '">' +
-      '<div class="mp-step-card__top"><span>' + s.no + '</span><span>PROCESS / 09</span></div>' +
-      '<div class="mp-step-card__media"><img src="' + s.media.src + '" alt="' + s.media.alt + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
-      '</div>' +
-      '<div class="mp-step-card__body"><h3>' + s.title + '</h3><p>' + s.desc + '</p>' +
-      '<p-tag variant="secondary">' + s.paramTag + '</p-tag><p-tag variant="info">' + s.qcTag + '</p-tag></div></article>'
-  ).join('');
-
-  overview.innerHTML = manufacturingSteps.map((s, i) =>
-    '<p-link-pure href="#step-' + s.id + '" data-overview-step="' + i + '" class="mp-overview__item" aria-label="Go to step ' + s.no + ': ' + s.title + '">' +
-    '<span>' + s.no + '</span><small>' + s.title + '</small></p-link-pure>'
-  ).join('');
-
-  document.querySelector('#mp-faq').innerHTML = processFaq.map((f, i) =>
-    '<p-accordion background="surface"><span slot="heading"><span class="mp-faq__number">0' + (i + 1) + '</span>' + f[0] + '</span><p-text>' + f[1] + '</p-text></p-accordion>'
-  ).join('');
-
-  document.querySelectorAll('#mp-faq p-accordion').forEach(accordion => {
-    accordion.addEventListener('update', event => { event.target.open = event.detail.open; });
-  });
-
-  const gallery = [manufacturingSteps[2], manufacturingSteps[4], manufacturingSteps[3], manufacturingSteps[5], manufacturingSteps[6], manufacturingSteps[8]];
-  document.querySelector('.mp-media__gallery').innerHTML = gallery.map((s, i) =>
-    '<figure class="mp-gallery-item"><img src="' + s.media.src + '" alt="' + s.media.alt + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
-    '<figcaption><span>0' + (i + 1) + ' / ' + s.title + '</span></figcaption></figure>'
+function renderTabs() {
+  tabs.innerHTML = manufacturingSteps.map((step, index) =>
+    '<button class="mp-tab' + (index === active ? ' is-active' : '') + '" id="mp-tab-' + index + '" type="button" role="tab" aria-controls="mp-stage-panel" aria-selected="' + (index === active) + '" tabindex="' + (index === active ? '0' : '-1') + '" data-stage="' + index + '">' +
+      '<span class="mp-tab__number">' + step.no + '</span><span class="mp-tab__label">' + step.title + '</span></button>'
   ).join('');
 }
 
-function setActive(index) {
+function renderStage() {
+  const step = manufacturingSteps[active];
+  panel.setAttribute('aria-labelledby', 'mp-tab-' + active);
+  panel.innerHTML =
+    '<div class="mp-stage-panel__media"><img src="' + step.media.src + '" alt="' + step.media.alt + '" fetchpriority="high" decoding="async"></div>' +
+    '<div class="mp-stage-panel__copy"><p class="mp-eyebrow">PROCESS / ' + step.no + ' — 09</p>' +
+    '<h3>' + step.title + '</h3><p class="mp-stage-panel__description">' + step.desc + '</p>' +
+    '<div class="mp-stage-panel__facts"><div><span>KEY PARAMETER</span><strong>' + step.paramTag + '</strong></div>' +
+    '<div><span>QUALITY CONTROL</span><strong>' + step.qcTag + '</strong></div></div>' +
+    '<div class="mp-stage-panel__controls"><span>' + step.no + ' / 09</span><div class="mp-stage-panel__progress" role="progressbar" aria-label="Selected manufacturing stage" aria-valuemin="1" aria-valuemax="9" aria-valuenow="' + (active + 1) + '"><span style="width:' + ((active + 1) / manufacturingSteps.length * 100) + '%"></span></div>' +
+    '<button type="button" class="mp-stage-arrow" data-direction="-1" ' + (active === 0 ? 'disabled' : '') + ' aria-label="Previous stage">←</button>' +
+    '<button type="button" class="mp-stage-arrow" data-direction="1" ' + (active === manufacturingSteps.length - 1 ? 'disabled' : '') + ' aria-label="Next stage">→</button></div></div>';
+}
+
+function setActive(index, moveFocus = false) {
   active = Math.max(0, Math.min(manufacturingSteps.length - 1, index));
-  [...track.children].forEach((card, i) => {
-    card.classList.toggle('is-active', i === active);
-    card.classList.toggle('is-dimmed', i !== active);
+  [...tabs.children].forEach((tab, i) => {
+    const selected = i === active;
+    tab.classList.toggle('is-active', selected);
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected) tab.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
   });
-  [...overview.children].forEach((item, i) => {
-    item.classList.toggle('is-active', i === active);
-    if (i === active) item.setAttribute('aria-current', 'step');
-    else item.removeAttribute('aria-current');
-  });
-  progress.style.width = ((active + 1) / manufacturingSteps.length * 100) + '%';
-  progressBar.setAttribute('aria-valuenow', String(active + 1));
-  stepCount.textContent = manufacturingSteps[active].no + ' / 09';
+  renderStage();
+  if (moveFocus) tabs.children[active]?.focus();
   if (!viewedAt.has(active)) {
     viewedAt.set(active, performance.now());
     emit('manufacturing_step_view', { step: active + 1, title: manufacturingSteps[active].title });
   }
 }
 
-function goTo(index) {
-  const card = track.children[index];
-  if (!card) return;
-  card.scrollIntoView({
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    block: 'nearest',
-    inline: 'start'
-  });
-  setActive(index);
-}
-
-render();
+renderTabs();
 setActive(0);
-overview.addEventListener('click', event => {
-  const item = event.target.closest('[data-overview-step]');
-  if (!item) return;
-  event.preventDefault();
-  goTo(Number(item.dataset.overviewStep));
+
+tabs.addEventListener('click', event => {
+  const tab = event.target.closest('[data-stage]');
+  if (tab) setActive(Number(tab.dataset.stage));
 });
-document.querySelector('#mp-prev').addEventListener('click', () => goTo(active - 1));
-document.querySelector('#mp-next').addEventListener('click', () => goTo(active + 1));
-track.addEventListener('keydown', event => {
-  if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); }
-  if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); }
+tabs.addEventListener('keydown', event => {
+  let next = active;
+  if (event.key === 'ArrowRight') next = (active + 1) % manufacturingSteps.length;
+  else if (event.key === 'ArrowLeft') next = (active - 1 + manufacturingSteps.length) % manufacturingSteps.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = manufacturingSteps.length - 1;
+  else return;
+  event.preventDefault();
+  setActive(next, true);
+});
+panel.addEventListener('click', event => {
+  const arrow = event.target.closest('[data-direction]');
+  if (arrow && !arrow.disabled) setActive(active + Number(arrow.dataset.direction));
 });
 
-let scrollTimer;
-track.addEventListener('scroll', () => {
-  clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(() => {
-    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
-    let nearest = 0, distance = Infinity;
-    [...track.children].forEach((card, i) => {
-      const rect = card.getBoundingClientRect();
-      const nextDistance = Math.abs(rect.left + rect.width / 2 - center);
-      if (nextDistance < distance) { distance = nextDistance; nearest = i; }
-    });
-    if (nearest !== active) {
-      const previous = active;
-      const elapsed = Math.round(performance.now() - (viewedAt.get(previous) || performance.now()));
-      emit('manufacturing_step_dwell', { step: previous + 1, duration_ms: elapsed });
-      setActive(nearest);
-    }
-  }, 90);
-}, { passive: true });
+document.querySelector('#mp-faq').innerHTML = processFaq.map((item, index) =>
+  '<p-accordion background="surface"><span slot="heading"><span class="mp-faq__number">0' + (index + 1) + '</span>' + item[0] + '</span><p-text>' + item[1] + '</p-text></p-accordion>'
+).join('');
+document.querySelectorAll('#mp-faq p-accordion').forEach(accordion => {
+  accordion.addEventListener('update', event => { event.target.open = event.detail.open; });
+});
+
+const gallery = [manufacturingSteps[2], manufacturingSteps[4], manufacturingSteps[3], manufacturingSteps[5], manufacturingSteps[6], manufacturingSteps[8]];
+document.querySelector('.mp-media__gallery').innerHTML = gallery.map((step, index) =>
+  '<figure class="mp-gallery-item"><img src="' + step.media.src + '" alt="' + step.media.alt + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+  '<figcaption><span>0' + (index + 1) + ' / ' + step.title + '</span></figcaption></figure>'
+).join('');
+
+// A video element is present in the hero. Attach a source only when a first-party
+// Vulcanus video asset is configured; otherwise the poster remains the safe fallback.
+const heroVideo = document.querySelector('.mp-hero__video');
+const heroVideoSource = heroVideo?.dataset.src;
+if (heroVideo && heroVideoSource) {
+  heroVideo.src = heroVideoSource;
+  heroVideo.play().catch(() => {});
+}
 
 const form = document.querySelector('#mp-inquiry-form');
 form.addEventListener('submit', async event => {
