@@ -86,6 +86,11 @@
         <div class="vw-studio__tool-list">
           <p-button id="toggle-cap" type="button" variant="tertiary" icon="minus">Remove centre cap</p-button>
           <p-button id="restore-cap" type="button" variant="tertiary" icon="plus">Restore centre cap</p-button>
+          <p-button id="replace-cap" type="button" variant="tertiary" icon="upload">Replace centre cap model</p-button>
+          <input id="cap-file" type="file" accept=".glb,.gltf,.obj,.fbx,.stl" hidden>
+          <p-button id="upload-cap-logo" type="button" variant="tertiary" icon="image">Upload centre cap logo</p-button>
+          <input id="cap-logo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <p-button id="clear-cap-logo" type="button" variant="tertiary">Clear logo</p-button>
           <p-button id="export-glb" type="button" variant="secondary" icon="download">Export GLB</p-button>
         </div>
         <p-inline-notification id="studio-notice" state="info" heading="Model preview" description="The included wheel is a procedural demonstration model. Import a production mesh to edit its geometry and materials."></p-inline-notification>
