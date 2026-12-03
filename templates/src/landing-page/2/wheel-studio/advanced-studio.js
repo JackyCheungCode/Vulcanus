@@ -227,6 +227,19 @@ function initAdvancedStudio({ replaceModel, notify, getState }) {
     e.target.value = '';
   });
   $('ws-check-fitment').addEventListener('click', fitmentCheck);
+  $('ws-apply-material').addEventListener('click', () => {
+    const presets = {
+      forgedSilver: { color: '#c5c9cc', roughness: .22, metalness: .96, label: 'Forged Silver' },
+      satinBlack: { color: '#17191c', roughness: .62, metalness: .42, label: 'Satin Black' },
+      polished: { color: '#e0e3e5', roughness: .08, metalness: 1, label: 'Polished Aluminium' },
+      brushedTitanium: { color: '#858d95', roughness: .3, metalness: .92, label: 'Brushed Titanium' },
+      ceramicWhite: { color: '#e7e7e3', roughness: .24, metalness: .18, label: 'Ceramic White' },
+      bronze: { color: '#98704b', roughness: .3, metalness: .86, label: 'Satin Bronze' },
+    };
+    const preset = presets[$('ws-material-preset').value];
+    if (preset) window.dispatchEvent(new CustomEvent('vulcanus:material-preset', { detail: preset }));
+  });
+  $('ws-render-apply').addEventListener('click', () => window.dispatchEvent(new CustomEvent('vulcanus:render-settings', { detail: { exposure: clamp($('ws-render-exposure').value, .5, 2), quality: $('ws-render-quality').value } })));
   $('ws-import-project-button').addEventListener('click', () => $('ws-import-project').click());
   $('ws-engineering-toggle').addEventListener('change', e => {
     $('ws-engineering-overlay').hidden = !e.target.checked;
