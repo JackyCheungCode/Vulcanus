@@ -50,7 +50,7 @@
 <body>
 <main class="manufacturing-page">
   <section class="mp-hero" aria-labelledby="mp-title">
-    <img class="mp-hero__image" src="https://hips.hearstapps.com/hmg-prod/images/screen-shot-2023-08-02-at-12-22-40-pm-64ca83f265afa.png?crop=0.9801587301587301xw%3A1xh%3Bcenter%2Ctop&resize=1600%3A%2A" alt="" fetchpriority="high">
+    <video class="mp-hero__video" poster="https://hips.hearstapps.com/hmg-prod/images/screen-shot-2023-08-02-at-12-22-40-pm-64ca83f265afa.png?crop=0.9801587301587301xw%3A1xh%3Bcenter%2Ctop&resize=1600%3A%2A" muted playsinline loop preload="none" aria-hidden="true"></video>
     <div class="mp-hero__veil"></div>
     <div class="mp-hero__content">
       <p class="mp-eyebrow">VULCANUS / ENGINEERING &amp; PROCESS</p>
@@ -62,12 +62,12 @@
     <span class="mp-hero__index">V / 01 — MANUFACTURING</span>
   </section>
 
-  <section class="mp-overview" aria-label="Nine manufacturing stages"><div class="mp-overview__inner" id="mp-overview"></div></section>
+  
 
-  <section class="mp-timeline mp-section-dark" id="process">
-    <div class="mp-section-head"><div><p class="mp-eyebrow">FROM BILLET TO FINISH</p><h2>Nine Steps.<br>One Forged Standard.</h2></div><p>Controlled process stages, documented parameters and inspection points throughout production.</p></div>
-    <div class="mp-timeline__toolbar"><span id="mp-step-count">01 / 09</span><div class="mp-progress" role="progressbar" aria-label="Manufacturing process progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><span id="mp-progress-fill"></span></div><div class="mp-arrows"><p-button-pure type="button" id="mp-prev" icon="arrow-left" hide-label="true" color="contrast-higher" aria="{'aria-label': 'Previous manufacturing step'}">Previous step</p-button-pure><p-button-pure type="button" id="mp-next" icon="arrow-right" hide-label="true" color="contrast-higher" aria="{'aria-label': 'Next manufacturing step'}">Next step</p-button-pure></div></div>
-    <div class="mp-timeline__track" id="mp-timeline" tabindex="0" aria-label="Manufacturing steps. Use left and right arrow keys."></div>
+  <section class="mp-process-tabs mp-section-light" id="process" aria-labelledby="mp-process-title">
+    <div class="mp-section-head mp-section-head--light"><div><p class="mp-eyebrow">FROM BILLET TO FINISH</p><h2 id="mp-process-title">Nine Stages.<br>One Forged Standard.</h2></div><p>Select a manufacturing stage to explore its process, key parameters and inspection points.</p></div>
+    <div class="mp-tabs" role="tablist" aria-label="Manufacturing stages" id="mp-tabs"></div>
+    <div class="mp-stage-panel" id="mp-stage-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
   </section>
 
   <section class="mp-grain mp-section-light">
