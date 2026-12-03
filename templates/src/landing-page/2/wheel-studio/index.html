@@ -177,6 +177,25 @@
           </div>
           <div id="ws-engineering-overlay" class="ws-engineering-overlay" hidden>18 × 8.5J · ET35 · 5×114.3 · 73.1 CB</div>
         </div>
+
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Material library & viewport rendering</p-heading>
+          <p-text size="xs" color="contrast-medium">Curated PBR starting points. Final appearance depends on source UVs, texture maps and lighting.</p-text>
+          <p-select id="ws-material-preset" label="Material preset" value="forgedSilver">
+            <p-select-option value="forgedSilver">Forged Silver</p-select-option>
+            <p-select-option value="satinBlack">Satin Black</p-select-option>
+            <p-select-option value="polished">Polished Aluminium</p-select-option>
+            <p-select-option value="brushedTitanium">Brushed Titanium</p-select-option>
+            <p-select-option value="ceramicWhite">Ceramic White</p-select-option>
+            <p-select-option value="bronze">Satin Bronze</p-select-option>
+          </p-select>
+          <p-button id="ws-apply-material" type="button" variant="secondary">Apply material preset</p-button>
+          <div class="ws-fields ws-render-fields">
+            <p-input-number id="ws-render-exposure" label="Render exposure" min="0.5" max="2" step="0.05" value="1.15"></p-input-number>
+            <p-select id="ws-render-quality" label="Viewport quality" value="high"><p-select-option value="high">High · 2× DPR</p-select-option><p-select-option value="standard">Standard · 1× DPR</p-select-option></p-select>
+          </div>
+          <p-button id="ws-render-apply" type="button" variant="tertiary">Apply viewport settings</p-button>
+        </div>
       </div>
     </section>
   </main>
