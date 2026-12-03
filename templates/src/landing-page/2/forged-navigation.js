@@ -132,6 +132,9 @@ function installForgedWheelsNavigation() {
     section.items.forEach(item => root.append(makeModelNavigationTile(item)));
   });
 
+  root.append(makeSectionHeading('Digital Workshop'));
+  root.append(makeModelNavigationTile(['3D Wheel Studio', '/wheel-studio/', '/assets/wheel-split-spoke.svg', ['Live 3D Preview', 'Material Editing', 'GLB Export']]));
+
   const about = document.createElement('p-drilldown-item');
   about.setAttribute('identifier', 'about-vulcanus');
   about.setAttribute('label', 'About');
