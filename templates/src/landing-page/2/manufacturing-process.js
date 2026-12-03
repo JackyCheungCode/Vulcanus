@@ -20,7 +20,7 @@ function render() {
     '<article class="mp-step-card" data-step="' + i + '" id="step-' + s.id + '" aria-label="Step ' + s.no + ': ' + s.title + '">' +
       '<div class="mp-step-card__top"><span>' + s.no + '</span><span>PROCESS / 09</span></div>' +
       '<div class="mp-step-card__media"><img src="' + s.media.src + '" alt="' + s.media.alt + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
-      '<span class="mp-step-card__media-label">INDUSTRY REFERENCE / ' + s.no + '</span></div>' +
+      '</div>' +
       '<div class="mp-step-card__body"><h3>' + s.title + '</h3><p>' + s.desc + '</p>' +
       '<p-tag variant="secondary">' + s.paramTag + '</p-tag><p-tag variant="info">' + s.qcTag + '</p-tag>' +</div></article>'
   ).join('');
