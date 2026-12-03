@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vulcanus 3D Wheel Studio — inspect, customize and export forged wheel models.">
+  <meta name="theme-color" content="#eeeff2">
+  <title>3D Wheel Studio | Vulcanus</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+  </script>
+</head>
+<body class="vw-studio-body">
+  <main class="vw-studio">
+    <section class="vw-studio__intro col-wide">
+      <div>
+        <p class="vw-studio__eyebrow">VULCANUS / DIGITAL WORKSHOP</p>
+        <p-heading tag="h1" size="2xl">3D WHEEL STUDIO</p-heading>
+        <p-text class="vw-studio__lead">Inspect. Configure. Refine.</p-text>
+      </div>
+      <p-tag color="background">BETA · MODEL WORKSPACE</p-tag>
+    </section>
+
+    <section class="vw-studio__workspace" aria-label="3D wheel editing workspace">
+      <aside class="vw-studio__sidebar vw-studio__sidebar--left" aria-label="Model and parts">
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">MODEL</p-heading><p-tag id="model-status" color="background">DEMO MODEL</p-tag></div>
+        <div class="vw-studio__model-card">
+          <div class="vw-studio__model-mark" aria-hidden="true">V</div>
+          <div><strong id="model-name">Split 5-Spoke</strong><p-text size="xs" color="contrast-medium" id="model-meta">Procedural preview · editable</p-text></div>
+        </div>
+        <p-button id="upload-model" type="button" variant="secondary" icon="upload" class="vw-studio__full-button">Import 3D Model</p-button>
+        <input id="model-file" type="file" accept=".glb,.gltf,.obj,.fbx,.stl" hidden>
+        <p-text size="xs" color="contrast-medium" class="vw-studio__hint">GLB, GLTF, OBJ, FBX and STL. GLB is recommended.</p-text>
+        <div class="vw-studio__divider"></div>
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">COMPONENTS</p-heading><p-button-pure id="show-all-parts" type="button" icon="eye">Show all</p-button-pure></div>
+        <div class="vw-studio__parts" id="parts-list">
+          <label class="vw-studio__part"><input type="checkbox" data-part="Face" checked><span>Wheel face</span><small>01</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Barrel" checked><span>Barrel</span><small>02</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Lip" checked><span>Outer lip</span><small>03</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Bolts" checked><span>Hardware</span><small>04</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Cap" checked><span>Centre cap</span><small>05</small></label>
+        </div>
+        <p-text size="xs" color="contrast-medium" class="vw-studio__hint">Imported models are listed by mesh name when the file contains separate objects.</p-text>
+      </aside>
+
+      <section class="vw-studio__viewport-panel" aria-label="3D viewport">
+        <div class="vw-studio__viewport-top">
+          <div><p class="vw-studio__eyebrow">LIVE VIEWPORT</p><strong id="viewport-label">SPLIT 5-SPOKE / FRONT</strong></div>
+          <div class="vw-studio__view-actions">
+            <p-button-pure id="view-front" type="button" icon="view-front" hide-label="true" title="Front view">Front</p-button-pure>
+            <p-button-pure id="view-side" type="button" icon="view-side" hide-label="true" title="Side view">Side</p-button-pure>
+            <p-button-pure id="view-reset" type="button" icon="reset" hide-label="true" title="Reset view">Reset</p-button-pure>
+            <p-button-pure id="view-fullscreen" type="button" icon="fullscreen" hide-label="true" title="Fullscreen">Fullscreen</p-button-pure>
+          </div>
+        </div>
+        <div class="vw-studio__canvas-wrap" id="viewport">
+          <canvas id="wheel-canvas" aria-label="Interactive 3D wheel preview"></canvas>
+          <div class="vw-studio__canvas-overlay"><span><i></i> REAL-TIME 3D</span><span>DRAG TO ORBIT · SCROLL TO ZOOM</span></div>
+          <div class="vw-studio__loading" id="viewport-loading">Preparing 3D workspace…</div>
+        </div>
+        <div class="vw-studio__viewport-foot">
+          <span id="mesh-count">05 COMPONENTS</span><span>WEBGL VIEWPORT</span><span id="render-state">READY</span>
+        </div>
+      </section>
+
+      <aside class="vw-studio__sidebar vw-studio__sidebar--right" aria-label="Appearance and material controls">
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">APPEARANCE</p-heading><p-tag color="background">PBR</p-tag></div>
+        <p-fieldset label="Base colour">
+          <p-radio-group id="wheel-colour" label="Wheel colour" hide-label direction="row" value="graphite">
+            <p-radio-group-option value="graphite" label="Graphite"><span class="vw-studio__swatch" style="--swatch:#34383d"></span></p-radio-group-option>
+            <p-radio-group-option value="black" label="Satin black"><span class="vw-studio__swatch" style="--swatch:#101113"></span></p-radio-group-option>
+            <p-radio-group-option value="silver" label="Silver"><span class="vw-studio__swatch" style="--swatch:#c3c7ca"></span></p-radio-group-option>
+            <p-radio-group-option value="bronze" label="Bronze"><span class="vw-studio__swatch" style="--swatch:#98704b"></span></p-radio-group-option>
+            <p-radio-group-option value="gold" label="Gold"><span class="vw-studio__swatch" style="--swatch:#b99a50"></span></p-radio-group-option>
+          </p-radio-group>
+        </p-fieldset>
+        <p-fieldset label="Surface finish">
+          <p-select id="surface-finish" label="Surface finish" value="satin"><p-select-option value="satin">Satin</p-select-option><p-select-option value="gloss">Gloss</p-select-option><p-select-option value="matte">Matte</p-select-option><p-select-option value="brushed">Brushed metal</p-select-option><p-select-option value="polished">Polished</p-select-option></p-select>
+        </p-fieldset>
+        <p-fieldset label="Component finish">
+          <p-select id="active-component" label="Apply finish to" value="Face"><p-select-option value="Face">Wheel face</p-select-option><p-select-option value="Barrel">Barrel</p-select-option><p-select-option value="Lip">Outer lip</p-select-option><p-select-option value="Bolts">Hardware</p-select-option><p-select-option value="Cap">Centre cap</p-select-option></p-select>
+        </p-fieldset>
+        <div class="vw-studio__divider"></div>
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">MODEL TOOLS</p-heading></div>
+        <div class="vw-studio__tool-list">
+          <p-button id="toggle-cap" type="button" variant="tertiary" icon="circle-minus">Remove centre cap</p-button>
+          <p-button id="restore-cap" type="button" variant="tertiary" icon="circle-plus">Restore centre cap</p-button>
+          <p-button id="export-glb" type="button" variant="secondary" icon="download">Export GLB</p-button>
+        </div>
+        <p-inline-notification id="studio-notice" state="info" heading="Model preview" description="The included wheel is a procedural demonstration model. Import a production mesh to edit its geometry and materials." />
+        <p-text size="xs" color="contrast-medium" class="vw-studio__hint">Colour and finish are visual previews only. Final appearance depends on the source model's mesh and material structure.</p-text>
+      </aside>
+    </section>
+    <section class="vw-studio__bottom col-wide">
+      <div><p class="vw-studio__eyebrow">WORKSPACE STATUS</p><p-text id="studio-summary">Split 5-Spoke · Graphite · Satin finish</p-text></div>
+      <div class="vw-studio__bottom-actions"><p-button-pure id="undo-change" type="button" icon="undo" disabled>Undo</p-button-pure><p-button-pure id="redo-change" type="button" icon="redo" disabled>Redo</p-button-pure><p-button id="reset-design" type="button" variant="tertiary">Reset design</p-button></div>
+    </section>
+  </main>
+  <script type="module" src="/wheel-studio.js"></script>
+</body>
+</html>
