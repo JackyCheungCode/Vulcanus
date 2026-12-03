@@ -44,6 +44,8 @@ let replacedCap = null;
 let originalCap = null;
 let capLogoTexture = null;
 let capLogoDecal = null;
+let capScaleFactor = 1;
+let capRotationDegrees = 0;
 const textureMapKeys = ['map', 'roughnessMap', 'metalnessMap', 'normalMap'];
 
 const colours = {graphite:'#34383d',black:'#101113',silver:'#c3c7ca',bronze:'#98704b',gold:'#b99a50',custom:'#34383d'};
@@ -165,7 +167,32 @@ async function parseModelFile(file){const ext=file.name.split('.').pop().toLower
 async function importFile(file){try{const root=await parseModelFile(file);replaceModel(root,file.name.replace(/\.[^.]+$/,''));}catch(error){notify('Could not import model: '+error.message,'error');}}
 function findCapObject(){if(!importedRoot)return generatedParts.Cap;let named=null;importedRoot.traverse(o=>{if(!named&&o.isMesh&&/(center.?cap|centre.?cap|hub.?cap|^cap$)/i.test(o.name))named=o;});if(named)return named;const candidates=[];importedRoot.traverse(o=>{if(o.isMesh&&classifyMesh(o,importedRoot)==='Cap')candidates.push(o);});return candidates.sort((a,b)=>new THREE.Box3().setFromObject(a).getSize(new THREE.Vector3()).length()-new THREE.Box3().setFromObject(b).getSize(new THREE.Vector3()).length())[0]||null;}
 function capBounds(){const cap=findCapObject();if(!cap)return null;return new THREE.Box3().setFromObject(cap);}
-async function replaceCentreCap(file){try{const anchor=findCapObject(),bounds=anchor?new THREE.Box3().setFromObject(anchor):null;if(!anchor||!bounds){notify('A separate centre-cap mesh could not be detected. Use a model with an independently named cap mesh.','warning');return;}const replacement=await parseModelFile(file),rb=new THREE.Box3().setFromObject(replacement),rs=rb.getSize(new THREE.Vector3()),target=bounds.getSize(new THREE.Vector3()),tc=bounds.getCenter(new THREE.Vector3()),scale=Math.min(target.x/Math.max(rs.x,1e-5),target.y/Math.max(rs.y,1e-5),target.z/Math.max(rs.z,1e-5));replacement.position.set(0,0,0);replacement.scale.setScalar(scale);replacement.updateMatrixWorld(true);const scaled=new THREE.Box3().setFromObject(replacement),sc=scaled.getCenter(new THREE.Vector3()),targetLocal=importedRoot?importedRoot.worldToLocal(tc.clone()):tc.clone();replacement.position.add(targetLocal.sub(sc));anchor.visible=false;if(replacedCap)replacedCap.parent?.remove(replacedCap);(importedRoot||wheelRoot).add(replacement);replacedCap=replacement;originalCap=anchor;notify('Centre cap replaced. Check orientation and fit in the 3D viewport.','success');}catch(error){notify('Centre cap replacement failed: '+error.message,'error');}}
+async function replaceCentreCap(file){
+  try{
+    const anchor=findCapObject(),bounds=anchor?new THREE.Box3().setFromObject(anchor):null;
+    if(!anchor||!bounds){notify('A separate centre-cap mesh could not be detected. Use a model with an independently named cap mesh.','warning');return;}
+    const source=await parseModelFile(file),sourceBounds=new THREE.Box3().setFromObject(source);
+    const sourceSize=sourceBounds.getSize(new THREE.Vector3()),targetSize=bounds.getSize(new THREE.Vector3());
+    const scale=Math.min(targetSize.x/Math.max(sourceSize.x,1e-5),targetSize.y/Math.max(sourceSize.y,1e-5),targetSize.z/Math.max(sourceSize.z,1e-5));
+    const sourceCenter=sourceBounds.getCenter(new THREE.Vector3()),targetCenter=bounds.getCenter(new THREE.Vector3());
+    source.position.sub(sourceCenter);
+    const mount=new THREE.Group();mount.name='VulcanusCentreCapReplacement';mount.add(source);
+    mount.userData.fitScale=scale;mount.scale.setScalar(scale);
+    const localCenter=importedRoot?importedRoot.worldToLocal(targetCenter.clone()):targetCenter.clone();
+    mount.position.copy(localCenter);
+    if(replacedCap)replacedCap.parent?.remove(replacedCap);
+    anchor.visible=false;(importedRoot||wheelRoot).add(mount);
+    replacedCap=mount;originalCap=anchor;capScaleFactor=1;capRotationDegrees=0;
+    $('cap-scale').value=1;$('cap-rotation').value=0;
+    updateCapMount();
+    notify('Centre cap replaced. Adjust scale and rotation to align the new cap with the wheel face.','success');
+  }catch(error){notify('Centre cap replacement failed: '+error.message,'error');}
+}
+function updateCapMount(){
+  if(!replacedCap)return;
+  replacedCap.scale.setScalar((replacedCap.userData.fitScale||1)*capScaleFactor);
+  replacedCap.rotation.z=THREE.MathUtils.degToRad(capRotationDegrees);
+}
 function uploadCapLogo(file){const reader=new FileReader();reader.onload=()=>{new THREE.TextureLoader().load(reader.result,texture=>{if(capLogoTexture)capLogoTexture.dispose();capLogoTexture=texture;texture.colorSpace=THREE.SRGBColorSpace;const cap=replacedCap||findCapObject();if(!cap){notify('No centre cap detected for logo placement.','warning');return;}if(!importedRoot){let surface=null;cap.traverse(o=>{if(o.isMesh&&o.name==='CapLogoSurface')surface=o;});if(surface)eachMaterial(surface,m=>{m.map=texture;m.color.set('#ffffff');m.needsUpdate=true;});}else{if(capLogoDecal)cap.parent?.remove(capLogoDecal);const b=new THREE.Box3().setFromObject(cap),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),radius=Math.max(.01,Math.min(s.x,s.y)*.36);const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.04,side:THREE.DoubleSide,depthWrite:false});capLogoDecal=new THREE.Mesh(new THREE.CircleGeometry(radius,64),material);const decalPosition=new THREE.Vector3(c.x,c.y,b.max.z+.002);if(importedRoot)importedRoot.worldToLocal(decalPosition);capLogoDecal.position.copy(decalPosition);(importedRoot||wheelRoot).add(capLogoDecal);}notify('Centre cap logo applied as a visual texture.','success');});};reader.readAsDataURL(file);}
 function clearCapLogo(){if(capLogoDecal){capLogoDecal.parent?.remove(capLogoDecal);capLogoDecal.geometry.dispose();capLogoDecal.material.map?.dispose();capLogoDecal.material.dispose();capLogoDecal=null;}if(capLogoTexture){capLogoTexture.dispose();capLogoTexture=null;}const cap=replacedCap||findCapObject();if(cap)cap.traverse(o=>{if(o.isMesh&&o.name==='CapLogoSurface')eachMaterial(o,m=>{m.map=null;m.color.set('#d5d7d9');m.needsUpdate=true;});});notify('Centre cap logo cleared.');}
 function resetDemo(){if(importedRoot){scene.remove(importedRoot);importedRoot=null;}replacedCap=null;originalCap=null;clearCapLogo();scene.add(wheelRoot);colourKey='graphite';finishKey='satin';roughnessValue=.38;metalnessValue=.78;activePart='Face';selectedMesh=null;$('wheel-colour').value=colourKey;$('surface-finish').value=finishKey;$('active-component').value=activePart;$('model-name').textContent='Split 5-Spoke';$('model-meta').textContent='Procedural preview · editable';$('model-status').textContent='DEMO MODEL';$('viewport-label').textContent='SPLIT 5-SPOKE / FRONT';$('parts-list').querySelectorAll('input').forEach(i=>i.checked=true);buildDemoWheel();controls.reset();updateSummary();notify('Demo wheel restored. Import a model to work with your own mesh.');saveHistory();}
@@ -184,6 +211,8 @@ $('show-all-parts').addEventListener('click',()=>{$('parts-list').querySelectorA
 $('toggle-cap').addEventListener('click',()=>{const cap=findCapObject();if(cap){cap.visible=false;notify('Centre cap hidden.');}else notify('A separate centre-cap mesh could not be detected.','warning');});
 $('restore-cap').addEventListener('click',()=>{const cap=originalCap||findCapObject();if(cap)cap.visible=true;if(replacedCap){replacedCap.parent?.remove(replacedCap);replacedCap=null;}notify(cap?'Centre cap restored.':'No centre cap mesh detected.');});
 $('replace-cap').addEventListener('click',()=>$('cap-file').click());
+$('cap-scale').addEventListener('change',e=>{capScaleFactor=Math.max(.5,Math.min(1.5,Number(e.target.value)||1));updateCapMount();});
+$('cap-rotation').addEventListener('change',e=>{capRotationDegrees=Math.max(-180,Math.min(180,Number(e.target.value)||0));updateCapMount();});
 $('cap-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)replaceCentreCap(file);e.target.value='';});
 $('upload-cap-logo').addEventListener('click',()=>$('cap-logo-file').click());
 $('cap-logo-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)uploadCapLogo(file);e.target.value='';});
