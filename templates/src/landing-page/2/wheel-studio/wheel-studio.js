@@ -6,6 +6,7 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import './wheel-studio.css';
+import { initAdvancedStudio } from './advanced-studio.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('wheel-canvas');
@@ -243,3 +244,8 @@ $('texture-file').addEventListener('change',e=>{const file=e.target.files?.[0];i
 $('clear-texture').addEventListener('click',clearTextureMap);
 $('export-config').addEventListener('click',exportConfiguration);
 window.addEventListener('resize',resize);
+initAdvancedStudio({
+  replaceModel,
+  notify,
+  getState: () => ({ appearance: { colourKey, finishKey, roughnessValue, metalnessValue }, model: { name: currentModelName, source: importedRoot ? 'imported-or-parametric' : 'procedural-demo' } }),
+});
