@@ -8,9 +8,10 @@ export default defineConfig(({ isPreview }) => ({
     workersDev: true,
     previewUrls: true,
     env: {
-      DB: bindings.d1({ id: "17becc3d-386a-4b69-8f3d-a5c49344b817" }),
-      // The catalogue is read-only in the Worker; Preview and production share
-      // the same model library so uploaded models are visible in both.
+      // Keep preview enquiries isolated from the production D1 database.
+      DB: isPreview ? false : bindings.d1({ id: "17becc3d-386a-4b69-8f3d-a5c49344b817" }),
+      // The Worker exposes read-only catalogue and asset routes. Both environments
+      // intentionally share the same model library; uploads are not exposed publicly.
       WHEEL_MODELS: bindings.r2({ name: "vulcanus-wheel-models" }),
     },
   },
