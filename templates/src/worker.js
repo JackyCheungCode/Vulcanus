@@ -1,3 +1,5 @@
+import { handleWheelModels } from './wheel-models.js';
+
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'no-store',
@@ -242,6 +244,10 @@ async function saveConfiguration(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === '/api/wheel-models' || url.pathname.startsWith('/api/wheel-models/')) {
+      return handleWheelModels(request, env);
+    }
 
     if (url.pathname.startsWith('/api/wheel-size/')) {
       if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405);
