@@ -22,7 +22,7 @@ function render() {
       '<div class="mp-step-card__media"><img src="' + s.media.src + '" alt="' + s.media.alt + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
       '</div>' +
       '<div class="mp-step-card__body"><h3>' + s.title + '</h3><p>' + s.desc + '</p>' +
-      '<p-tag variant="secondary">' + s.paramTag + '</p-tag><p-tag variant="info">' + s.qcTag + '</p-tag>' +</div></article>'
+      '<p-tag variant="secondary">' + s.paramTag + '</p-tag><p-tag variant="info">' + s.qcTag + '</p-tag></div></article>'
   ).join('');
 
   overview.innerHTML = manufacturingSteps.map((s, i) =>
