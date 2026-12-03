@@ -71,3 +71,8 @@
 .vw-studio__canvas-wrap--section:after{content:"SECTION INSPECTION AID";position:absolute;top:50%;left:0;right:0;border-top:1px dashed #b34e4e;color:#b34e4e;text-align:center;font-size:9px;letter-spacing:.12em;pointer-events:none}
 @media(max-width:900px){.vw-studio__advanced-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.vw-studio__advanced{padding:14px}.vw-studio__advanced-card{padding:14px}.ws-fields{grid-template-columns:1fr}.ws-fitment-result{grid-template-columns:80px 1fr}.ws-fitment-result small{grid-column:2}.vw-studio__advanced-head{flex-direction:column}}
+
+.vw-studio__mesh-role{max-width:88px;min-width:0;padding:4px 3px;border:1px solid #dfe2e5;background:#fff;color:#42474b;font:inherit;font-size:10px}
+.ws-project-card select{flex:1;min-width:0;max-width:100%;padding:10px;border:1px solid #c8cdd1;background:#fff;color:#24282c;font:inherit;font-size:12px}
+.ws-render-fields{margin:14px 0}
+.ws-render-fields p-select{display:block;min-width:0;width:100%}
