@@ -277,6 +277,24 @@ window.addEventListener('vulcanus:restore-project', event => {
   if(Number.isFinite(appearance.roughnessValue))roughnessValue=appearance.roughnessValue; if(Number.isFinite(appearance.metalnessValue))metalnessValue=appearance.metalnessValue;
   $('surface-finish').value=finishKey; $('roughness-control').value=roughnessValue; $('metalness-control').value=metalnessValue; applyMaterial();
 });
+window.addEventListener('vulcanus:load-wheel-model', async event => {
+  const model = event.detail || {};
+  if (!model.modelUrl || !model.model) return;
+  $('model-status').textContent = 'LOADING MODEL';
+  try {
+    const gltf = await new GLTFLoader().loadAsync(model.modelUrl);
+    replaceModel(gltf.scene, model.brand + ' ' + model.model);
+    $('model-status').textContent = 'R2 LIBRARY';
+    $('model-meta').textContent = [model.construction, model.design].filter(Boolean).join(' · ') || 'Cloud model · editable';
+    $('viewport-label').textContent = (model.brand + ' ' + model.model).toUpperCase() + ' / FRONT';
+    $('viewport').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    notify(model.brand + ' ' + model.model + ' loaded from the Vulcanus model library.', 'success');
+  } catch (error) {
+    $('model-status').textContent = 'LOAD FAILED';
+    notify('Could not load this R2 model: ' + error.message, 'error');
+  }
+});
+
 initAdvancedStudio({
   replaceModel,
   notify,
