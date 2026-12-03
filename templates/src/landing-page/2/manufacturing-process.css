@@ -95,3 +95,53 @@
 }
 
 .vw-site-header--overlay .vw-brand-logo{color:#202326}.vw-site-header--overlay .vw-brand-logo path{stroke:#202326!important}
+
+
+/* Full-bleed video-ready hero with the global navigation overlaid at the top edge */
+.vw-site-header--overlay{position:absolute!important;inset:0 0 auto!important;width:100%!important;z-index:30!important;background:linear-gradient(180deg,rgba(0,0,0,.38),transparent)!important;border:0!important;border-radius:0!important}
+.vw-site-header--overlay .vw-brand-logo{color:#fff!important}
+.vw-site-header--overlay .vw-brand-logo path{stroke:#fff!important}
+.manufacturing-page{overflow:clip}
+.mp-hero{width:100%;min-height:100svh;margin:0!important;border-radius:0!important;padding-top:clamp(150px,18vw,230px)!important}
+.mp-hero__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#202326}
+.mp-hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.12) 75%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 62%)!important}
+.mp-hero__content,.mp-hero__index{position:relative;z-index:2}
+.mp-hero__content{color:#fff}
+.mp-hero__lead,.mp-hero__index{color:#f2f2f2!important}
+.mp-hero__cta{color:#fff!important;--p-link-color:#fff!important}
+.mp-hero__badges span{color:#fff!important;border-color:rgba(255,255,255,.7)!important}
+.mp-process-tabs{margin:16px!important;padding:72px 0!important;border-radius:16px!important;background:#f3f3f3!important}
+.mp-tabs{max-width:1320px;margin:0 auto 34px;padding:0 5vw;display:flex;gap:0;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:thin;border-bottom:1px solid #d1d5d8}
+.mp-tab{flex:0 0 auto;min-width:110px;max-width:180px;min-height:76px;padding:13px 16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;border:0;border-bottom:3px solid transparent;background:transparent;color:#50585e;text-align:left;cursor:pointer;scroll-snap-align:start}
+.mp-tab__number{font-size:11px;letter-spacing:.12em;color:#747c82}
+.mp-tab__label{font-size:12px;font-weight:600;white-space:nowrap}
+.mp-tab.is-active{border-bottom-color:#d94f32;color:#202326}
+.mp-tab.is-active .mp-tab__number{color:#d94f32}
+.mp-tab:focus-visible,.mp-stage-arrow:focus-visible{outline:2px solid #245f9e;outline-offset:3px}
+.mp-stage-panel{max-width:1320px;margin:auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mp-stage-panel__media{overflow:hidden;border-radius:12px;background:#d9dcde;aspect-ratio:4/3}
+.mp-stage-panel__media img{display:block;width:100%;height:100%;object-fit:cover}
+.mp-stage-panel__copy h3{font-size:clamp(30px,4vw,54px);line-height:1.02;letter-spacing:-.04em;margin:0 0 22px}
+.mp-stage-panel__description{font-size:15px;line-height:1.8;color:#4e565d}
+.mp-stage-panel__facts{display:grid;gap:16px;margin:28px 0}
+.mp-stage-panel__facts>div{display:grid;gap:7px;padding-top:13px;border-top:1px solid #d2d6d8}
+.mp-stage-panel__facts span{font-size:10px;letter-spacing:.12em;color:#717980}
+.mp-stage-panel__facts strong{font-size:13px;font-weight:600;color:#202326}
+.mp-stage-panel__controls{display:flex;align-items:center;gap:12px;margin-top:32px}
+.mp-stage-panel__controls>span{font-size:11px;white-space:nowrap;color:#4f575d}
+.mp-stage-panel__progress{height:2px;flex:1;background:#d1d5d7}
+.mp-stage-panel__progress span{display:block;height:100%;background:#d94f32}
+.mp-stage-arrow{width:38px;height:38px;border:1px solid #aab0b4;border-radius:50%;background:transparent;color:#202326;font-size:20px;cursor:pointer}
+.mp-stage-arrow:disabled{opacity:.3;cursor:not-allowed}
+@media(max-width:767px){
+ .vw-site-header--overlay .col-wide{min-height:68px!important}
+ .mp-hero{min-height:88svh!important;padding:130px 7vw 70px!important}
+ .mp-process-tabs{margin:8px!important;padding:52px 0!important}
+ .mp-tabs{padding:0 6vw;margin-bottom:24px}
+ .mp-tab{min-width:104px;min-height:70px;padding:11px 12px}
+ .mp-tab__label{font-size:11px}
+ .mp-stage-panel{grid-template-columns:1fr;gap:24px;padding:0 6vw}
+ .mp-stage-panel__media{aspect-ratio:5/4}
+ .mp-stage-panel__copy h3{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){.mp-tab{scroll-behavior:auto}}
