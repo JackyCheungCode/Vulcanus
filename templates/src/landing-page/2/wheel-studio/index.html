@@ -48,10 +48,10 @@
         <div class="vw-studio__viewport-top">
           <div><p class="vw-studio__eyebrow">LIVE VIEWPORT</p><strong id="viewport-label">SPLIT 5-SPOKE / FRONT</strong></div>
           <div class="vw-studio__view-actions">
-            <p-button-pure id="view-front" type="button" icon="view-front" hide-label="true" title="Front view">Front</p-button-pure>
-            <p-button-pure id="view-side" type="button" icon="view-side" hide-label="true" title="Side view">Side</p-button-pure>
-            <p-button-pure id="view-reset" type="button" icon="reset" hide-label="true" title="Reset view">Reset</p-button-pure>
-            <p-button-pure id="view-fullscreen" type="button" icon="fullscreen" hide-label="true" title="Fullscreen">Fullscreen</p-button-pure>
+            <p-button-pure id="view-front" type="button" title="Front view">Front</p-button-pure>
+            <p-button-pure id="view-side" type="button" title="Side view">Side</p-button-pure>
+            <p-button-pure id="view-reset" type="button" title="Reset view">Reset</p-button-pure>
+            <p-button-pure id="view-fullscreen" type="button" title="Fullscreen">Fullscreen</p-button-pure>
           </div>
         </div>
         <div class="vw-studio__canvas-wrap" id="viewport">
@@ -84,8 +84,8 @@
         <div class="vw-studio__divider"></div>
         <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">MODEL TOOLS</p-heading></div>
         <div class="vw-studio__tool-list">
-          <p-button id="toggle-cap" type="button" variant="tertiary" icon="circle-minus">Remove centre cap</p-button>
-          <p-button id="restore-cap" type="button" variant="tertiary" icon="circle-plus">Restore centre cap</p-button>
+          <p-button id="toggle-cap" type="button" variant="tertiary" icon="minus">Remove centre cap</p-button>
+          <p-button id="restore-cap" type="button" variant="tertiary" icon="plus">Restore centre cap</p-button>
           <p-button id="export-glb" type="button" variant="secondary" icon="download">Export GLB</p-button>
         </div>
         <p-inline-notification id="studio-notice" state="info" heading="Model preview" description="The included wheel is a procedural demonstration model. Import a production mesh to edit its geometry and materials."></p-inline-notification>
