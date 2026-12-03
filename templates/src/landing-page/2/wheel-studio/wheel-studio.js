@@ -105,11 +105,24 @@ function targetMeshes(){
   return targets;
 }
 function isolateTargetMaterials(meshes){
-  const root=importedRoot||wheelRoot, counts=new Map(), targets=new Set(meshes);
+  const root=importedRoot||wheelRoot, counts=new Map();
   root.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of new Set(mats.filter(Boolean)))counts.set(m,(counts.get(m)||0)+1);});
   meshes.forEach(mesh=>{
     const wasArray=Array.isArray(mesh.material), mats=wasArray?mesh.material:[mesh.material];
-    const next=mats.map(m=>m&&(counts.get(m)||0)>1?m.clone():m);
+    const next=mats.map(m=>{
+      if(!m)return m;
+      const isolated=(counts.get(m)||0)>1?m.clone():m;
+      if(isolated.isMeshStandardMaterial)return isolated;
+      const pbr=new THREE.MeshStandardMaterial({
+        name:isolated.name||'',color:isolated.color||0xffffff,map:isolated.map||null,
+        normalMap:isolated.normalMap||null,alphaMap:isolated.alphaMap||null,aoMap:isolated.aoMap||null,
+        emissive:isolated.emissive||0x000000,transparent:isolated.transparent,opacity:isolated.opacity,
+        side:isolated.side,roughness:isolated.roughness??.5,metalness:isolated.metalness??0
+      });
+      pbr.roughnessMap=isolated.roughnessMap||null;pbr.metalnessMap=isolated.metalnessMap||null;
+      isolated.dispose();
+      return pbr;
+    });
     mesh.material=wasArray?next:next[0];
   });
 }
