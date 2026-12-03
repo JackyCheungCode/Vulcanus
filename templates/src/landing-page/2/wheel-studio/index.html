@@ -100,6 +100,8 @@
           <p-button id="toggle-cap" type="button" variant="tertiary" icon="minus">Remove centre cap</p-button>
           <p-button id="restore-cap" type="button" variant="tertiary" icon="plus">Restore centre cap</p-button>
           <p-button id="replace-cap" type="button" variant="tertiary" icon="upload">Replace centre cap model</p-button>
+          <p-input-number id="cap-scale" label="Replacement scale" min="0.5" max="1.5" step="0.01" value="1"></p-input-number>
+          <p-input-number id="cap-rotation" label="Face rotation (degrees)" min="-180" max="180" step="1" value="0"></p-input-number>
           <input id="cap-file" type="file" accept=".glb,.gltf,.obj,.fbx,.stl" hidden>
           <p-button id="upload-cap-logo" type="button" variant="tertiary" icon="image">Upload centre cap logo</p-button>
           <input id="cap-logo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
