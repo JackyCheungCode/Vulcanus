@@ -30,7 +30,7 @@
           <div><strong id="model-name">Split 5-Spoke</strong><p-text size="xs" color="contrast-medium" id="model-meta">Procedural preview · editable</p-text></div>
         </div>
         <p-button id="upload-model" type="button" variant="secondary" icon="upload" class="vw-studio__full-button">Import 3D Model</p-button>
-        <input id="model-file" type="file" accept=".glb,.gltf,.obj,.fbx,.stl" hidden>
+        <input id="model-file" type="file" multiple accept=".glb,.gltf,.obj,.fbx,.stl,.mtl,.png,.jpg,.jpeg,.webp" hidden>
         <p-text size="xs" color="contrast-medium" class="vw-studio__hint">GLB, GLTF, OBJ, FBX and STL. GLB is recommended.</p-text>
         <div class="vw-studio__divider"></div>
         <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">COMPONENTS</p-heading><p-button-pure id="show-all-parts" type="button" icon="eye">Show all</p-button-pure></div>
@@ -159,7 +159,7 @@
           <p-heading tag="h3" size="sm">Project and version management</p-heading>
           <p-input-text id="ws-project-name" label="Project name" value="My Wheel Project"></p-input-text>
           <div class="ws-action-row"><p-button id="ws-save-project" type="button" variant="primary">Save project version</p-button><p-button id="ws-export-project" type="button" variant="tertiary">Export project JSON</p-button></div>
-          <div class="ws-action-row"><p-select id="ws-project-list" label="Saved versions"><p-select-option value="">No saved versions</p-select-option></p-select><p-button id="ws-load-project" type="button" variant="secondary" disabled>Load settings</p-button></div>
+          <div class="ws-action-row"><select id="ws-project-list" aria-label="Saved project versions"><option value="">No saved versions</option></select><p-button id="ws-load-project" type="button" variant="secondary" disabled>Load settings</p-button></div>
           <p-button id="ws-import-project-button" type="button" variant="tertiary">Import project JSON</p-button>
           <input id="ws-import-project" type="file" accept="application/json,.json" hidden>
           <p-text id="ws-project-count" size="xs" color="contrast-medium">0 SAVED VERSIONS</p-text>
