@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import './wheel-studio.css';
 import { initAdvancedStudio } from './advanced-studio.js';
@@ -92,9 +93,10 @@ function updatePartCount(){let count=0;if(importedRoot)importedRoot.traverse(o=>
 function notify(message,state='info'){const n=$('studio-notice');n.setAttribute('state',state);n.setAttribute('description',message);}
 function setStatus(text){$('render-state').textContent=text;}
 function updateHistoryButtons(){$('undo-change').disabled=historyIndex<=0;$('redo-change').disabled=historyIndex>=history.length-1;}
-function captureMaterials(){const values={};const root=importedRoot||wheelRoot;root.traverse(o=>{if(!o.isMesh)return;values[o.uuid]=(Array.isArray(o.material)?o.material:[o.material]).map(m=>m?{color:m.color?.getHexString(),roughness:m.roughness,metalness:m.metalness}:null);});return values;}
-function saveHistory(){const snapshot={colourKey,finishKey,activePart,selectedMeshId:selectedMesh?.uuid||null,roughnessValue,metalnessValue,customColour:colours.custom,materials:captureMaterials()};const last=history[historyIndex];if(last&&JSON.stringify(last)===JSON.stringify(snapshot))return;history=history.slice(0,historyIndex+1);history.push(snapshot);historyIndex=history.length-1;updateHistoryButtons();}
-function restoreHistory(index){const item=history[index];if(!item)return;historyIndex=index;colourKey=item.colourKey;finishKey=item.finishKey;activePart=item.activePart;selectedMesh=null;const findSelected=(root)=>{let found=null;root.traverse(o=>{if(o.uuid===item.selectedMeshId)found=o;});return found;};selectedMesh=(importedRoot||wheelRoot)?findSelected(importedRoot||wheelRoot):null;roughnessValue=item.roughnessValue;metalnessValue=item.metalnessValue;if(item.customColour)colours.custom=item.customColour;$('custom-colour').value=colours.custom;$('wheel-colour').value=['graphite','black','silver','bronze','gold'].includes(colourKey)?colourKey:'graphite';$('surface-finish').value=finishKey;$('roughness-control').value=roughnessValue;$('metalness-control').value=metalnessValue;$('active-component').value=activePart;const root=importedRoot||wheelRoot;root.traverse(o=>{if(!o.isMesh)return;const saved=item.materials[o.uuid];if(!saved)return;(Array.isArray(o.material)?o.material:[o.material]).forEach((m,i)=>{const v=saved[i];if(!m||!v)return;if(v.color&&m.color)m.color.set('#'+v.color);if(v.roughness!==undefined)m.roughness=v.roughness;if(v.metalness!==undefined)m.metalness=v.metalness;m.needsUpdate=true;});});updateSummary();updateHistoryButtons();}
+function captureMaterials(){const values={};const root=importedRoot||wheelRoot;root.traverse(o=>{if(!o.isMesh)return;values[o.uuid]=(Array.isArray(o.material)?o.material:[o.material]).map(m=>m?{color:m.color?.getHexString(),roughness:m.roughness,metalness:m.metalness,opacity:m.opacity,transparent:m.transparent,maps:Object.fromEntries(textureMapKeys.map(k=>[k,m[k]||null]))}:null);});return values;}
+function historySignature(snapshot){return JSON.stringify({...snapshot,materials:Object.fromEntries(Object.entries(snapshot.materials).map(([id,list])=>[id,list.map(m=>m&&({...m,maps:Object.fromEntries(Object.entries(m.maps||{}).map(([key,value])=>[key,value?.uuid||null]))}))]))});}
+function saveHistory(){const root=importedRoot||wheelRoot;const visibility={},transforms={};root.traverse(o=>{visibility[o.uuid]=o.visible;transforms[o.uuid]={position:o.position.toArray(),rotation:o.rotation.toArray(),scale:o.scale.toArray()};});const snapshot={colourKey,finishKey,activePart,selectedMeshId:selectedMesh?.uuid||null,roughnessValue,metalnessValue,customColour:colours.custom,materials:captureMaterials(),visibility,transforms};const last=history[historyIndex];if(last&&historySignature(last)===historySignature(snapshot))return;history=history.slice(0,historyIndex+1);history.push(snapshot);historyIndex=history.length-1;updateHistoryButtons();}
+function restoreHistory(index){const item=history[index];if(!item)return;historyIndex=index;colourKey=item.colourKey;finishKey=item.finishKey;activePart=item.activePart;selectedMesh=null;const findSelected=(root)=>{let found=null;root.traverse(o=>{if(o.uuid===item.selectedMeshId)found=o;});return found;};selectedMesh=(importedRoot||wheelRoot)?findSelected(importedRoot||wheelRoot):null;roughnessValue=item.roughnessValue;metalnessValue=item.metalnessValue;if(item.customColour)colours.custom=item.customColour;$('custom-colour').value=colours.custom;$('wheel-colour').value=['graphite','black','silver','bronze','gold'].includes(colourKey)?colourKey:'graphite';$('surface-finish').value=finishKey;$('roughness-control').value=roughnessValue;$('metalness-control').value=metalnessValue;$('active-component').value=activePart;const root=importedRoot||wheelRoot;root.traverse(o=>{if(!o.isMesh)return;const saved=item.materials[o.uuid];if(!saved)return;(Array.isArray(o.material)?o.material:[o.material]).forEach((m,i)=>{const v=saved[i];if(!m||!v)return;if(v.color&&m.color)m.color.set('#'+v.color);if(v.roughness!==undefined)m.roughness=v.roughness;if(v.metalness!==undefined)m.metalness=v.metalness;if(v.opacity!==undefined)m.opacity=v.opacity;if(v.transparent!==undefined)m.transparent=v.transparent;for(const key of textureMapKeys){if(v.maps&&key in v.maps)m[key]=v.maps[key];}m.needsUpdate=true;});});root.traverse(o=>{if(item.visibility&&o.uuid in item.visibility)o.visible=item.visibility[o.uuid];const t=item.transforms?.[o.uuid];if(t){o.position.fromArray(t.position);o.rotation.fromArray(t.rotation);o.scale.fromArray(t.scale);}});updateSummary();updateHistoryButtons();}
 function updateSummary(){const colourLabel={graphite:'Graphite',black:'Satin Black',silver:'Silver',bronze:'Bronze',gold:'Gold',custom:'Custom '+colours.custom}[colourKey];const finishLabel=finishKey[0].toUpperCase()+finishKey.slice(1);$('studio-summary').textContent=currentModelName+' · '+colourLabel+' · '+finishLabel+' finish';}
 function classifyMesh(obj,root){const n=(obj.name||'').toLowerCase();if(/(center.?cap|centre.?cap|hub.?cap|\bcap\b)/.test(n))return 'Cap';if(/(bolt|lug|hardware|screw)/.test(n))return 'Bolts';if(/(barrel|inner.?drum)/.test(n))return 'Barrel';if(/(lip|rim.?edge)/.test(n))return 'Lip';if(/(spoke|face|disc|wheel.?center)/.test(n))return 'Face';const b=new THREE.Box3().setFromObject(obj),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),wheelBox=new THREE.Box3().setFromObject(root),ws=wheelBox.getSize(new THREE.Vector3()),radius=Math.max(ws.x,ws.y)*.5,radial=Math.hypot(c.x-wheelBox.getCenter(new THREE.Vector3()).x,c.y-wheelBox.getCenter(new THREE.Vector3()).y);if(radial<radius*.22&&Math.max(s.x,s.y)<radius*.55&&s.z<radius*.5)return 'Cap';return 'Other';}
 function eachMaterial(mesh,fn){const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mats.forEach(m=>m&&fn(m));}
@@ -138,21 +140,17 @@ function applyTextureFile(file){
     const meshes=targetMeshes();
     if(!meshes.length){texture.dispose();notify('No target meshes found for '+activePart+'.','warning');return;}
     isolateTargetMaterials(meshes);
-    meshes.forEach(mesh=>eachMaterial(mesh,material=>{
-      if(material[mapKey])material[mapKey].dispose();
-      material[mapKey]=texture;
-      material.needsUpdate=true;
-    }));
+    const previous=new Set();meshes.forEach(mesh=>eachMaterial(mesh,material=>{if(material[mapKey])previous.add(material[mapKey]);material[mapKey]=texture;material.needsUpdate=true;}));
+    previous.forEach(disposeTextureIfUnused);saveHistory();
     notify(mapKey+' applied to '+meshes.length+' mesh(es).','success');
   },undefined,error=>{URL.revokeObjectURL(url);notify('Texture could not be loaded: '+error.message,'error');});
 }
+function disposeTextureIfUnused(texture){if(!texture)return;let used=false;(importedRoot||wheelRoot).traverse(o=>{if(!o.isMesh)return;eachMaterial(o,m=>textureMapKeys.forEach(key=>{if(m[key]===texture)used=true;}));});if(!used)texture.dispose();}
 function clearTextureMap(){
   const mapKey=$('texture-map-type').value||'map', meshes=targetMeshes();
   if(!meshes.length){notify('No target meshes found for '+activePart+'.','warning');return;}
   isolateTargetMaterials(meshes);
-  meshes.forEach(mesh=>eachMaterial(mesh,material=>{
-    if(material[mapKey]){material[mapKey].dispose();material[mapKey]=null;material.needsUpdate=true;}
-  }));
+  const previous=new Set();meshes.forEach(mesh=>eachMaterial(mesh,material=>{if(material[mapKey])previous.add(material[mapKey]);material[mapKey]=null;material.needsUpdate=true;}));previous.forEach(disposeTextureIfUnused);saveHistory();
   notify(mapKey+' cleared from '+meshes.length+' mesh(es).');
 }
 function downloadBlob(blob,filename){
@@ -177,8 +175,27 @@ function exportConfiguration(){
 }
 function applyMaterial(record=true){const matches=targetMeshes();if(!matches.length){if(importedRoot)notify('No imported meshes were identified for '+activePart+'. Rename the mesh or edit its material in the source model.','warning');return;}isolateTargetMaterials(matches);matches.forEach(obj=>eachMaterial(obj,m=>{m.color?.set(colours[colourKey]);m.roughness=roughnessValue;m.metalness=metalnessValue;m.needsUpdate=true;}));updateSummary();if(record)saveHistory();}
 function replaceModel(root,name){if(importedRoot)scene.remove(importedRoot);scene.remove(wheelRoot);importedRoot=root;root.position.set(0,0,0);scene.add(root);currentModelName=name;selectedMesh=null;history=[];historyIndex=-1;$('model-name').textContent=name;$('model-meta').textContent='Imported mesh · auto-classified';$('model-status').textContent='IMPORTED';$('viewport-label').textContent=name.toUpperCase()+' / 3D';$('parts-list').innerHTML='';let i=0;root.traverse(obj=>{if(!obj.isMesh)return;i++;const row=document.createElement('label');row.className='vw-studio__part';const check=document.createElement('input');check.type='checkbox';check.checked=true;check.addEventListener('change',()=>obj.visible=check.checked);const title=document.createElement('span');title.textContent=obj.name||'Mesh '+i;title.title='Select this mesh for individual material editing';title.addEventListener('click',event=>{event.preventDefault();selectedMesh=obj;activePart=classifyMesh(obj,root);$('active-component').value=activePart;notify('Selected mesh: '+(obj.name||'Mesh '+i)+'. Material changes will target this mesh only.','info');});const num=document.createElement('small');num.textContent=classifyMesh(obj,root).toUpperCase();row.append(check,title,num);$('parts-list').append(row);});const box=new THREE.Box3().setFromObject(root);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());root.position.sub(center);const max=Math.max(size.x,size.y,size.z)||1;camera.position.set(0,max*.18,max*2.7);controls.target.set(0,0,0);controls.update();updatePartCount();saveHistory();notify('Imported '+name+'. Meshes have been classified by name and geometry; classifications are heuristic and may need source-model cleanup.','success');}
-async function parseModelFile(file){const ext=file.name.split('.').pop().toLowerCase(),url=URL.createObjectURL(file);try{if(ext==='glb'||ext==='gltf')return await new Promise((resolve,reject)=>new GLTFLoader().load(url,g=>resolve(g.scene),undefined,reject));if(ext==='obj')return new OBJLoader().parse(await file.text());if(ext==='fbx')return new FBXLoader().parse(await file.arrayBuffer(),'');if(ext==='stl'){const g=new STLLoader().parse(await file.arrayBuffer()),group=new THREE.Group();group.add(new THREE.Mesh(g,makeMaterial(colours[colourKey],roughnessValue,metalnessValue)));return group;}throw new Error('Unsupported file format');}finally{URL.revokeObjectURL(url);}}
-async function importFile(file){try{const root=await parseModelFile(file);replaceModel(root,file.name.replace(/\.[^.]+$/,''));}catch(error){notify('Could not import model: '+error.message,'error');}}
+async function parseModelFile(file, companionFiles=[]){
+  const files=[file,...companionFiles.filter(item=>item!==file)], urls=new Map(), manager=new THREE.LoadingManager();
+  files.forEach(item=>{const url=URL.createObjectURL(item);urls.set(item.name.toLowerCase(),url);urls.set(item.webkitRelativePath?.toLowerCase()||item.name.toLowerCase(),url);});
+  const release=()=>{for(const url of new Set(urls.values()))URL.revokeObjectURL(url);};
+  manager.setURLModifier(url=>{const clean=decodeURIComponent(url).replace(/\\\\/g,'/').toLowerCase();const base=clean.split('/').pop();return urls.get(clean)||urls.get(base)||url;});
+  manager.onLoad=release; manager.onError=release;
+  const mainUrl=urls.get(file.name.toLowerCase()),ext=file.name.split('.').pop().toLowerCase();
+  try{
+    if(ext==='glb'||ext==='gltf')return await new Promise((resolve,reject)=>new GLTFLoader(manager).load(mainUrl,g=>resolve(g.scene),undefined,reject));
+    if(ext==='obj'){
+      const mtlFile=files.find(item=>item.name.toLowerCase().endsWith('.mtl'));
+      const loader=new OBJLoader(manager);
+      if(mtlFile){const materials=new MTLLoader(manager).parse(await mtlFile.text(),'');materials.preload();loader.setMaterials(materials);}
+      return loader.parse(await file.text());
+    }
+    if(ext==='fbx')return new FBXLoader(manager).parse(await file.arrayBuffer(),'');
+    if(ext==='stl'){const geometry=new STLLoader(manager).parse(await file.arrayBuffer()),group=new THREE.Group();geometry.computeVertexNormals();group.add(new THREE.Mesh(geometry,makeMaterial(colours[colourKey],roughnessValue,metalnessValue)));return group;}
+    throw new Error('Unsupported file format');
+  }catch(error){release();throw error;}
+}
+async function importFile(file, companionFiles=[]){try{const root=await parseModelFile(file, companionFiles);replaceModel(root,file.name.replace(/\.[^.]+$/,''));}catch(error){notify('Could not import model: '+error.message,'error');}}
 function findCapObject(){if(!importedRoot)return generatedParts.Cap;let named=null;importedRoot.traverse(o=>{if(!named&&o.isMesh&&/(center.?cap|centre.?cap|hub.?cap|^cap$)/i.test(o.name))named=o;});if(named)return named;const candidates=[];importedRoot.traverse(o=>{if(o.isMesh&&classifyMesh(o,importedRoot)==='Cap')candidates.push(o);});return candidates.sort((a,b)=>new THREE.Box3().setFromObject(a).getSize(new THREE.Vector3()).length()-new THREE.Box3().setFromObject(b).getSize(new THREE.Vector3()).length())[0]||null;}
 function capBounds(){const cap=findCapObject();if(!cap)return null;return new THREE.Box3().setFromObject(cap);}
 async function replaceCentreCap(file){
@@ -194,6 +211,7 @@ async function replaceCentreCap(file){
     mount.userData.fitScale=scale;mount.scale.setScalar(scale);
     const localCenter=importedRoot?importedRoot.worldToLocal(targetCenter.clone()):targetCenter.clone();
     mount.position.copy(localCenter);
+    mount.quaternion.copy(anchor.getWorldQuaternion(new THREE.Quaternion()));
     if(replacedCap)replacedCap.parent?.remove(replacedCap);
     anchor.visible=false;(importedRoot||wheelRoot).add(mount);
     replacedCap=mount;originalCap=anchor;capScaleFactor=1;capRotationDegrees=0;
@@ -213,7 +231,7 @@ function resetDemo(){if(importedRoot){scene.remove(importedRoot);importedRoot=nu
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
 buildDemoWheel();resize();new ResizeObserver(resize).observe(viewport);$('viewport-loading').hidden=true;animate();saveHistory();updateSummary();
 $('upload-model').addEventListener('click',()=>$('model-file').click());
-$('model-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importFile(file);e.target.value='';});
+$('model-file').addEventListener('change',e=>{const files=Array.from(e.target.files||[]),file=files.find(item=>/\\.(glb|gltf|obj|fbx|stl)$/i.test(item.name));if(file)importFile(file,files);e.target.value='';});
 $('wheel-colour').addEventListener('change',e=>{colourKey=e.target.value||colourKey;applyMaterial();});
 $('custom-colour').addEventListener('change',e=>{const value=String(e.target.value||'').trim();if(!/^#[0-9a-fA-F]{6}$/.test(value)){notify('Enter a valid six-digit HEX colour, for example #34383d.','warning');e.target.value=colours.custom;return;}colours.custom=value.toLowerCase();colourKey='custom';applyMaterial();});
 $('surface-finish').addEventListener('change',e=>{finishKey=e.target.value||finishKey;roughnessValue=finish[finishKey].roughness;metalnessValue=finish[finishKey].metalness;$('roughness-control').value=roughnessValue;$('metalness-control').value=metalnessValue;applyMaterial();});
@@ -244,6 +262,19 @@ $('texture-file').addEventListener('change',e=>{const file=e.target.files?.[0];i
 $('clear-texture').addEventListener('click',clearTextureMap);
 $('export-config').addEventListener('click',exportConfiguration);
 window.addEventListener('resize',resize);
+window.addEventListener('vulcanus:material-preset', event => {
+  const preset=event.detail||{}; if(!/^#[0-9a-f]{6}$/i.test(preset.color||''))return;
+  colours.custom=preset.color; colourKey='custom'; roughnessValue=Math.max(0,Math.min(1,Number(preset.roughness)||.3)); metalnessValue=Math.max(0,Math.min(1,Number(preset.metalness)||.8));
+  $('custom-colour').value=colours.custom; $('roughness-control').value=roughnessValue; $('metalness-control').value=metalnessValue; applyMaterial(); notify((preset.label||'Material preset')+' applied to '+activePart+'.','success');
+});
+window.addEventListener('vulcanus:render-settings', event => {
+  const settings=event.detail||{}; renderer.toneMappingExposure=Math.max(.5,Math.min(2,Number(settings.exposure)||1.15)); renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==='high'?2:1)); resize(); notify('Viewport render settings updated.','success');
+});
+window.addEventListener('vulcanus:restore-project', event => {
+  const appearance=event.detail||{}; if(appearance.colourKey)colourKey=appearance.colourKey; if(appearance.finishKey)finishKey=appearance.finishKey;
+  if(Number.isFinite(appearance.roughnessValue))roughnessValue=appearance.roughnessValue; if(Number.isFinite(appearance.metalnessValue))metalnessValue=appearance.metalnessValue;
+  $('surface-finish').value=finishKey; $('roughness-control').value=roughnessValue; $('metalness-control').value=metalnessValue; applyMaterial();
+});
 initAdvancedStudio({
   replaceModel,
   notify,
