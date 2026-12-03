@@ -177,6 +177,10 @@ function fitmentCheck() {
     item.querySelector('small').textContent = row.status === 'pass' ? 'WITHIN INPUT TOLERANCE' : row.status === 'review' ? 'REQUIRES ENGINEERING REVIEW' : 'NOT CHECKED';
     list.append(item);
   });
+  const widthDelta = Number.isFinite(target.width) && target.width > 0 ? (wheel.width - target.width) * 25.4 / 2 : null;
+  const outerDelta = widthDelta === null || !Number.isFinite(target.offset) ? null : widthDelta + (target.offset - wheel.offset);
+  const innerDelta = widthDelta === null || !Number.isFinite(target.offset) ? null : widthDelta + (wheel.offset - target.offset);
+  $('ws-clearance-delta').textContent = outerDelta === null ? 'Enter target width and offset to estimate wheel-edge position.' : 'Compared with the target spec: outer edge ' + (outerDelta >= 0 ? '+' : '') + outerDelta.toFixed(1) + ' mm outward; inner edge ' + (innerDelta >= 0 ? '+' : '') + innerDelta.toFixed(1) + ' mm inward. This is a geometric delta only, not a clearance guarantee.';
   $('ws-fitment-summary').textContent = rows.some(r => r.status === 'missing')
     ? 'Incomplete vehicle data — no fitment conclusion.'
     : rows.some(r => r.status === 'review')
@@ -200,8 +204,8 @@ function initAdvancedStudio({ replaceModel, notify, getState }) {
   $('ws-reset-spec').addEventListener('click', () => { writeSpec(DEFAULTS); build(); });
   $('ws-save-project').addEventListener('click', () => saveProject(getState, notify));
   $('ws-load-project').addEventListener('click', () => {
-    const projects = getProjects(), selected = Number($('ws-project-list').value);
-    if (!Number.isInteger(selected) || !projects[selected]) return;
+    const projects = getProjects(), selectedValue = $('ws-project-list').value, selected = Number(selectedValue);
+    if (selectedValue === '' || !Number.isInteger(selected) || !projects[selected]) return;
     const project = projects[selected];
     writeSpec(project.spec);
     if (project.spec) build();
