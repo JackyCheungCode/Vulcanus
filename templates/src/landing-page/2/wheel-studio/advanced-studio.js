@@ -34,7 +34,7 @@ function createParametricWheel(spec) {
   const group = new THREE.Group();
   group.name = 'URANUS Parametric Wheel';
   group.userData.parametric = { ...spec, units: 'mm', schema: 'vulcanus-parametric-wheel/v1' };
-  const scale = mmToScene(spec.diameter * 25.4) / 18;
+  const scale = 0.00525;
   const outerR = spec.diameter * 25.4 / 2;
   const width = spec.width * 25.4;
   const frontZ = width / 2 - spec.offset;
@@ -161,7 +161,6 @@ function fitmentCheck() {
     ['Diameter', wheel.diameter, target.diameter, .5, 'in'],
     ['Bolt count', wheel.bolts, target.bolts, 0, ''],
   ];
-  const missing = checks.filter(([, , v]) => !Number.isFinite(v) || v <= 0 && !['Offset'].includes(arguments[0]));
   const rows = checks.map(([label, actual, expected, tolerance, unit]) => {
     if (!Number.isFinite(expected) || (label !== 'Offset' && expected <= 0)) return { label, status: 'missing', text: 'Enter vehicle specification' };
     const delta = Math.abs(actual - expected);
@@ -190,6 +189,10 @@ function initAdvancedStudio({ replaceModel, notify, getState }) {
     const model = createParametricWheel(spec);
     replaceModel(model, 'Parametric ' + spec.diameter + '×' + spec.width + ' Wheel');
     $('ws-spec-summary').textContent = spec.diameter + '×' + spec.width + 'J · ET' + spec.offset + ' · ' + spec.pcd + ' PCD · ' + spec.bolts + 'H';
+    $('ws-eng-size').textContent = spec.diameter + ' × ' + spec.width + ' in';
+    $('ws-eng-mount').textContent = 'ET' + spec.offset + ' · ' + spec.bolts + '×' + spec.pcd;
+    $('ws-eng-bore').textContent = spec.bore + ' mm';
+    $('ws-engineering-overlay').textContent = spec.diameter + ' × ' + spec.width + 'J · ET' + spec.offset + ' · ' + spec.bolts + '×' + spec.pcd + ' · ' + spec.bore + ' CB';
     $('ws-model-status').textContent = 'PARAMETRIC CONCEPT';
     notify('Parametric concept regenerated. Dimensions are nominal design inputs, not manufacturing validation.', 'success');
   };
@@ -203,6 +206,7 @@ function initAdvancedStudio({ replaceModel, notify, getState }) {
     writeSpec(project.spec);
     if (project.spec) build();
     $('ws-project-name').value = project.name;
+    if (project.appearance) window.dispatchEvent(new CustomEvent('vulcanus:restore-project', { detail: project.appearance }));
     notify('Loaded project settings. Re-import or load the separately exported GLB to restore arbitrary imported geometry.', 'info');
   });
   $('ws-export-project').addEventListener('click', () => {
@@ -218,11 +222,12 @@ function initAdvancedStudio({ replaceModel, notify, getState }) {
       const data = JSON.parse(await file.text());
       if (data.schema !== 'vulcanus-wheel-project/v1' || !data.spec) throw new Error('Unsupported project schema');
       writeSpec(data.spec); $('ws-project-name').value = data.name || 'Imported Wheel';
-      build(); notify('Project settings imported. Load its GLB separately for the full 3D asset.', 'success');
+      build(); if (data.appearance) window.dispatchEvent(new CustomEvent('vulcanus:restore-project', { detail: data.appearance })); notify('Project settings imported. Load its GLB separately for the full 3D asset.', 'success');
     } catch (error) { notify('Project import failed: ' + error.message, 'error'); }
     e.target.value = '';
   });
   $('ws-check-fitment').addEventListener('click', fitmentCheck);
+  $('ws-import-project-button').addEventListener('click', () => $('ws-import-project').click());
   $('ws-engineering-toggle').addEventListener('change', e => {
     $('ws-engineering-overlay').hidden = !e.target.checked;
     $('ws-engineering-panel').hidden = !e.target.checked;
