@@ -68,10 +68,14 @@ Save this as `wheel-models/BBS/FI-R/metadata.json`:
 
 The API enumerates `metadata.json` objects under `wheel-models/`, reads metadata, and ignores malformed entries. Object keys are not returned in the catalogue payload. No R2 S3 credentials or public bucket URL are required in the browser.
 
+### Legacy root-level GLB files
+
+For compatibility during initial setup, standalone `.glb` files uploaded directly at the bucket root are also discovered. The Worker derives a brand and model label from the filename; for example, `free_bbs_lm_gold_wheels_-_low_poly.glb` is displayed as **BBS LM Gold**. If no `preview.webp` exists, the preview route returns a generated placeholder image. This compatibility path is intended for initial imports; organize future assets using the canonical `wheel-models/{brand}/{model}/` layout and metadata.
+
 ## Upload and refresh
 
 1. Open Cloudflare Dashboard → R2 Object Storage → `vulcanus-wheel-models`.
-2. Upload the files using the exact object keys above.
+2. Upload the files using the exact object keys above. A root-level GLB is accepted for initial imports, but the canonical directory structure is preferred.
 3. Reload the Wheel Studio page. The catalogue is read on page load; no code change or redeployment is needed when adding or replacing model assets.
 4. Select **Customize model** to load the GLB into the existing editor. Local file import remains available as a fallback.
 
