@@ -42,6 +42,7 @@ export default defineConfig({
     outDir: resolve(__dirname, 'dist'),
     emptyOutDir: true,
     rollupOptions: {
+      external: (id) => id === 'three' || id.startsWith('three/addons/'),
       input: {
         main: resolve(__dirname, 'src/landing-page/2/index.html'),
         monoblock: resolve(__dirname, 'src/landing-page/2/wheels/construction/monoblock/index.html'),
