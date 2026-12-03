@@ -78,6 +78,10 @@
         <p-fieldset label="Surface finish">
           <p-select id="surface-finish" label="Surface finish" value="satin"><p-select-option value="satin">Satin</p-select-option><p-select-option value="gloss">Gloss</p-select-option><p-select-option value="matte">Matte</p-select-option><p-select-option value="brushed">Brushed metal</p-select-option><p-select-option value="polished">Polished</p-select-option></p-select>
         </p-fieldset>
+        <p-fieldset label="Fine tune PBR">
+          <p-input-number id="roughness-control" label="Roughness" min="0" max="1" step="0.01" value="0.38"></p-input-number>
+          <p-input-number id="metalness-control" label="Metalness" min="0" max="1" step="0.01" value="0.78"></p-input-number>
+        </p-fieldset>
         <p-fieldset label="Component finish">
           <p-select id="active-component" label="Apply finish to" value="Face"><p-select-option value="Face">Wheel face</p-select-option><p-select-option value="Barrel">Barrel</p-select-option><p-select-option value="Lip">Outer lip</p-select-option><p-select-option value="Bolts">Hardware</p-select-option><p-select-option value="Cap">Centre cap</p-select-option></p-select>
         </p-fieldset>
