@@ -10,8 +10,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "cf:preview": "cf previews deploy --preview-name porsche-pds-preview",
-    "cf:deploy": "npm run build && npx --yes wrangler@4 deploy --config wrangler.jsonc"
+    "cf:deploy": "npm run build && npx --yes wrangler@4 deploy --config wrangler.jsonc",
+    "wrangler:preview": "npm run build && npx --yes wrangler@4.135.0 preview --name porsche-pds-preview --json",
+    "wrangler:validate": "npx --yes wrangler@4.135.0 deploy --dry-run --config wrangler.jsonc"
   },
   "dependencies": {
     "@porsche-design-system/components-js": "4.8.0",
