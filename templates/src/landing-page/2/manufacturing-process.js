@@ -22,8 +22,7 @@ function render() {
       '<div class="mp-step-card__media"><img src="' + s.media.src + '" alt="' + s.media.alt + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
       '<span class="mp-step-card__media-label">INDUSTRY REFERENCE / ' + s.no + '</span></div>' +
       '<div class="mp-step-card__body"><h3>' + s.title + '</h3><p>' + s.desc + '</p>' +
-      '<p-tag variant="secondary">' + s.paramTag + '</p-tag><p-tag variant="info">' + s.qcTag + '</p-tag>' +
-      '<a class="mp-media-credit" href="' + s.media.creditUrl + '" target="_blank" rel="noopener noreferrer">Image: ' + s.media.credit + ' ↗</a></div></article>'
+      '<p-tag variant="secondary">' + s.paramTag + '</p-tag><p-tag variant="info">' + s.qcTag + '</p-tag>' +</div></article>'
   ).join('');
 
   overview.innerHTML = manufacturingSteps.map((s, i) =>
@@ -42,7 +41,7 @@ function render() {
   const gallery = [manufacturingSteps[2], manufacturingSteps[4], manufacturingSteps[3], manufacturingSteps[5], manufacturingSteps[6], manufacturingSteps[8]];
   document.querySelector('.mp-media__gallery').innerHTML = gallery.map((s, i) =>
     '<figure class="mp-gallery-item"><img src="' + s.media.src + '" alt="' + s.media.alt + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
-    '<figcaption><span>0' + (i + 1) + ' / ' + s.title + '</span><a href="' + s.media.creditUrl + '" target="_blank" rel="noopener noreferrer">' + s.media.credit + ' ↗</a></figcaption></figure>'
+    '<figcaption><span>0' + (i + 1) + ' / ' + s.title + '</span></figcaption></figure>'
   ).join('');
 }
 
