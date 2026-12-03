@@ -116,6 +116,69 @@
       <div><p class="vw-studio__eyebrow">WORKSPACE STATUS</p><p-text id="studio-summary">Split 5-Spoke · Graphite · Satin finish</p-text></div>
       <div class="vw-studio__bottom-actions"><p-button-pure id="undo-change" type="button" icon="undo" disabled>Undo</p-button-pure><p-button-pure id="redo-change" type="button" icon="redo" disabled>Redo</p-button-pure><p-button id="reset-design" type="button" variant="tertiary">Reset design</p-button></div>
     </section>
+
+    <section class="vw-studio__advanced" id="ws-parametric-panel" aria-label="Parametric wheel engineering">
+      <div class="vw-studio__advanced-head">
+        <div><p class="vw-studio__eyebrow">ENGINEERING WORKBENCH</p><p-heading tag="h2" size="lg">PARAMETRIC WHEEL DESIGN</p-heading><p-text size="xs" color="contrast-medium">Nominal geometry controls · concept model, not manufacturing CAD</p-text></div>
+        <p-tag id="ws-model-status" color="background">DEMO GEOMETRY</p-tag>
+      </div>
+      <div class="vw-studio__advanced-grid">
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Wheel dimensions</p-heading>
+          <div class="ws-fields">
+            <p-input-number id="ws-diameter" label="Diameter (inch)" min="14" max="24" step="1" value="18"></p-input-number>
+            <p-input-number id="ws-width" label="Width (inch)" min="5" max="15" step="0.5" value="8.5"></p-input-number>
+            <p-input-number id="ws-offset" label="Offset ET (mm)" min="-30" max="80" step="1" value="35"></p-input-number>
+            <p-input-number id="ws-pcd" label="PCD (mm)" min="90" max="180" step="0.1" value="114.3"></p-input-number>
+            <p-input-number id="ws-bore" label="Centre bore (mm)" min="50" max="120" step="0.1" value="73.1"></p-input-number>
+            <p-input-number id="ws-bolts" label="Bolt count" min="4" max="8" step="1" value="5"></p-input-number>
+            <p-input-number id="ws-spokes" label="Spoke count" min="3" max="20" step="1" value="5"></p-input-number>
+            <p-input-number id="ws-concavity" label="Face concavity (mm)" min="0" max="45" step="1" value="18"></p-input-number>
+            <p-input-number id="ws-lip" label="Lip depth (mm)" min="0" max="60" step="1" value="22"></p-input-number>
+            <p-input-number id="ws-face-thickness" label="Face thickness (mm)" min="6" max="30" step="1" value="12"></p-input-number>
+          </div>
+          <div class="ws-action-row"><p-button id="ws-generate" type="button" variant="primary">Generate parametric concept</p-button><p-button id="ws-reset-spec" type="button" variant="tertiary">Reset dimensions</p-button></div>
+          <p-text id="ws-spec-summary" size="xs" color="contrast-medium">18×8.5J · ET35 · 114.3 PCD · 5H</p-text>
+        </div>
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Vehicle fitment comparison</p-heading>
+          <p-text size="xs" color="contrast-medium">Enter the target vehicle's verified wheel specification. Results compare input values only; brake, suspension and fender clearance require physical validation.</p-text>
+          <div class="ws-fields">
+            <p-input-number id="ws-target-diameter" label="Vehicle diameter (inch)" min="10" max="30" step="0.5" value="18"></p-input-number>
+            <p-input-number id="ws-target-width" label="Vehicle width (inch)" min="4" max="16" step="0.5" value="8.5"></p-input-number>
+            <p-input-number id="ws-target-offset" label="Vehicle offset ET (mm)" min="-50" max="100" step="1" value="35"></p-input-number>
+            <p-input-number id="ws-target-pcd" label="Vehicle PCD (mm)" min="90" max="180" step="0.1" value="114.3"></p-input-number>
+            <p-input-number id="ws-target-bore" label="Vehicle centre bore (mm)" min="50" max="120" step="0.1" value="73.1"></p-input-number>
+            <p-input-number id="ws-target-bolts" label="Vehicle bolt count" min="4" max="8" step="1" value="5"></p-input-number>
+          </div>
+          <p-button id="ws-check-fitment" type="button" variant="secondary">Compare fitment inputs</p-button>
+          <p-text id="ws-fitment-summary" size="xs" color="contrast-medium">Enter verified vehicle specifications to compare.</p-text>
+          <ul id="ws-fitment-results" class="ws-fitment-results" aria-live="polite"></ul>
+        </div>
+        <div class="vw-studio__advanced-card ws-project-card">
+          <p-heading tag="h3" size="sm">Project and version management</p-heading>
+          <p-input-text id="ws-project-name" label="Project name" value="My Wheel Project"></p-input-text>
+          <div class="ws-action-row"><p-button id="ws-save-project" type="button" variant="primary">Save project version</p-button><p-button id="ws-export-project" type="button" variant="tertiary">Export project JSON</p-button></div>
+          <div class="ws-action-row"><p-select id="ws-project-list" label="Saved versions"><p-select-option value="">No saved versions</p-select-option></p-select><p-button id="ws-load-project" type="button" variant="secondary" disabled>Load settings</p-button></div>
+          <p-button id="ws-import-project-button" type="button" variant="tertiary">Import project JSON</p-button>
+          <input id="ws-import-project" type="file" accept="application/json,.json" hidden>
+          <p-text id="ws-project-count" size="xs" color="contrast-medium">0 SAVED VERSIONS</p-text>
+          <p-text size="xs" color="contrast-medium">Versions are stored in this browser. Export GLB separately to preserve geometry and supported texture assets.</p-text>
+        </div>
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Engineering inspection</p-heading>
+          <label class="ws-toggle"><input id="ws-engineering-toggle" type="checkbox"> Show nominal engineering annotations</label>
+          <p-button id="ws-view-section" type="button" variant="tertiary" aria-pressed="false">Toggle section inspection aid</p-button>
+          <div id="ws-engineering-panel" hidden>
+            <div class="ws-engineering-stat"><span>Nominal wheel size</span><strong id="ws-eng-size">18 × 8.5 in</strong></div>
+            <div class="ws-engineering-stat"><span>Mounting specification</span><strong id="ws-eng-mount">ET35 · 5×114.3</strong></div>
+            <div class="ws-engineering-stat"><span>Centre bore</span><strong id="ws-eng-bore">73.1 mm</strong></div>
+            <p-text size="xs" color="contrast-medium">Annotations reflect current input values. The section toggle is a visual aid and does not calculate wall thickness or structural stress.</p-text>
+          </div>
+          <div id="ws-engineering-overlay" class="ws-engineering-overlay" hidden>18 × 8.5J · ET35 · 5×114.3 · 73.1 CB</div>
+        </div>
+      </div>
+    </section>
   </main>
   <script type="module" src="./wheel-studio.js"></script>
 </body>
