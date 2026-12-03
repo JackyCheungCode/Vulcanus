@@ -39,3 +39,57 @@
 @media(prefers-reduced-motion:reduce){.mp-hero__video{display:none}}
 
 .mp-hero,.mp-section-dark{color-scheme:dark}
+
+/* Light visual system and restrained Porsche-inspired panel geometry */
+.manufacturing-page{--mp-ink:#202326;--mp-paper:#f3f3f3;--mp-muted:#687078;--mp-accent:#d94f32;background:#fff;color:#202326}
+.mp-hero{background:#e7e9ea;color:#202326;border-radius:18px;overflow:hidden;margin:16px 16px 0;min-height:min(780px,88svh)}
+.mp-hero__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%}
+.mp-hero__veil{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.54) 48%,rgba(255,255,255,.08)),linear-gradient(0deg,rgba(255,255,255,.25),transparent 60%)}
+.mp-hero__lead{color:#343a3f}
+.mp-hero__index{color:#343a3f}
+.mp-hero__badges span{border-color:#737a80;color:#202326}
+.mp-hero__cta{color:#202326;--p-link-color:#202326}
+.mp-overview{background:#fff;border-bottom:1px solid #e1e3e5}
+.mp-section-dark,.mp-section-light{background:#f3f3f3;color:#202326;color-scheme:light}
+.mp-section-dark{border-radius:16px;margin:16px;padding:72px 0}
+.mp-section-light{border-radius:16px;margin:16px;padding-top:72px;padding-bottom:72px}
+.mp-section-head>p,.mp-section-head--light>p{color:#596168}
+.mp-timeline__toolbar>span{color:#343a3f}
+.mp-progress{background:#d5d8da}
+.mp-arrows p-button-pure{--p-button-pure-color:#202326;--p-button-pure-hover-color:#000}
+.mp-step-card{background:#fff;color:#202326;border:1px solid #d7dadd;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.035)}
+.mp-step-card.is-dimmed{opacity:.78}
+.mp-step-card.is-active{border-color:#d94f32;opacity:1}
+.mp-step-card__top{color:#596168}
+.mp-step-card__body p{color:#4e565d}
+.mp-step-card__media{border-radius:0;overflow:hidden}
+.mp-step-card__body p-tag{color:#30363b}
+.mp-grain__visual,.mp-qc__grid article,.mp-test-grid article,.mp-stats__grid article,.mp-gallery-item{border-radius:12px;overflow:hidden}
+.mp-qc__grid article{background:#fff;border-color:#d9dcde}
+.mp-test-grid article{background:#fff;border-color:#d9dcde}
+.mp-test-grid p,.mp-qc ul,.mp-stats__grid p{color:#50585e}
+.mp-footnote{color:#596168}
+.mp-gallery-item{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.mp-gallery-item img{border-radius:12px 12px 0 0}
+.mp-gallery-item figcaption{color:#40484e}
+.mp-faq__list p-accordion{--p-accordion-radius:12px;--p-accordion-background:#fff;--p-accordion-color:#202326}
+.mp-inquiry{background:#f3f3f3;color:#202326;border-radius:16px;margin:16px;padding:72px max(5vw,calc((100vw - 1320px)/2));color-scheme:light}
+.mp-inquiry__copy>p:not(.mp-eyebrow){color:#50585e}
+.mp-inquiry__contacts a{color:#202326}
+.mp-form{background:#fff;border:1px solid #d9dcde;border-radius:14px;padding:30px;color:#202326;box-shadow:0 2px 12px rgba(0,0,0,.035)}
+.mp-form label,.mp-form small{color:#454d53}
+.mp-form input,.mp-form textarea{background:#fff;border:1px solid #9ba2a7;color:#202326;border-radius:6px}
+.mp-form input::placeholder,.mp-form textarea::placeholder{color:#687078;opacity:1}
+.mp-form input:focus,.mp-form textarea:focus{outline:2px solid #245f9e;outline-offset:2px;border-color:#245f9e}
+.mp-form__status{color:#245f36}
+.mp-form__submit{--p-button-bg:#202326;--p-button-fg:#fff;--p-button-hover-bg:#3a4045}
+.mp-hero,.mp-section-dark,.mp-section-light,.mp-inquiry{color-scheme:light}
+.mp-media__gallery{gap:16px}
+.mp-gallery-item figcaption{padding:14px 16px;font-size:11px}
+.mp-hero__image{display:block}
+@media(max-width:767px){
+ .mp-hero{margin:8px 8px 0;border-radius:12px;min-height:76svh}
+ .mp-section-dark,.mp-section-light,.mp-inquiry{margin:8px;border-radius:12px;padding-top:52px;padding-bottom:52px}
+ .mp-inquiry{padding-left:6vw;padding-right:6vw}
+ .mp-form{padding:18px}
+}
