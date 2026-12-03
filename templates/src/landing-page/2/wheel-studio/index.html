@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vulcanus 3D Wheel Studio — inspect, customize and export forged wheel models.">
+  <meta name="theme-color" content="#eeeff2">
+  <title>3D Wheel Studio | Vulcanus</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+  </script>
+</head>
+<body class="vw-studio-body">
+  <main class="vw-studio">
+    <section class="vw-studio__intro col-wide">
+      <div>
+        <p class="vw-studio__eyebrow">VULCANUS / DIGITAL WORKSHOP</p>
+        <p-heading tag="h1" size="2xl">3D WHEEL STUDIO</p-heading>
+        <p-text class="vw-studio__lead">Inspect. Configure. Refine.</p-text>
+      </div>
+      <p-tag color="background">BETA · MODEL WORKSPACE</p-tag>
+    </section>
+
+    <section class="vw-studio__workspace" aria-label="3D wheel editing workspace">
+      <aside class="vw-studio__sidebar vw-studio__sidebar--left" aria-label="Model and parts">
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">MODEL</p-heading><p-tag id="model-status" color="background">DEMO MODEL</p-tag></div>
+        <div class="vw-studio__model-card">
+          <div class="vw-studio__model-mark" aria-hidden="true">V</div>
+          <div><strong id="model-name">Split 5-Spoke</strong><p-text size="xs" color="contrast-medium" id="model-meta">Procedural preview · editable</p-text></div>
+        </div>
+        <p-button id="upload-model" type="button" variant="secondary" icon="upload" class="vw-studio__full-button">Import 3D Model</p-button>
+        <input id="model-file" type="file" multiple accept=".glb,.gltf,.obj,.fbx,.stl,.mtl,.png,.jpg,.jpeg,.webp" hidden>
+        <p-text size="xs" color="contrast-medium" class="vw-studio__hint">GLB, GLTF, OBJ, FBX and STL. GLB is recommended.</p-text>
+        <div class="vw-studio__divider"></div>
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">COMPONENTS</p-heading><p-button-pure id="show-all-parts" type="button" icon="eye">Show all</p-button-pure></div>
+        <div class="vw-studio__parts" id="parts-list">
+          <label class="vw-studio__part"><input type="checkbox" data-part="Face" checked><span>Wheel face</span><small>01</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Barrel" checked><span>Barrel</span><small>02</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Lip" checked><span>Outer lip</span><small>03</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Bolts" checked><span>Hardware</span><small>04</small></label>
+          <label class="vw-studio__part"><input type="checkbox" data-part="Cap" checked><span>Centre cap</span><small>05</small></label>
+        </div>
+        <p-text size="xs" color="contrast-medium" class="vw-studio__hint">Imported models are listed by mesh name when the file contains separate objects.</p-text>
+      </aside>
+
+      <section class="vw-studio__viewport-panel" aria-label="3D viewport">
+        <div class="vw-studio__viewport-top">
+          <div><p class="vw-studio__eyebrow">LIVE VIEWPORT</p><strong id="viewport-label">SPLIT 5-SPOKE / FRONT</strong></div>
+          <div class="vw-studio__view-actions">
+            <p-button-pure id="view-front" type="button" title="Front view">Front</p-button-pure>
+            <p-button-pure id="view-side" type="button" title="Side view">Side</p-button-pure>
+            <p-button-pure id="view-reset" type="button" title="Reset view">Reset</p-button-pure>
+            <p-button-pure id="view-fullscreen" type="button" title="Fullscreen">Fullscreen</p-button-pure>
+          </div>
+        </div>
+        <div class="vw-studio__canvas-wrap" id="viewport">
+          <canvas id="wheel-canvas" aria-label="Interactive 3D wheel preview"></canvas>
+          <div class="vw-studio__canvas-overlay"><span><i></i> REAL-TIME 3D</span><span>DRAG TO ORBIT · SCROLL TO ZOOM</span></div>
+          <div class="vw-studio__loading" id="viewport-loading">Preparing 3D workspace…</div>
+        </div>
+        <div class="vw-studio__viewport-foot">
+          <span id="mesh-count">05 COMPONENTS</span><span>WEBGL VIEWPORT</span><span id="render-state">READY</span>
+        </div>
+      </section>
+
+      <aside class="vw-studio__sidebar vw-studio__sidebar--right" aria-label="Appearance and material controls">
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">APPEARANCE</p-heading><p-tag color="background">PBR</p-tag></div>
+        <p-fieldset label="Base colour">
+          <p-radio-group id="wheel-colour" label="Wheel colour" hide-label direction="row" value="graphite">
+            <p-radio-group-option value="graphite" label="Graphite"><span class="vw-studio__swatch" style="--swatch:#34383d"></span></p-radio-group-option>
+            <p-radio-group-option value="black" label="Satin black"><span class="vw-studio__swatch" style="--swatch:#101113"></span></p-radio-group-option>
+            <p-radio-group-option value="silver" label="Silver"><span class="vw-studio__swatch" style="--swatch:#c3c7ca"></span></p-radio-group-option>
+            <p-radio-group-option value="bronze" label="Bronze"><span class="vw-studio__swatch" style="--swatch:#98704b"></span></p-radio-group-option>
+            <p-radio-group-option value="gold" label="Gold"><span class="vw-studio__swatch" style="--swatch:#b99a50"></span></p-radio-group-option>
+          </p-radio-group>
+        </p-fieldset>
+        <p-fieldset label="Custom colour">
+          <p-input-text id="custom-colour" label="HEX colour" value="#34383d"></p-input-text>
+        </p-fieldset>
+        <p-fieldset label="Surface finish">
+          <p-select id="surface-finish" label="Surface finish" value="satin"><p-select-option value="satin">Satin</p-select-option><p-select-option value="gloss">Gloss</p-select-option><p-select-option value="matte">Matte</p-select-option><p-select-option value="brushed">Brushed metal</p-select-option><p-select-option value="polished">Polished</p-select-option></p-select>
+        </p-fieldset>
+        <p-fieldset label="Fine tune PBR">
+          <p-input-number id="roughness-control" label="Roughness" min="0" max="1" step="0.01" value="0.38"></p-input-number>
+          <p-input-number id="metalness-control" label="Metalness" min="0" max="1" step="0.01" value="0.78"></p-input-number>
+        </p-fieldset>
+        <p-fieldset label="PBR texture maps">
+          <p-select id="texture-map-type" label="Texture channel" value="map"><p-select-option value="map">Base colour</p-select-option><p-select-option value="roughnessMap">Roughness</p-select-option><p-select-option value="metalnessMap">Metalness</p-select-option><p-select-option value="normalMap">Normal</p-select-option></p-select>
+          <p-button id="upload-texture" type="button" variant="tertiary" icon="upload">Upload selected map</p-button>
+          <input id="texture-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <p-button id="clear-texture" type="button" variant="tertiary">Clear selected map</p-button>
+        </p-fieldset>
+        <p-fieldset label="Component finish">
+          <p-select id="active-component" label="Apply finish to" value="Face"><p-select-option value="Face">Wheel face</p-select-option><p-select-option value="Barrel">Barrel</p-select-option><p-select-option value="Lip">Outer lip</p-select-option><p-select-option value="Bolts">Hardware</p-select-option><p-select-option value="Cap">Centre cap</p-select-option><p-select-option value="Other">Other / unclassified</p-select-option></p-select>
+        </p-fieldset>
+        <div class="vw-studio__divider"></div>
+        <div class="vw-studio__section-head"><p-heading tag="h2" size="sm">MODEL TOOLS</p-heading></div>
+        <div class="vw-studio__tool-list">
+          <p-button id="toggle-cap" type="button" variant="tertiary" icon="minus">Remove centre cap</p-button>
+          <p-button id="restore-cap" type="button" variant="tertiary" icon="plus">Restore centre cap</p-button>
+          <p-button id="replace-cap" type="button" variant="tertiary" icon="upload">Replace centre cap model</p-button>
+          <p-input-number id="cap-scale" label="Replacement scale" min="0.5" max="1.5" step="0.01" value="1"></p-input-number>
+          <p-input-number id="cap-rotation" label="Face rotation (degrees)" min="-180" max="180" step="1" value="0"></p-input-number>
+          <input id="cap-file" type="file" accept=".glb,.gltf,.obj,.fbx,.stl" hidden>
+          <p-button id="upload-cap-logo" type="button" variant="tertiary" icon="image">Upload centre cap logo</p-button>
+          <input id="cap-logo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <p-button id="clear-cap-logo" type="button" variant="tertiary">Clear logo</p-button>
+          <p-button id="export-glb" type="button" variant="secondary" icon="download">Export GLB</p-button><p-button id="export-config" type="button" variant="tertiary" icon="download">Export configuration JSON</p-button>
+        </div>
+        <p-inline-notification id="studio-notice" state="info" heading="Model preview" description="The included wheel is a procedural demonstration model. Import a production mesh to edit its geometry and materials."></p-inline-notification>
+        <p-text size="xs" color="contrast-medium" class="vw-studio__hint">Colour and finish are visual previews only. Final appearance depends on the source model's mesh and material structure.</p-text>
+      </aside>
+    </section>
+    <section class="vw-studio__bottom col-wide">
+      <div><p class="vw-studio__eyebrow">WORKSPACE STATUS</p><p-text id="studio-summary">Split 5-Spoke · Graphite · Satin finish</p-text></div>
+      <div class="vw-studio__bottom-actions"><p-button-pure id="undo-change" type="button" icon="undo" disabled>Undo</p-button-pure><p-button-pure id="redo-change" type="button" icon="redo" disabled>Redo</p-button-pure><p-button id="reset-design" type="button" variant="tertiary">Reset design</p-button></div>
+    </section>
+
+    <section class="vw-studio__advanced" id="ws-parametric-panel" aria-label="Parametric wheel engineering">
+      <div class="vw-studio__advanced-head">
+        <div><p class="vw-studio__eyebrow">ENGINEERING WORKBENCH</p><p-heading tag="h2" size="lg">PARAMETRIC WHEEL DESIGN</p-heading><p-text size="xs" color="contrast-medium">Nominal geometry controls · concept model, not manufacturing CAD</p-text></div>
+        <p-tag id="ws-model-status" color="background">DEMO GEOMETRY</p-tag>
+      </div>
+      <div class="vw-studio__advanced-grid">
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Wheel dimensions</p-heading>
+          <div class="ws-fields">
+            <p-input-number id="ws-diameter" label="Diameter (inch)" min="14" max="24" step="1" value="18"></p-input-number>
+            <p-input-number id="ws-width" label="Width (inch)" min="5" max="15" step="0.5" value="8.5"></p-input-number>
+            <p-input-number id="ws-offset" label="Offset ET (mm)" min="-30" max="80" step="1" value="35"></p-input-number>
+            <p-input-number id="ws-pcd" label="PCD (mm)" min="90" max="180" step="0.1" value="114.3"></p-input-number>
+            <p-input-number id="ws-bore" label="Centre bore (mm)" min="50" max="120" step="0.1" value="73.1"></p-input-number>
+            <p-input-number id="ws-bolts" label="Bolt count" min="4" max="8" step="1" value="5"></p-input-number>
+            <p-input-number id="ws-spokes" label="Spoke count" min="3" max="20" step="1" value="5"></p-input-number>
+            <p-input-number id="ws-concavity" label="Face concavity (mm)" min="0" max="45" step="1" value="18"></p-input-number>
+            <p-input-number id="ws-lip" label="Lip depth (mm)" min="0" max="60" step="1" value="22"></p-input-number>
+            <p-input-number id="ws-face-thickness" label="Face thickness (mm)" min="6" max="30" step="1" value="12"></p-input-number>
+          </div>
+          <div class="ws-action-row"><p-button id="ws-generate" type="button" variant="primary">Generate parametric concept</p-button><p-button id="ws-reset-spec" type="button" variant="tertiary">Reset dimensions</p-button></div>
+          <p-text id="ws-spec-summary" size="xs" color="contrast-medium">18×8.5J · ET35 · 114.3 PCD · 5H</p-text>
+        </div>
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Vehicle fitment comparison</p-heading>
+          <p-text size="xs" color="contrast-medium">Enter the target vehicle's verified wheel specification. Results compare input values only; brake, suspension and fender clearance require physical validation.</p-text>
+          <div class="ws-fields">
+            <p-input-number id="ws-target-diameter" label="Vehicle diameter (inch)" min="10" max="30" step="0.5" value="18"></p-input-number>
+            <p-input-number id="ws-target-width" label="Vehicle width (inch)" min="4" max="16" step="0.5" value="8.5"></p-input-number>
+            <p-input-number id="ws-target-offset" label="Vehicle offset ET (mm)" min="-50" max="100" step="1" value="35"></p-input-number>
+            <p-input-number id="ws-target-pcd" label="Vehicle PCD (mm)" min="90" max="180" step="0.1" value="114.3"></p-input-number>
+            <p-input-number id="ws-target-bore" label="Vehicle centre bore (mm)" min="50" max="120" step="0.1" value="73.1"></p-input-number>
+            <p-input-number id="ws-target-bolts" label="Vehicle bolt count" min="4" max="8" step="1" value="5"></p-input-number>
+          </div>
+          <p-button id="ws-check-fitment" type="button" variant="secondary">Compare fitment inputs</p-button>
+          <p-text id="ws-fitment-summary" size="xs" color="contrast-medium">Enter verified vehicle specifications to compare.</p-text>
+          <p-text id="ws-clearance-delta" size="xs" color="contrast-medium">Outer and inner wheel-edge deltas will appear after comparison.</p-text>
+          <ul id="ws-fitment-results" class="ws-fitment-results" aria-live="polite"></ul>
+        </div>
+        <div class="vw-studio__advanced-card ws-project-card">
+          <p-heading tag="h3" size="sm">Project and version management</p-heading>
+          <p-input-text id="ws-project-name" label="Project name" value="My Wheel Project"></p-input-text>
+          <div class="ws-action-row"><p-button id="ws-save-project" type="button" variant="primary">Save project version</p-button><p-button id="ws-export-project" type="button" variant="tertiary">Export project JSON</p-button></div>
+          <div class="ws-action-row"><select id="ws-project-list" aria-label="Saved project versions"><option value="">No saved versions</option></select><p-button id="ws-load-project" type="button" variant="secondary" disabled>Load settings</p-button></div>
+          <p-button id="ws-import-project-button" type="button" variant="tertiary">Import project JSON</p-button>
+          <input id="ws-import-project" type="file" accept="application/json,.json" hidden>
+          <p-text id="ws-project-count" size="xs" color="contrast-medium">0 SAVED VERSIONS</p-text>
+          <p-text size="xs" color="contrast-medium">Versions are stored in this browser. Export GLB separately to preserve geometry and supported texture assets.</p-text>
+        </div>
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Engineering inspection</p-heading>
+          <label class="ws-toggle"><input id="ws-engineering-toggle" type="checkbox"> Show nominal engineering annotations</label>
+          <p-button id="ws-view-section" type="button" variant="tertiary" aria-pressed="false">Toggle section inspection aid</p-button>
+          <div id="ws-engineering-panel" hidden>
+            <div class="ws-engineering-stat"><span>Nominal wheel size</span><strong id="ws-eng-size">18 × 8.5 in</strong></div>
+            <div class="ws-engineering-stat"><span>Mounting specification</span><strong id="ws-eng-mount">ET35 · 5×114.3</strong></div>
+            <div class="ws-engineering-stat"><span>Centre bore</span><strong id="ws-eng-bore">73.1 mm</strong></div>
+            <p-text size="xs" color="contrast-medium">Annotations reflect current input values. The section toggle is a visual aid and does not calculate wall thickness or structural stress.</p-text>
+          </div>
+          <div id="ws-engineering-overlay" class="ws-engineering-overlay" hidden>18 × 8.5J · ET35 · 5×114.3 · 73.1 CB</div>
+        </div>
+
+        <div class="vw-studio__advanced-card">
+          <p-heading tag="h3" size="sm">Material library & viewport rendering</p-heading>
+          <p-text size="xs" color="contrast-medium">Curated PBR starting points. Final appearance depends on source UVs, texture maps and lighting.</p-text>
+          <p-select id="ws-material-preset" label="Material preset" value="forgedSilver">
+            <p-select-option value="forgedSilver">Forged Silver</p-select-option>
+            <p-select-option value="satinBlack">Satin Black</p-select-option>
+            <p-select-option value="polished">Polished Aluminium</p-select-option>
+            <p-select-option value="brushedTitanium">Brushed Titanium</p-select-option>
+            <p-select-option value="ceramicWhite">Ceramic White</p-select-option>
+            <p-select-option value="bronze">Satin Bronze</p-select-option>
+          </p-select>
+          <p-button id="ws-apply-material" type="button" variant="secondary">Apply material preset</p-button>
+          <div class="ws-fields ws-render-fields">
+            <p-input-number id="ws-render-exposure" label="Render exposure" min="0.5" max="2" step="0.05" value="1.15"></p-input-number>
+            <p-select id="ws-render-quality" label="Viewport quality" value="high"><p-select-option value="high">High · 2× DPR</p-select-option><p-select-option value="standard">Standard · 1× DPR</p-select-option></p-select>
+          </div>
+          <p-button id="ws-render-apply" type="button" variant="tertiary">Apply viewport settings</p-button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./wheel-studio.js"></script>
+  <script type="module" src="./model-library.js"></script>
+</body>
+</html>

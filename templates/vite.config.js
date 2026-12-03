@@ -42,6 +42,7 @@ export default defineConfig({
     outDir: resolve(__dirname, 'dist'),
     emptyOutDir: true,
     rollupOptions: {
+      external: (id) => id === 'three' || id.startsWith('three/addons/'),
       input: {
         main: resolve(__dirname, 'src/landing-page/2/index.html'),
         monoblock: resolve(__dirname, 'src/landing-page/2/wheels/construction/monoblock/index.html'),
@@ -52,6 +53,7 @@ export default defineConfig({
         motorsport: resolve(__dirname, 'src/landing-page/2/wheels/performance/motorsport/index.html'),
         design: resolve(__dirname, 'src/landing-page/2/wheels/design/index.html'),
         configure: resolve(__dirname, 'src/landing-page/2/configure/index.html'),
+        wheelStudio: resolve(__dirname, 'src/landing-page/2/wheel-studio/index.html'),
         manufacturingProcess: resolve(__dirname, 'src/landing-page/2/forged-wheel-manufacturing-process/index.html'),
         ySpoke: resolve(__dirname, 'src/landing-page/2/wheels/design/y-spoke/index.html'),
         multiSpoke: resolve(__dirname, 'src/landing-page/2/wheels/design/multi-spoke/index.html'),
