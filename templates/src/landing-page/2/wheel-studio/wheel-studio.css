@@ -34,7 +34,7 @@
 .vw-studio__loading[hidden]{display:none}
 .vw-studio__viewport-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #eceeef;color:#85898d;font-size:9px;letter-spacing:.1em}
 .vw-studio__sidebar--right p-fieldset{display:block;margin:0 0 20px}
-.vw-studio__sidebar--right p-select{display:block;width:100%}
+.vw-studio__sidebar--right p-select,.vw-studio__sidebar--right p-input-number{display:block;width:100%}.vw-studio__sidebar--right p-input-number{margin:0 0 12px}
 .vw-studio__swatch{display:block;width:20px;height:20px;border:1px solid #0002;border-radius:50%;background:var(--swatch)}
 .vw-studio__tool-list{display:grid;gap:8px}
 .vw-studio__tool-list p-button{width:100%}
