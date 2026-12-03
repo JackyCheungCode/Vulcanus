@@ -85,7 +85,12 @@
           <p-input-number id="roughness-control" label="Roughness" min="0" max="1" step="0.01" value="0.38"></p-input-number>
           <p-input-number id="metalness-control" label="Metalness" min="0" max="1" step="0.01" value="0.78"></p-input-number>
         </p-fieldset>
-        <p-fieldset label="Texture map"><p-button id="upload-texture" type="button" variant="tertiary" icon="upload">Upload base-colour texture</p-button><input id="texture-file" type="file" accept="image/png,image/jpeg,image/webp" hidden><p-button id="clear-texture" type="button" variant="tertiary">Clear texture</p-button></p-fieldset>
+        <p-fieldset label="PBR texture maps">
+          <p-select id="texture-map-type" label="Texture channel" value="map"><p-select-option value="map">Base colour</p-select-option><p-select-option value="roughnessMap">Roughness</p-select-option><p-select-option value="metalnessMap">Metalness</p-select-option><p-select-option value="normalMap">Normal</p-select-option></p-select>
+          <p-button id="upload-texture" type="button" variant="tertiary" icon="upload">Upload selected map</p-button>
+          <input id="texture-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <p-button id="clear-texture" type="button" variant="tertiary">Clear selected map</p-button>
+        </p-fieldset>
         <p-fieldset label="Component finish">
           <p-select id="active-component" label="Apply finish to" value="Face"><p-select-option value="Face">Wheel face</p-select-option><p-select-option value="Barrel">Barrel</p-select-option><p-select-option value="Lip">Outer lip</p-select-option><p-select-option value="Bolts">Hardware</p-select-option><p-select-option value="Cap">Centre cap</p-select-option><p-select-option value="Other">Other / unclassified</p-select-option></p-select>
         </p-fieldset>
@@ -99,7 +104,7 @@
           <p-button id="upload-cap-logo" type="button" variant="tertiary" icon="image">Upload centre cap logo</p-button>
           <input id="cap-logo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
           <p-button id="clear-cap-logo" type="button" variant="tertiary">Clear logo</p-button>
-          <p-button id="export-glb" type="button" variant="secondary" icon="download">Export GLB</p-button>
+          <p-button id="export-glb" type="button" variant="secondary" icon="download">Export GLB</p-button><p-button id="export-config" type="button" variant="tertiary" icon="download">Export configuration JSON</p-button>
         </div>
         <p-inline-notification id="studio-notice" state="info" heading="Model preview" description="The included wheel is a procedural demonstration model. Import a production mesh to edit its geometry and materials."></p-inline-notification>
         <p-text size="xs" color="contrast-medium" class="vw-studio__hint">Colour and finish are visual previews only. Final appearance depends on the source model's mesh and material structure.</p-text>
