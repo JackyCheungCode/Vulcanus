@@ -44,6 +44,7 @@ let replacedCap = null;
 let originalCap = null;
 let capLogoTexture = null;
 let capLogoDecal = null;
+const textureMapKeys = ['map', 'roughnessMap', 'metalnessMap', 'normalMap'];
 
 const colours = {graphite:'#34383d',black:'#101113',silver:'#c3c7ca',bronze:'#98704b',gold:'#b99a50',custom:'#34383d'};
 const finish = {satin:{roughness:.38,metalness:.78},gloss:{roughness:.12,metalness:.72},matte:{roughness:.82,metalness:.24},brushed:{roughness:.29,metalness:.9},polished:{roughness:.08,metalness:.96}};
@@ -94,6 +95,70 @@ function restoreHistory(index){const item=history[index];if(!item)return;history
 function updateSummary(){const colourLabel={graphite:'Graphite',black:'Satin Black',silver:'Silver',bronze:'Bronze',gold:'Gold',custom:'Custom '+colours.custom}[colourKey];const finishLabel=finishKey[0].toUpperCase()+finishKey.slice(1);$('studio-summary').textContent=currentModelName+' · '+colourLabel+' · '+finishLabel+' finish';}
 function classifyMesh(obj,root){const n=(obj.name||'').toLowerCase();if(/(center.?cap|centre.?cap|hub.?cap|\bcap\b)/.test(n))return 'Cap';if(/(bolt|lug|hardware|screw)/.test(n))return 'Bolts';if(/(barrel|inner.?drum)/.test(n))return 'Barrel';if(/(lip|rim.?edge)/.test(n))return 'Lip';if(/(spoke|face|disc|wheel.?center)/.test(n))return 'Face';const b=new THREE.Box3().setFromObject(obj),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),wheelBox=new THREE.Box3().setFromObject(root),ws=wheelBox.getSize(new THREE.Vector3()),radius=Math.max(ws.x,ws.y)*.5,radial=Math.hypot(c.x-wheelBox.getCenter(new THREE.Vector3()).x,c.y-wheelBox.getCenter(new THREE.Vector3()).y);if(radial<radius*.22&&Math.max(s.x,s.y)<radius*.55&&s.z<radius*.5)return 'Cap';return 'Other';}
 function eachMaterial(mesh,fn){const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mats.forEach(m=>m&&fn(m));}
+function targetMeshes(){
+  const root=importedRoot||wheelRoot, targets=[];
+  if(selectedMesh) return [selectedMesh];
+  if(importedRoot){root.traverse(o=>{if(o.isMesh&&classifyMesh(o,root)===activePart)targets.push(o);});}
+  else {const part=generatedParts[activePart];if(part)part.traverse(o=>{if(o.isMesh)targets.push(o);});}
+  return targets;
+}
+function isolateTargetMaterials(meshes){
+  const root=importedRoot||wheelRoot, counts=new Map(), targets=new Set(meshes);
+  root.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of new Set(mats.filter(Boolean)))counts.set(m,(counts.get(m)||0)+1);});
+  meshes.forEach(mesh=>{
+    const wasArray=Array.isArray(mesh.material), mats=wasArray?mesh.material:[mesh.material];
+    const next=mats.map(m=>m&&(counts.get(m)||0)>1?m.clone():m);
+    mesh.material=wasArray?next:next[0];
+  });
+}
+function applyTextureFile(file){
+  const mapKey=$('texture-map-type').value||'map';
+  if(!textureMapKeys.includes(mapKey)){notify('Unsupported texture map type.','warning');return;}
+  const url=URL.createObjectURL(file);
+  new THREE.TextureLoader().load(url,texture=>{
+    URL.revokeObjectURL(url);
+    texture.colorSpace=mapKey==='map'?THREE.SRGBColorSpace:THREE.NoColorSpace;
+    texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+    const meshes=targetMeshes();
+    if(!meshes.length){texture.dispose();notify('No target meshes found for '+activePart+'.','warning');return;}
+    isolateTargetMaterials(meshes);
+    meshes.forEach(mesh=>eachMaterial(mesh,material=>{
+      if(material[mapKey])material[mapKey].dispose();
+      material[mapKey]=texture;
+      material.needsUpdate=true;
+    }));
+    notify(mapKey+' applied to '+meshes.length+' mesh(es).','success');
+  },undefined,error=>{URL.revokeObjectURL(url);notify('Texture could not be loaded: '+error.message,'error');});
+}
+function clearTextureMap(){
+  const mapKey=$('texture-map-type').value||'map', meshes=targetMeshes();
+  if(!meshes.length){notify('No target meshes found for '+activePart+'.','warning');return;}
+  isolateTargetMaterials(meshes);
+  meshes.forEach(mesh=>eachMaterial(mesh,material=>{
+    if(material[mapKey]){material[mapKey].dispose();material[mapKey]=null;material.needsUpdate=true;}
+  }));
+  notify(mapKey+' cleared from '+meshes.length+' mesh(es).');
+}
+function downloadBlob(blob,filename){
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=filename;link.click();
+  window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportConfiguration(){
+  const root=importedRoot||wheelRoot, box=new THREE.Box3().setFromObject(root), size=box.getSize(new THREE.Vector3());
+  const meshes=[];
+  root.traverse(o=>{
+    if(!o.isMesh)return;
+    const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>m?{
+      name:m.name||'',color:m.color?'#'+m.color.getHexString():null,roughness:m.roughness??null,
+      metalness:m.metalness??null,maps:Object.fromEntries(textureMapKeys.map(k=>[k,Boolean(m[k])]))
+    }:null);
+    meshes.push({name:o.name||'Unnamed mesh',uuid:o.uuid,component:importedRoot?classifyMesh(o,root):o.parent?.name||'Other',visible:o.visible,materials});
+  });
+  const config={schema:'vulcanus-wheel-studio/v1',createdAt:new Date().toISOString(),model:{name:currentModelName,source:importedRoot?'imported':'procedural-demo',dimensions:{x:+size.x.toFixed(5),y:+size.y.toFixed(5),z:+size.z.toFixed(5)}},appearance:{colourPreset:colourKey,customColour:colours.custom,finish:finishKey,roughness:roughnessValue,metalness:metalnessValue,targetComponent:activePart,selectedMesh:selectedMesh?.name||null},centreCap:{replaced:Boolean(replacedCap),logoApplied:Boolean(capLogoTexture)},meshes};
+  downloadBlob(new Blob([JSON.stringify(config,null,2)],{type:'application/json'}),'vulcanus-wheel-configuration.json');
+  notify('Configuration JSON exported. Texture image files are referenced by presence only; use GLB to package supported texture assets.','success');
+}
 function applyMaterial(record=true){if(importedRoot){const matches=[];importedRoot.traverse(obj=>{if(obj.isMesh&&(selectedMesh?obj===selectedMesh:classifyMesh(obj,importedRoot)===activePart))matches.push(obj);});matches.forEach(obj=>eachMaterial(obj,m=>{m.color?.set(colours[colourKey]);m.roughness=roughnessValue;m.metalness=metalnessValue;m.needsUpdate=true;}));if(!matches.length)notify('No imported meshes were identified for '+activePart+'. Rename the mesh or edit its material in the source model.','warning');}else{const part=selectedMesh||generatedParts[activePart];if(part)part.traverse(o=>{if(o.isMesh)eachMaterial(o,m=>{if(m.color)m.color.set(colours[colourKey]);m.roughness=roughnessValue;m.metalness=metalnessValue;m.needsUpdate=true;});});}updateSummary();if(record)saveHistory();}
 function replaceModel(root,name){if(importedRoot)scene.remove(importedRoot);scene.remove(wheelRoot);importedRoot=root;root.position.set(0,0,0);scene.add(root);currentModelName=name;selectedMesh=null;history=[];historyIndex=-1;$('model-name').textContent=name;$('model-meta').textContent='Imported mesh · auto-classified';$('model-status').textContent='IMPORTED';$('viewport-label').textContent=name.toUpperCase()+' / 3D';$('parts-list').innerHTML='';let i=0;root.traverse(obj=>{if(!obj.isMesh)return;i++;const row=document.createElement('label');row.className='vw-studio__part';const check=document.createElement('input');check.type='checkbox';check.checked=true;check.addEventListener('change',()=>obj.visible=check.checked);const title=document.createElement('span');title.textContent=obj.name||'Mesh '+i;title.title='Select this mesh for individual material editing';title.addEventListener('click',event=>{event.preventDefault();selectedMesh=obj;activePart=classifyMesh(obj,root);$('active-component').value=activePart;notify('Selected mesh: '+(obj.name||'Mesh '+i)+'. Material changes will target this mesh only.','info');});const num=document.createElement('small');num.textContent=classifyMesh(obj,root).toUpperCase();row.append(check,title,num);$('parts-list').append(row);});const box=new THREE.Box3().setFromObject(root);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());root.position.sub(center);const max=Math.max(size.x,size.y,size.z)||1;camera.position.set(0,max*.18,max*2.7);controls.target.set(0,0,0);controls.update();updatePartCount();saveHistory();notify('Imported '+name+'. Meshes have been classified by name and geometry; classifications are heuristic and may need source-model cleanup.','success');}
 async function parseModelFile(file){const ext=file.name.split('.').pop().toLowerCase(),url=URL.createObjectURL(file);try{if(ext==='glb'||ext==='gltf')return await new Promise((resolve,reject)=>new GLTFLoader().load(url,g=>resolve(g.scene),undefined,reject));if(ext==='obj')return new OBJLoader().parse(await file.text());if(ext==='fbx')return new FBXLoader().parse(await file.arrayBuffer(),'');if(ext==='stl'){const g=new STLLoader().parse(await file.arrayBuffer()),group=new THREE.Group();group.add(new THREE.Mesh(g,makeMaterial(colours[colourKey],roughnessValue,metalnessValue)));return group;}throw new Error('Unsupported file format');}finally{URL.revokeObjectURL(url);}}
@@ -131,4 +196,8 @@ $('reset-design').addEventListener('click',resetDemo);
 $('undo-change').addEventListener('click',()=>{if(historyIndex>0)restoreHistory(historyIndex-1);});
 $('redo-change').addEventListener('click',()=>{if(historyIndex<history.length-1)restoreHistory(historyIndex+1);});
 $('export-glb').addEventListener('click',()=>{const target=importedRoot||wheelRoot;new GLTFExporter().parse(target,result=>{const blob=new Blob([result],{type:'model/gltf-binary'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='vulcanus-wheel-configuration.glb';link.click();URL.revokeObjectURL(link.href);notify('GLB export generated.','success');},error=>notify('GLB export failed: '+error.message,'error'),{binary:true});});
+$('upload-texture').addEventListener('click',()=>$('texture-file').click());
+$('texture-file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)applyTextureFile(file);e.target.value='';});
+$('clear-texture').addEventListener('click',clearTextureMap);
+$('export-config').addEventListener('click',exportConfiguration);
 window.addEventListener('resize',resize);
